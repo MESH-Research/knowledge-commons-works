@@ -34,13 +34,13 @@ from kcworks.services.communities.cli import (
     update_index_mapping,
 )
 from kcworks.services.health.report import health_report_as_dict, run_health_report
+from kcworks.services.records.cli import bulk_update as bulk_update_command
 from kcworks.services.records.cli import (
     change_record_owner_command,
     hard_delete_command,
     import_test_records_command,
     migrate_user_command,
 )
-from kcworks.services.records.cli import bulk_update as bulk_update_command
 from kcworks.services.records.cli import export_records as export_records_command
 from kcworks.services.search.indices import delete_index
 from kcworks.services.users.cli import (

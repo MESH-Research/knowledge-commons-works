@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-11-27 19:37+0000\n"
+"POT-Creation-Date: 2026-11-30 20:32+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -413,7 +413,7 @@ msgstr ""
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2001
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2443
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2720
-#: /opt/invenio/src/site/kcworks/config/search.py:414
+#: /opt/invenio/src/site/kcworks/config/search.py:422
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:78
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:244
 msgid "Version"
@@ -1982,7 +1982,7 @@ msgstr ""
 msgid "Concept DOI"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:394
+#: /opt/invenio/src/site/kcworks/config/search.py:402
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:66
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:160
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:202
@@ -1998,7 +1998,7 @@ msgstr ""
 msgid "Best match"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:398
+#: /opt/invenio/src/site/kcworks/config/search.py:406
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:70
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:168
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:210
@@ -2013,7 +2013,7 @@ msgstr ""
 msgid "Newest"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:402
+#: /opt/invenio/src/site/kcworks/config/search.py:410
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:74
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:172
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:214
@@ -2028,32 +2028,32 @@ msgstr ""
 msgid "Oldest"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:406
+#: /opt/invenio/src/site/kcworks/config/search.py:414
 msgid "Most recently published"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:410
+#: /opt/invenio/src/site/kcworks/config/search.py:418
 msgid "Earliest published"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:418
+#: /opt/invenio/src/site/kcworks/config/search.py:426
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:82
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:248
 msgid "Recently updated"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:422
+#: /opt/invenio/src/site/kcworks/config/search.py:430
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:86
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:252
 msgid "Least recently updated"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:426
+#: /opt/invenio/src/site/kcworks/config/search.py:434
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:256
 msgid "Most viewed"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/search.py:429
+#: /opt/invenio/src/site/kcworks/config/search.py:437
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:259
 msgid "Most downloaded"
 msgstr ""
@@ -4864,8 +4864,8 @@ msgid ""
 "RunScheduler process is dispatching Jobs."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/services/search/queryparser/transformer.py:107
-#: /opt/invenio/src/site/kcworks/services/search/queryparser/transformer.py:121
+#: /opt/invenio/src/site/kcworks/services/search/queryparser/transformer.py:171
+#: /opt/invenio/src/site/kcworks/services/search/queryparser/transformer.py:185
 #, python-format
 msgid "Invalid search field: %(field_name)s."
 msgstr ""
