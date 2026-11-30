@@ -3,6 +3,15 @@
 
 # Changes
 
+## 1.8.1 (2026-11-30)
+
+- **Importer**:
+  - Fix larger body payload limits on importer route
+  - Fix file handling so that metadata-only records can be updated to carry
+    records when the same recid is reimported.
+  - Minor formatting fixes
+  - Tests for fixed functionality
+
 ## 1.8.0 (2026-11-27)
 
 - **Smarter person search**: Search with person-related fields or aliases now
