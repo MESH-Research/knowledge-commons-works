@@ -10,8 +10,9 @@ import os
 
 from flask.helpers import get_debug_flag
 
+from kcworks.config.networks import KCWORKS_NETWORKS
 from kcworks.config.search import SEARCH_DOMAIN
-from kcworks.config.site_urls import KC_WORDPRESS_DOMAIN, KCWORKS_NETWORKS
+from kcworks.config.site_urls import KC_WORDPRESS_DOMAIN
 
 # Define the value of the cache control header `max-age` returned by the
 # server when serving public files. Files will be cached by the browser
@@ -34,7 +35,7 @@ TRUSTED_HOSTS = os.getenv(
 ).split(",")
 TRUSTED_HOSTS.append("pub.orcid.org")  # For ORCID typeahead search
 for network in KCWORKS_NETWORKS.values():
-    TRUSTED_HOSTS.extend(network.allowed_hosts)
+    TRUSTED_HOSTS.extend(network.hostnames)
 
 # Path-style S3 object URLs for CSP (one bucket per env). Empty when unset
 # (e.g. local filesystem storage) so we do not emit a blank/None CSP token.

@@ -17,6 +17,7 @@ class NetworkConfig:
     hostnames: tuple[str, ...]
     parent_community_id: str  # UUID not slug
     parent_community_slug: str
+    title: str = ""
     deposit_enabled: bool = True
 
 
