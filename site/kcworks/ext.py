@@ -52,6 +52,9 @@ from kcworks.services.communities.community_parent import (
 from kcworks.services.communities.default_branding import (
     DefaultBrandingComponent,
 )
+from kcworks.services.communities.index_refresh import (
+    CommunityIndexRefreshComponent,
+)
 from kcworks.services.communities.parent_records_backfill import (
     ParentRecordsBackfillComponent,
 )
@@ -214,8 +217,11 @@ class KCWorks:
             c
             for c in _community_components
             if c is not DefaultBrandingComponent
+            and c is not CommunityIndexRefreshComponent
         ]
         _community_components.append(DefaultBrandingComponent)
+        # After create indexing: request detail expands `created_by` via search.
+        _community_components.append(CommunityIndexRefreshComponent)
         app.config["COMMUNITIES_SERVICE_COMPONENTS"] = _community_components
         app.config["COMMUNITIES_PERMISSION_POLICY"] = KCWorksCommunityPermissionPolicy
 
