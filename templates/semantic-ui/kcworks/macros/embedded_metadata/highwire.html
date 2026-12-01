@@ -5,26 +5,30 @@
 
   Copyright (C) 2026 MESH Research. SPDX-License-Identifier: MIT
 #}
-{%- from "kcworks/macros/embedded_metadata/helpers.html" import first_url_identifier, resource_type_id -%}
+{%- from "kcworks/macros/embedded_metadata/helpers.html" import first_url_identifier, resource_type_id, citation_publication_date_value -%}
 
-{%- macro meta_highwire(record, meta_title, meta_description, meta_authors, meta_contributors, meta_editors, meta_publisher, meta_publication_date, meta_doi, meta_keywords, meta_url, meta_pdf_url=None, permissions=None, files=None) -%}
+{%- macro meta_highwire(record, meta_title, meta_description, meta_authors, meta_contributors, meta_editors, meta_publisher, meta_publication_date, meta_doi, meta_keywords, meta_url, permissions=None, files=None) -%}
 <meta name="citation_abstract" content="{{ meta_description }}" />
 <meta name="citation_title" content="{{ meta_title }}" />
-{%- for a in meta_authors %}<meta name="citation_author" content="{{ a }}" />{%- endfor %}
+{%- for a in meta_authors|unique -%}
+  {%- if a %}<meta name="citation_author" content="{{ a }}" />{%- endif -%}
+{%- endfor %}
 {%- for e in meta_editors %}<meta name="citation_editor" content="{{ e }}" />{%- endfor %}
 {%- for c in meta_contributors %}<meta name="citation_contributor" content="{{ c }}" />{%- endfor %}
 {%- if meta_publisher %}<meta name="citation_publisher" content="{{ meta_publisher }}" />{%- endif %}
 {%- if meta_publication_date %}
   <meta name="citation_publication_date"
-        content="{{ meta_publication_date }}" />
-  {# FIXME: date was content="{{meta_publication_date|to_arrow|format_arrow('YYYY/MM/DD')}}" but arrow can't handle slash demarcated ranges #}
-{%- endif %} {%- if meta_doi %}
+        content="{{ citation_publication_date_value(meta_publication_date) }}" />
+{%- endif %}
+{%- if meta_doi %}
 <meta name="citation_doi" content="{{ meta_doi }}" />
-{# {%- endif %} {%- for k in meta_keywords %} #}
+{%- endif %}
+{%- if meta_keywords %}
 <meta name="citation_keywords" content="{{ meta_keywords }}" />
-{# {%- endfor %} {%- if meta_url %} #}
+{%- endif %}
+{%- if meta_url %}
 <meta name="citation_abstract_html_url" content="{{ meta_url }}" />
-{%- endif %} {%- if meta_pdf_url %}<meta name="citation_pdf_url" content="{{ meta_pdf_url }}" />{%- endif %}
+{%- endif %}
 {%- if resource_type_id(record) == 'textDocument-blogPost' -%}
   {%- set post_url = first_url_identifier(record) -%}
   {%- if post_url %}<meta name="citation_fulltext_html_url" content="{{ post_url }}" />{%- endif %}
@@ -53,7 +57,7 @@
   <meta name="citation_issue"
         content="{{ record.custom_fields['journal:journal'].issue }}" />
 {%- endif %}
-{%- if record.custom_fields and "journal:journal" in record.custom_fields.keys() and record.custom_fields['journal:journal'].pages %}
+{%- if record.custom_fields and "journal:journal" in record.custom_fields.keys() and record.custom_fields["journal:journal"].pages %}
   <meta name="citation_firstpage"
         content="{{ record.custom_fields['journal:journal'].pages }}" />
 {%- endif %}
@@ -73,7 +77,7 @@
   <meta name="citation_series_title"
         content="{{ record.custom_fields['kcr:book_series'].title }}" />
 {%- endif %}
-{# <meta name="citation_lastpage" content="{{record.custom_fields['journal:journal'].pages}}" /> #}
+{#- UI download URLs only (same subdirectory as the abstract; ends in .pdf). -#}
 {%- if permissions and permissions.can_read_files and files and 'entries' in files.keys() %}
   {%- for file_name, file in files.entries.items() or {} -%}
     {%- set file_url = url_for("invenio_app_rdm_records.record_file_download", pid_value=record.id,

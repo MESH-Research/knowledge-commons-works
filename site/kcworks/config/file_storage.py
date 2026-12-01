@@ -15,9 +15,24 @@ import os
 # ================================
 S3_REGION_NAME = "us-east-1"
 S3_ENDPOINT_URL = os.getenv("INVENIO_S3_ENDPOINT_URL", "")
+# Public community logos only (see patch_logo_signed_url). Long-lived so the
+# same signed Location can be Redis-memoized and browser-cached. 7 days is the
+# SigV4 maximum with IAM user credentials. Record/file downloads keep the
+# upstream invenio-s3 default (`S3_URL_EXPIRATION` = 60s); each request mints
+# a fresh URL.
+S3_LOGO_URL_EXPIRATION = 60 * 60 * 24 * 7
+
+# Prefer KC local transfer (PDF mimetype fix) over stock LocalTransfer.
+RECORDS_RESOURCES_TRANSFERS = [
+    "kcworks.services.files.transfer.KCWorksLocalTransfer",
+    "invenio_records_resources.services.files.transfer.FetchTransfer",
+    "invenio_records_resources.services.files.transfer.RemoteTransfer",
+    "invenio_records_resources.services.files.transfer.MultipartTransfer",
+]
 
 RATELIMIT_AUTHENTICATED_USER = "50000 per hour;1000 per minute"
-RATELIMIT_GUEST_USER = "10000 per hour;200 per minute"
+# Raise guest minute budget for sitemap/record/PDF crawl scale (was 200/min).
+RATELIMIT_GUEST_USER = "10000 per hour;600 per minute"
 RATELIMIT_ENABLED = True if os.getenv("INVENIO_RATELIMIT_ENABLED") == "True" else False
 
 # Limit on individual non-file parts of multipart/form data

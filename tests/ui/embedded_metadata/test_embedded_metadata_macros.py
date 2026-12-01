@@ -190,6 +190,60 @@ class TestHighwireMacros:
         assert _meta_content(html, "citation_isbn") == imprint["isbn"]
         assert _meta_content(html, "citation_inbook_title") == imprint["title"]
 
+    def test_iso_date_formatted_for_scholar(
+        self, running_app: RunningApp, journal_article_record_metadata
+    ) -> None:
+        """Full ISO dates become YYYY/M/D for Google Scholar."""
+        record = _published_with_links(journal_article_record_metadata())
+        kwargs = _highwire_kwargs(record)
+        kwargs["meta_publication_date"] = "2019-05-12"
+        html = _render_macro(
+            running_app.app,
+            "kcworks/macros/embedded_metadata/highwire.html",
+            "meta_highwire(record, meta_title, meta_description, meta_authors, "
+            "meta_contributors, meta_editors, meta_publisher, meta_publication_date, "
+            "meta_doi, meta_keywords, meta_url)",
+            **kwargs,
+        )
+        assert _meta_content(html, "citation_publication_date") == "2019/5/12"
+
+    def test_pdf_urls_are_ui_download_not_api(
+        self, running_app: RunningApp, journal_article_record_metadata
+    ) -> None:
+        """citation_pdf_url uses UI /records/.../files/... paths only."""
+        record = _published_with_links(journal_article_record_metadata())
+        record_id = record["id"]
+        record["files"] = {
+            "enabled": True,
+            "entries": {
+                "paper.pdf": {
+                    "ext": "pdf",
+                    "key": "paper.pdf",
+                    "mimetype": "application/pdf",
+                }
+            },
+        }
+        permissions = type("P", (), {"can_read_files": True})()
+        html = _render_macro(
+            running_app.app,
+            "kcworks/macros/embedded_metadata/highwire.html",
+            "meta_highwire(record, meta_title, meta_description, meta_authors, "
+            "meta_contributors, meta_editors, meta_publisher, meta_publication_date, "
+            "meta_doi, meta_keywords, meta_url, permissions=permissions, files=files)",
+            permissions=permissions,
+            files=record["files"],
+            **_highwire_kwargs(record),
+        )
+        pdf_urls = re.findall(
+            r'name="citation_pdf_url"\s+content="([^"]+)"',
+            html,
+        )
+        assert pdf_urls
+        for url in pdf_urls:
+            assert "/api/" not in url
+            assert f"/records/{record_id}/files/" in url
+            assert url.rstrip("/").endswith(".pdf")
+
 
 class TestDublinCoreMacros:
     """Dublin Core DC.* tags from dumped records."""
