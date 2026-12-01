@@ -3,6 +3,28 @@
 
 # Changes
 
+## 1.8.2 (2026-12-01)
+
+- **Google Scholar support**:
+
+Although we earlier enabled the sitemap intended to facilitate Google Scholar
+indexing of KCWorks records, this commit includes further changes intended to
+un-block GS crawler bots:
+
+- Remove api/ file download links that led to bot-forbidden routes from the
+  highwire embedded metadata on detail pages.
+- Add sitemap URL to robots.txt to surface it for bots.
+- Ensure proper mimetype is supplied for files (like PDFs) that have sometimes
+  been saved with application/octet-stream as the mimetype.
+- Exempt GS bot user agents and bot-friendly paths (like robots.txt) from SSO
+  silent login checks, since those redirects could block bot requests.
+- Bump anonymous request rate from 200/minute to 600/minute to facilitate
+  crawlers moving through sitemap (although per hour rate remains the same).
+- Embed plain-html metadata in the record detail page prior to the React
+  initialization of the dynamic detail page app. This provides GS crawlers with
+  the no-JS metadata they need. We visually hide this text (and set aria-hidden)
+  so that there is no initial flash of unstyled content.
+
 ## 1.8.1 (2026-11-30)
 
 - **Importer**:

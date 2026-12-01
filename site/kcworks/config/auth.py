@@ -121,6 +121,21 @@ SSO_BROKER_VERIFY_NONCE_URL = (
 )
 SSO_BROKER_RETRY_COOKIE_NAME = "_sso_checked"
 
+# Path prefixes that skip silent SSO for every client (startswith match).
+SSO_SILENT_LOGIN_SKIP_PATHS = (
+    "/api/",
+    "/static/",
+    "/sso/broker-callback/",
+    "/webhooks/",
+    "/sitemap",
+    "/help/",
+    "/robots.txt",
+    "/oai2d",
+)
+
+# User-Agent substrings that skip silent SSO on `/records/`.
+SSO_SILENT_LOGIN_SKIP_USER_AGENTS = ("Googlebot", "Googlebot-IA")
+
 KC_REMOTE_IDPS = ["cilogon"]
 
 # Remote User Data
