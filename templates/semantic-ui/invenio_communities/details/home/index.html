@@ -18,31 +18,18 @@
   To provide a custom home page for a specific themed community, override:
       templates/themes/<brand>/invenio_communities/details/home/index.html
 #}
-
 {% extends "invenio_communities/details/base.html" %}
-
 {%- set title = community.metadata.title -%}
-
 {%- set active_community_header_menu_item = "home" -%}
-
 {%- block javascript %}
   {{ super() }}
   {{ webpack['invenio-app-rdm-community-records-search-custom.js'] }}
 {%- endblock %}
-
 {%- from "kcworks/macros/records_search_field_tip.html" import records_search_field_tip %}
-
 {%- block page_body %}
   {{ super() }}
-
-  <div class="ui container">
-    {{ records_search_field_tip() }}
-  </div>
+  <div class="ui container rel-mt-2">{{ records_search_field_tip() }}</div>
   <div id="communities-details-search"
-       data-invenio-search-config='{{
-         search_app_communities_records_config(
-           app_id="InvenioCommunities.DetailsSearch",
-           endpoint="/api/communities/" ~ community.id ~ "/records"
-         ) | tojson
-       }}'></div>
+       data-invenio-search-config='{{ search_app_communities_records_config(app_id="InvenioCommunities.DetailsSearch", endpoint="/api/communities/" ~ community.id ~ "/records") | tojson }}'>
+  </div>
 {%- endblock page_body %}

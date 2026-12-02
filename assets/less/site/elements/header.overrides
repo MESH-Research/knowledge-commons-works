@@ -44,9 +44,31 @@
   h1.ui.huge.header {
     margin-top: 1rem;
     font-size: 3rem;
+    // Title link is also `.ui.small.header`; keep type size on the h1.
+    > a.header {
+      font-size: inherit;
+    }
     @media all and (max-width: @largestMobileScreen) {
       font-size: 2rem;
       margin-top: 2rem;
+    }
+
+    // Collection title length classes (set in details/header.html from char count).
+    // Thresholds are temporary guesses; media queries pick the active breakpoint.
+    &.title-long-mobile {
+      @media all and (max-width: @largestMobileScreen) {
+        font-size: 1.5rem;
+      }
+    }
+    &.title-long-tablet {
+      @media all and (min-width: @tabletBreakpoint) and (max-width: @largestTabletScreen) {
+        font-size: 2.25rem;
+      }
+    }
+    &.title-long-computer {
+      @media all and (min-width: @computerBreakpoint) {
+        font-size: 2.25rem;
+      }
     }
   }
 }
