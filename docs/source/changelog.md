@@ -3,8 +3,17 @@
 
 # Changes
 
-## Unreleased
+## 1.9.0 (2026-12-02)
 
+- **Record importer**:
+  - **Zip file handling**: Distinguish properly betwen ZIP files that accompany
+    individual records and ZIP files carrying files for a record batch. When the
+    API view receives a zip file with a request, check to see whether its name
+    matches any of the filenames declared for record files in the accompanying
+    metadata.
+  - **File name sanitization**: Harmonize file name handling by using the same
+    sanitization function when the files are being renamed for upload and
+    whenever filenames and metadata file entry keys are being compared.
 - **Collections UI**: Several collection UI theme and layout improvements
   - Includes changes to logo handling to provide stable, cacheable URLs for the
     images, along with proper mimetypes and much longer expiries. This allows
