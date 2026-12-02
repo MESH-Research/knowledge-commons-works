@@ -119,3 +119,21 @@ def user_works_search_url(user):
     if not query:
         return base
     return f"{base}?q={query}"
+
+
+def community_logo_url(pid_value: str) -> str:
+    """Resolve a community slug or UUID to its canonical UUID logo path.
+
+    Args:
+        pid_value: Community slug or UUID from the request path.
+
+    Returns:
+        Relative logo API URL using the community UUID when resolvable,
+        otherwise falling back to `pid_value`.
+    """
+    try:
+        record = communities.service.record_cls.pid.resolve(pid_value)
+        community_id = str(record.id)
+    except Exception:
+        community_id = pid_value
+    return f"/api/communities/{community_id}/logo"

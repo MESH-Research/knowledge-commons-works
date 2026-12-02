@@ -157,8 +157,8 @@ class CommunityCard extends Component {
               </div>
             )}
           </div>
-          <Card.Content className="community-card-footer">
-            <Card.Header as="a" href={collectionHref} className="community-card-title">
+          <Card.Content className="community-card-footer pt-10">
+            <Card.Header as="a" href={collectionHref} className="community-card-title pt-0">
               <span className="community-card-title-text">
                 {isCarousel ? title : _truncate(title, { length: 40 })}
               </span>
@@ -180,7 +180,7 @@ class CommunityCard extends Component {
                   >
                     <span className="community-card-title-text">{title}</span>
                   </Card.Header>
-                  <div className="parents">
+                  <div className="parents mt-5">
                     {commonsGroup && (
                       <span className="kc-group">
                         <i className="users icon fitted" aria-hidden="true" />{" "}
@@ -191,7 +191,9 @@ class CommunityCard extends Component {
                         )}
                       </span>
                     )}
-                    {commonsGroup && ancestors.length > 0 && <span className="parents-sep"> · </span>}
+                    {commonsGroup && ancestors.length > 0 && (
+                      <span className="parents-sep"> · </span>
+                    )}
                     {ancestors.length > 0 && (
                       <>
                         <span className="parents-label">Part of </span>

@@ -3,6 +3,27 @@
 
 # Changes
 
+## Unreleased
+
+- **Collections UI**: Several collection UI theme and layout improvements
+  - Includes changes to logo handling to provide stable, cacheable URLs for the
+    images, along with proper mimetypes and much longer expiries. This allows
+    client cacheing of the images, where before they had to be requested on
+    every page load.
+  - Includes reworking of collection card display and animation for a11y,
+    readability and polish
+  - Includes button and message layout fixes for collection-related search UI as
+    well as subcollection browse/search
+- **Server configuration**:
+  - Move to composing nginx conf files from templates at runtime so that we can
+    store some config values in secrets, injected into the environment when
+    necessary.
+  - Lazily load the Flask application in each forked uwsgi worker after forking
+    from the master process. This is to avoid creating pre-fork db TCP
+    connection descriptors during app initialization hooks. If those descriptors
+    are copied into the forked workers' app copies, we can get cross-wired
+    (interleaved) postgresql communication that fails.
+
 ## 1.8.2 (2026-12-01)
 
 - **Google Scholar support**:

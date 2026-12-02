@@ -55,13 +55,18 @@ from kcworks.services.communities.default_branding import (
 from kcworks.services.communities.index_refresh import (
     CommunityIndexRefreshComponent,
 )
+from kcworks.services.communities.logo_mimetype import LogoMimetypeComponent
 from kcworks.services.communities.parent_records_backfill import (
     ParentRecordsBackfillComponent,
+)
+from kcworks.services.communities.patch_logo_signed_url import (
+    patch_community_logo_signed_url,
 )
 from kcworks.services.communities.permissions import KCWorksCommunityPermissionPolicy
 
 # Bisect: disabled with the finalize calls below.
 # from kcworks.services.health.jobs import log_if_scheduler_heartbeat_job_missing
+from kcworks.services.files.transfer import allow_inline_pdf_mimetype
 from kcworks.services.jobs.wrap_runscheduler_job_context import (
     wrap_runscheduler_for_job_context,
 )
@@ -95,6 +100,7 @@ from kcworks.services.users.patch_avatar_etag import patch_avatar_etag
 from kcworks.templates.template_filters import (
     community_breadcrumb_items,
     community_dashboard_request_url,
+    community_logo_url,
     community_theme_settings_menu_visible,
     user_works_search_url,
 )
@@ -180,13 +186,9 @@ class KCWorks:
             app: Flask application object on which to initialize
                 the extension service components
         """
-        # Communities service: use RDM components but replace RDM's
-        # CommunityAccessComponent (which blocks restricting a community
-        # when it has public records) with the base one, so e.g. remote
-        # group visibility sync can change community visibility.
-        # Start from any components already configured (e.g. those appended
-        # by other extensions such as invenio-stats-dashboard's
-        # CommunityCustomFieldsDefaultsComponent) so we don't drop them.
+        # Preserve any components already on COMMUNITIES_SERVICE_COMPONENTS
+        # (other extensions may have appended). Replace RDM access/parent
+        # with the KCWorks variants.
         existing_community_components = app.config.get(
             "COMMUNITIES_SERVICE_COMPONENTS", CommunityServiceComponents
         )
@@ -201,32 +203,29 @@ class KCWorks:
         _community_components = [
             _replace_community_component(c) for c in existing_community_components
         ]
-        # Relative order (see each component's docstring for why):
-        # - `ParentRecordsBackfillComponent` before parent assignment
-        # - `KCWorksCommunityParentComponent` (swapped in above)
-        # - `DefaultBrandingComponent` after every upstream RDM community
-        #   component (including ContentModeration). Do not put branding in
-        #   the contiguous ensure_order block with backfill/parent — that
-        #   would insert it before ContentModeration.
         _community_components = ensure_order(
             _community_components,
             ParentRecordsBackfillComponent,
             KCWorksCommunityParentComponent,
         )
+        _kcworks_community_components_tail = [
+            DefaultBrandingComponent,
+            LogoMimetypeComponent,
+            CommunityIndexRefreshComponent,
+        ]
         _community_components = [
             c
             for c in _community_components
-            if c is not DefaultBrandingComponent
-            and c is not CommunityIndexRefreshComponent
+            if c not in _kcworks_community_components_tail
         ]
-        _community_components.append(DefaultBrandingComponent)
-        # After create indexing: request detail expands `created_by` via search.
-        _community_components.append(CommunityIndexRefreshComponent)
+        _community_components.extend(_kcworks_community_components_tail)
         app.config["COMMUNITIES_SERVICE_COMPONENTS"] = _community_components
         app.config["COMMUNITIES_PERMISSION_POLICY"] = KCWorksCommunityPermissionPolicy
 
         patch_community_access_restriction_check()
         patch_avatar_etag()
+        patch_community_logo_signed_url()
+        allow_inline_pdf_mimetype()
 
         existing_rdm_record_components = app.config.get(
             "RDM_RECORDS_SERVICE_COMPONENTS", [*DefaultRecordsComponents]
@@ -320,6 +319,7 @@ class KCWorks:
             app: Flask application
         """
         app.jinja_env.filters["community_breadcrumb_items"] = community_breadcrumb_items
+        app.jinja_env.filters["community_logo_url"] = community_logo_url
         app.jinja_env.filters["community_theme_settings_menu_visible"] = (
             community_theme_settings_menu_visible
         )

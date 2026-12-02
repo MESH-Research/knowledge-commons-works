@@ -15,14 +15,10 @@ import os
 # ================================
 S3_REGION_NAME = "us-east-1"
 S3_ENDPOINT_URL = os.getenv("INVENIO_S3_ENDPOINT_URL", "")
-# Public community logos only (see patch_logo_signed_url). Long-lived so the
-# same signed Location can be Redis-memoized and browser-cached. 7 days is the
-# SigV4 maximum with IAM user credentials. Record/file downloads keep the
-# upstream invenio-s3 default (`S3_URL_EXPIRATION` = 60s); each request mints
-# a fresh URL.
+# Signed-URL lifetime for public community logos (SigV4 max with IAM users).
+# Other downloads use `S3_URL_EXPIRATION`.
 S3_LOGO_URL_EXPIRATION = 60 * 60 * 24 * 7
 
-# Prefer KC local transfer (PDF mimetype fix) over stock LocalTransfer.
 RECORDS_RESOURCES_TRANSFERS = [
     "kcworks.services.files.transfer.KCWorksLocalTransfer",
     "invenio_records_resources.services.files.transfer.FetchTransfer",

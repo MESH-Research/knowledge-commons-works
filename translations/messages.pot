@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-11-30 20:32+0000\n"
+"POT-Creation-Date: 2026-12-02 19:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1950,6 +1950,8 @@ msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:601
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/config.py:344
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/templates/semantic-ui/invenio_modular_detail_page/detail.html:173
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/templates/semantic-ui/invenio_modular_detail_page/detail.html:174
 msgid "Files"
 msgstr ""
 
@@ -3488,6 +3490,14 @@ msgstr ""
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/templates/invenio_modular_deposit_form/deposit.html:21
 msgid "Edit upload"
+msgstr ""
+
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/templates/semantic-ui/invenio_modular_detail_page/detail.html:163
+msgid "Record title and creators"
+msgstr ""
+
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/templates/semantic-ui/invenio_modular_detail_page/detail.html:166
+msgid "Creators and contributors"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:70

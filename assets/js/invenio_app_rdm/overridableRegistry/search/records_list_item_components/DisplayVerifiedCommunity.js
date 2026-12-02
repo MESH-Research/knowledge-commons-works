@@ -39,7 +39,7 @@ export const DisplayVerifiedCommunity = ({ communities }) => {
           {verifiedCommunity.metadata.title}
           <Image
             className="themed-community-logo right-floated"
-            src={`/api/communities/${verifiedCommunity.slug}/logo`}
+            src={`/api/communities/${verifiedCommunity.id}/logo`}
             alt=""
           />
         </Label>
