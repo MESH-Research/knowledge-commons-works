@@ -83,9 +83,13 @@ services:
       service: frontend
     container_name: ${KCWORKS_CONTAINERS_BASE_NAME:-kcworks}-frontend
     build: ./docker/nginx_local/
+    environment:
+      # Header name in nginx form (lowercase, underscores). The default is a dummy
+      # for local dev; override it in your local .env with the real name if needed.
+      - CLOUDFRONT_REFERRER_HEADER=${CLOUDFRONT_REFERRER_HEADER:-x_dummy_dev_header}
     volumes:
       - ./docker/nginx_local/nginx.conf:/etc/nginx/nginx.conf
-      - ./docker/nginx_local/conf.d:/etc/nginx/conf.d
+      - ./docker/nginx_local/templates:/etc/nginx/templates:ro
       - static_data:/opt/invenio/var/instance/static
     depends_on:
       - web-ui

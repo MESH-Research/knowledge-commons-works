@@ -19,8 +19,6 @@ uwsgi_param  Host               $host;
 uwsgi_param  HTTP_REFERER       $http_referer;
 uwsgi_param  X-Forwarded-For    $proxy_add_x_forwarded_for;
 uwsgi_param  X-Forwarded-Proto  $pass_forwarded_proto;
-uwsgi_param  X-Viewer-IP        $http_x_viewer_ip if_not_empty;
-
     # Pass request id to the api server
 uwsgi_param  X-Request-ID       $request_id;
     # X-Session-ID / X-User-ID is read by nginx and included in the logs,
