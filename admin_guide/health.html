@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Setting up KCWorks" href="../setup/index.html"><link rel="prev" title="File Storage Administration" href="file_storage.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Checking KCWorks Application Health - Knowledge Commons Works 1.8.1 documentation</title>
+        <title>Checking KCWorks Application Health - Knowledge Commons Works 1.8.2 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.8.1 documentation</div></a>
+      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.8.2 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.8.1 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.8.2 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -1044,16 +1044,33 @@ curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
 </pre></div>
 </div>
 </section>
-<section id="sitemap">
-<h3>Sitemap<a class="headerlink" href="#sitemap" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
+<section id="sitemap-and-scholar-crawl-signals">
+<h3>Sitemap and Scholar crawl signals<a class="headerlink" href="#sitemap-and-scholar-crawl-signals" title="Link to this heading">¶</a></h3>
+<p>Sitemap and other crawler-infrastructure paths skip silent SSO for any client.
+Record HTML still runs silent SSO for browsers; configured bot User-Agents
+(<code class="docutils literal notranslate"><span class="pre">SSO_SILENT_LOGIN_SKIP_USER_AGENTS</span></code>, default <code class="docutils literal notranslate"><span class="pre">Googlebot</span></code> / <code class="docutils literal notranslate"><span class="pre">Googlebot-IA</span></code>)
+skip it on <code class="docutils literal notranslate"><span class="pre">/records/</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># robots should advertise the sitemap and must not use Crawl-delay: 10</span>
+curl<span class="w"> </span>-sS<span class="w"> </span><span class="s1">'https://works.hcommons.org/robots.txt'</span>
+
+<span class="c1"># First hop (no cookies): expect 200 application/xml, not Profiles silent-login</span>
+curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code} %{content_type}\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-A<span class="w"> </span><span class="s1">'Mozilla/5.0'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s1">'https://works.hcommons.org/sitemap.xml'</span>
 
 curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s1">'https://works.hcommons.org/sitemap_index_0.xml'</span>
-
-curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code}\n'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s1">'https://works.hcommons.org/sitemap_0.xml'</span>
+
+<span class="c1"># Browser UA: anonymous /records/ may 302 to silent-login without _sso_checked</span>
+curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-w<span class="w"> </span><span class="s1">'%{http_code} %{redirect_url}\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-A<span class="w"> </span><span class="s1">'Mozilla/5.0 (Macintosh) Chrome/120.0.0.0'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://works.hcommons.org/records/</span><span class="si">${</span><span class="nv">RECORD_ID</span><span class="si">}</span><span class="s2">"</span>
+
+<span class="c1"># Googlebot UA: expect 200 and citation_pdf_url under /records/.../*.pdf only</span>
+curl<span class="w"> </span>-sS<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-A<span class="w"> </span><span class="s1">'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://works.hcommons.org/records/</span><span class="si">${</span><span class="nv">RECORD_ID</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>tr<span class="w"> </span><span class="s1">'"'</span><span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>citation_pdf_url<span class="w"> </span>-A1<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-20
 </pre></div>
 </div>
 </section>
@@ -1139,7 +1156,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span
 <li><a class="reference internal" href="#fair-signposting">FAIR signposting</a></li>
 <li><a class="reference internal" href="#embedded-negotiated-metadata">Embedded / negotiated metadata</a></li>
 <li><a class="reference internal" href="#oai-pmh">OAI-PMH</a></li>
-<li><a class="reference internal" href="#sitemap">Sitemap</a></li>
+<li><a class="reference internal" href="#sitemap-and-scholar-crawl-signals">Sitemap and Scholar crawl signals</a></li>
 </ul>
 </li>
 </ul>
@@ -1153,7 +1170,7 @@ curl<span class="w"> </span>-sS<span class="w"> </span>-o<span class="w"> </span
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1166ed6b"></script>
+</div><script src="../_static/documentation_options.js?v=269e6701"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

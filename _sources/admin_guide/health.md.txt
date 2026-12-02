@@ -582,15 +582,33 @@ curl -sS \
   'https://works.hcommons.org/oai2d?verb=ListMetadataFormats'
 ```
 
-### Sitemap
+### Sitemap and Scholar crawl signals
+
+Sitemap and other crawler-infrastructure paths skip silent SSO for any client.
+Record HTML still runs silent SSO for browsers; configured bot User-Agents
+(`SSO_SILENT_LOGIN_SKIP_USER_AGENTS`, default `Googlebot` / `Googlebot-IA`)
+skip it on `/records/`.
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' \
+# robots should advertise the sitemap and must not use Crawl-delay: 10
+curl -sS 'https://works.hcommons.org/robots.txt'
+
+# First hop (no cookies): expect 200 application/xml, not Profiles silent-login
+curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
+  -A 'Mozilla/5.0' \
   'https://works.hcommons.org/sitemap.xml'
 
 curl -sS -o /dev/null -w '%{http_code}\n' \
-  'https://works.hcommons.org/sitemap_index_0.xml'
-
-curl -sS -o /dev/null -w '%{http_code}\n' \
   'https://works.hcommons.org/sitemap_0.xml'
+
+# Browser UA: anonymous /records/ may 302 to silent-login without _sso_checked
+curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  -A 'Mozilla/5.0 (Macintosh) Chrome/120.0.0.0' \
+  "https://works.hcommons.org/records/${RECORD_ID}"
+
+# Googlebot UA: expect 200 and citation_pdf_url under /records/.../*.pdf only
+curl -sS \
+  -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
+  "https://works.hcommons.org/records/${RECORD_ID}" \
+  | tr '"' '\n' | grep citation_pdf_url -A1 | head -20
 ```
