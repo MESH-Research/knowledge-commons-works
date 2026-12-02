@@ -6,27 +6,18 @@
   Invenio is free software; you can redistribute it and/or modify it
   under the terms of the MIT License; see LICENSE file for more details.
 #}
-
 {% extends "invenio_communities/details/base.html" %}
-
 {%- set title = _("Search ") + community.metadata.title -%}
 {%- set active_community_header_menu_item = "search" -%}
-
 {%- block javascript %}
-    {{ super() }}
-    {{ webpack['invenio-app-rdm-community-records-search-custom.js'] }}
+  {{ super() }}
+  {{ webpack['invenio-app-rdm-community-records-search-custom.js'] }}
 {%- endblock %}
-
 {%- from "kcworks/macros/records_search_field_tip.html" import records_search_field_tip %}
-
 {%- block page_body %}
-{{ super() }}
-
-<div class="ui container">
-  {{ records_search_field_tip() }}
-</div>
-<div id="communities-details-search" data-invenio-search-config='{{
-  search_app_communities_records_config(app_id="InvenioCommunities.DetailsSearch",
-  endpoint=endpoint) | tojson }}'></div>
-
+  {{ super() }}
+  <div class="ui container rel-mt-2">{{ records_search_field_tip() }}</div>
+  <div id="communities-details-search"
+       data-invenio-search-config='{{ search_app_communities_records_config(app_id="InvenioCommunities.DetailsSearch", endpoint=endpoint) | tojson }}'>
+  </div>
 {%- endblock page_body %}

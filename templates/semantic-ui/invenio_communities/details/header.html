@@ -129,8 +129,13 @@
           <!-- Main title -->
           <!-- -->
           <div class="row pb-0 pt-0">
-            <h1 class="ui huge header mb-0 theme-primary-text mt-0 mobile only">{{ title_content(community_ui) }}</h1>
-            <h1 class="ui huge header mb-0 theme-primary-text computer tablet only">{{ title_content(community_ui) }}</h1>
+            {# Length thresholds are rough guesses for when the huge title tends to hit ~3 lines. #}
+            {% set title_len = community_ui["metadata"]["title"] | length %}
+            {% set title_long_mobile = title_len > 36 %}
+            {% set title_long_tablet = title_len > 52 %}
+            {% set title_long_computer = title_len > 72 %}
+            <h1 class="ui huge header mb-0 theme-primary-text mt-0 mobile only{% if title_long_mobile %} title-long-mobile{% endif %}">{{ title_content(community_ui) }}</h1>
+            <h1 class="ui huge header mb-0 theme-primary-text computer tablet only{% if title_long_tablet %} title-long-tablet{% endif %}{% if title_long_computer %} title-long-computer{% endif %}">{{ title_content(community_ui) }}</h1>
           </div>
           <!-- -->
           <!-- Info under title -->

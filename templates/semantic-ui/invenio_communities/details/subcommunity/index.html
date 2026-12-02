@@ -21,22 +21,28 @@
 {%- endblock %}
 {%- block page_body %}
   {{ super() }}
-  <div class="ui container theme-font rel-mt-3">
-    <div class="flex align-items-center justify-space-between">
-      <h2 class="ui medium header mb-0 align-self-center">
-        {{ config.get("APP_RDM_SUBCOMMUNITIES_LABEL", _("Subcommunities") ) }}
-      </h2>
-      {% if community["children"]["allow"] and permissions.can_update %}
-        <a class="ui small button primary"
+  <div class="ui container theme-font communities-subcommunities rel-mt-1">
+    {% if community["children"]["allow"] and permissions.can_update %}
+      <div class="subcommunities-create-buttons floated right pt-10">
+        <a class="ui small button primary computer tablet only"
            href="{{ url_for('invenio_communities.communities_new_subcommunity', pid_value=community['slug'], mode='new') }}">
           {{ _("New subcollection") }}
         </a>
-        <a class="ui small button"
+        <a class="ui icon small button primary mobile only"
+           href="{{ url_for('invenio_communities.communities_new_subcommunity', pid_value=community['slug'], mode='new') }}">
+          <i class="plus icon"></i>
+        </a>
+        <a class="ui small button computer tablet only"
            href="{{ url_for('invenio_communities.communities_new_subcommunity', pid_value=community['slug'], mode='link') }}">
           {{ _("Link existing") }}
         </a>
-      {% endif %}
-    </div>
+        <a class="ui small icon button mobile only"
+           href="{{ url_for('invenio_communities.communities_new_subcommunity', pid_value=community['slug'], mode='link') }}">
+          <i class="linkify icon"></i>
+        </a>
+      </div>
+    {% endif %}
+    <h2 class="ui header mb-0 mt-10">{{ config.get("APP_RDM_SUBCOMMUNITIES_LABEL", _("Subcommunities") ) }}</h2>
   </div>
   <!-- Breadcrumbs -->
   <!-- <div class="ui container mb-0"> -->

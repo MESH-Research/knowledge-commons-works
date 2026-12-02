@@ -69,6 +69,33 @@
       var(--carousel-card-hover-width) - var(--carousel-item-width)
     );
     --carousel-card-shadow-inset: 0.9rem;
+    // Enter sequencing: ignore pass-through, fade overlay, then resize.
+    // Intent delay is wall-clock; everything after is 1.5× faster (÷ 1.5).
+    --carousel-card-hover-intent-delay: 0.2s;
+    --carousel-card-motion-speed: 2.0;
+    --carousel-card-overlay-fade-duration: calc(0.08s / var(--carousel-card-motion-speed));
+    --carousel-card-resize-lead: calc(0.1s / var(--carousel-card-motion-speed));
+    --carousel-card-hover-resize-delay: calc(
+      var(--carousel-card-hover-intent-delay) + var(--carousel-card-resize-lead)
+    );
+    --carousel-card-resize-duration: calc(0.35s / var(--carousel-card-motion-speed));
+    // Hover-only title copy: appears when grow ends, quick fade.
+    --carousel-card-title-fade-duration: calc(0.12s / var(--carousel-card-motion-speed));
+    --carousel-card-title-reveal-delay: calc(
+      var(--carousel-card-hover-resize-delay) + var(--carousel-card-resize-duration)
+    );
+    --carousel-card-desc-fade-duration: calc(0.3s / var(--carousel-card-motion-speed));
+    --carousel-card-desc-fade-lead: calc(0.45s / var(--carousel-card-motion-speed));
+    --carousel-card-parents-fade-duration: calc(
+      0.3s / var(--carousel-card-motion-speed)
+    );
+    --carousel-card-parents-fade-lead: calc(0.4s / var(--carousel-card-motion-speed));
+    --carousel-card-overlay-leave-duration: calc(
+      0.2s / var(--carousel-card-motion-speed)
+    );
+    --carousel-card-overlay-leave-delay: calc(0.15s / var(--carousel-card-motion-speed));
+    // Soft landing: quick start, longer decelerate into the settled frame.
+    --carousel-card-motion-ease: cubic-bezier(0.22, 1, 0.65, 1);
 
     // CTA after featured cards; fill the slot like community cards (absolute).
     &.carousel-find-more {
@@ -141,48 +168,61 @@
       max-width: none;
       height: 100%;
       margin: 0;
-      transition:
-        width 0.35s ease,
-        height 0.35s ease,
-        top 0.35s ease,
-        box-shadow 0.35s ease,
-        transform 0.35s ease;
+      // Leave: geometry eases immediately; z-index stays elevated until shrink
+      // finishes so the logo doesn't slide under neighbors. Enter delays are
+      // under :hover / :focus-within (z-index rises immediately there).
+      // Include min-height: without it, hover min-height snaps and the logo
+      // reflows immediately even while height/width are still delayed.
+      transition-property: width, height, min-height, top, box-shadow, transform,
+        z-index;
+      transition-duration: var(--carousel-card-resize-duration),
+        var(--carousel-card-resize-duration), var(--carousel-card-resize-duration),
+        var(--carousel-card-resize-duration), var(--carousel-card-resize-duration),
+        var(--carousel-card-resize-duration), 0s;
+      transition-timing-function: var(--carousel-card-motion-ease),
+        var(--carousel-card-motion-ease), var(--carousel-card-motion-ease),
+        var(--carousel-card-motion-ease), var(--carousel-card-motion-ease),
+        var(--carousel-card-motion-ease), step-end;
+      transition-delay: 0s, 0s, 0s, 0s, 0s, 0s,
+        var(--carousel-card-resize-duration);
+      min-height: 0;
       transform: translateX(0);
       z-index: 0;
       overflow: hidden;
       box-shadow: 0 0.1rem 0.35rem rgba(0, 0, 0, 0.08);
+      // Whole card is clickable via .community-card-title::after; pointer from that link.
+      cursor: pointer;
 
       .community-card-top {
+        // Always the flex remainder — never swap height/flex on hover (that
+        // snapped instantly and ignored delay). Image size tracks card + footer
+        // transitions instead.
         position: relative;
-        flex: 0 0 auto;
+        flex: 1 1 0;
+        min-height: 0;
         width: 100%;
-        height: var(--carousel-item-width);
-        min-height: var(--carousel-item-width);
         border-radius: @defaultBorderRadius @defaultBorderRadius 0 0;
+        // Let clicks reach the title stretched-link covering the card.
+        pointer-events: none;
       }
 
       .community-card-logo {
-        // Slot-sized square at rest; must not scale with card width on expand.
+        // Fills the top band; square via aspect-ratio, capped at slot width.
         position: absolute;
         top: 0;
         right: 0;
-        width: var(--carousel-item-width);
+        height: 100%;
+        width: auto;
+        aspect-ratio: 1;
         max-width: var(--carousel-item-width);
-        height: var(--carousel-item-width);
-        max-height: var(--carousel-item-width);
-
-        > a {
-          display: block;
-          width: 100%;
-          height: 100%;
-        }
+        max-height: 100%;
 
         .image {
           aspect-ratio: 1;
           width: 100% !important;
           height: 100% !important;
           max-width: var(--carousel-item-width);
-          max-height: var(--carousel-item-width);
+          max-height: 100%;
           overflow: hidden;
           border-top-right-radius: @defaultBorderRadius;
 
@@ -206,19 +246,25 @@
         justify-content: flex-end;
         padding: 0.75rem 1rem;
         opacity: 0;
+        // Stay non-interactive so the title stretched-link receives clicks.
         pointer-events: none;
         overflow: auto;
         border-radius: @defaultBorderRadius @defaultBorderRadius 0 0;
         color: var(--community-header-fg, #fff);
-        background: linear-gradient(
-          to left,
+        // Transparent over the logo (circle center at top-right), solid outward.
+        background: radial-gradient(
+          circle at top right,
           rgb(from var(--community-header-bg, @ivy) r g b / 0.45) 0,
           var(--community-header-bg, @ivy) var(--carousel-item-width),
           var(--community-header-bg, @ivy) 100%
         );
         backdrop-filter: blur(0.35rem);
         -webkit-backdrop-filter: blur(0.35rem);
-        transition: opacity 0.3s ease;
+        // Leave: linger briefly into shrink so the logo doesn't flash bare.
+        transition-property: opacity;
+        transition-duration: var(--carousel-card-overlay-leave-duration);
+        transition-timing-function: var(--carousel-card-motion-ease);
+        transition-delay: var(--carousel-card-overlay-leave-delay);
 
         .desc-full {
           font-size: @small;
@@ -226,52 +272,133 @@
           opacity: 0;
           // Keep transition props stable; only delay changes on hover (avoids cancel).
           transition-property: opacity;
-          transition-duration: 0.3s;
-          transition-timing-function: ease;
+          transition-duration: var(--carousel-card-desc-fade-duration);
+          transition-timing-function: var(--carousel-card-motion-ease);
           transition-delay: 0s;
         }
       }
 
       .community-card-footer {
-        // Absorbs leftover slot height so short titles don't leave a gap.
-        flex: 1 0 auto;
-        position: relative;
+        // Content-sized; rest min-height matches the band in
+        // --carousel-card-rest-min-height so the image band stays square at rest.
+        // No position:relative — title::after must use the card as containing block
+        // so the hit target covers the logo/overlay, not just this footer.
+        flex: 0 0 auto;
+        min-height: calc(2.6em + 3rem);
+        transition-property: min-height, padding-bottom;
+        transition-duration: var(--carousel-card-resize-duration);
+        transition-timing-function: var(--carousel-card-motion-ease);
+        transition-delay: 0s;
 
-        .header {
+        // Shared title look: rest copy (direct child) and hover copy (in swap).
+        .header,
+        .community-card-title {
           display: -webkit-box;
           -webkit-box-orient: vertical;
           -webkit-line-clamp: 2;
           overflow: hidden;
           margin-bottom: 0;
-          line-height: 1.3;
+          line-height: 1;
           height: auto;
           max-height: 2.6em;
+          color: @textColor;
+          font-weight: @normal;
+          // Still an <a> (card hit target); keep it looking like plain title text.
+          text-decoration: none;
+
+          &:hover,
+          &:focus,
+          &:focus-visible,
+          &:visited {
+            color: @textColor;
+            text-decoration: none;
+          }
+
+          // Stretch the title hit target across the card (card is the containing
+          // block — footer must stay position:static). Inner links sit above.
+          &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+          }
+
+          .community-card-title-text {
+            font-size: 1.125rem;
+            letter-spacing: -0.02rem;
+            text-decoration: none;
+          }
+        }
+
+        // Rest copy: visible at rest. Hover (see :hover block): text hides at
+        // intent, box collapses during grow. Leave: box returns at once, text
+        // returns after shrink (transition delay = resize duration).
+        > .community-card-title {
           opacity: 1;
+          transition-property: max-height, opacity;
+          transition-duration: var(--carousel-card-resize-duration), 0s;
+          transition-timing-function: var(--carousel-card-motion-ease), linear;
+          transition-delay: 0s, var(--carousel-card-resize-duration);
         }
       }
 
       .community-card-footer-swap {
-        height: 0;
+        // 0fr → 1fr opens to intrinsic parents height (not a fixed max-height cap).
+        display: grid;
+        grid-template-rows: 0fr;
         margin: 0;
+        margin-top: 0;
         padding: 0;
-        overflow: hidden;
         pointer-events: none;
+        transition-property: grid-template-rows, margin-top;
+        transition-duration: var(--carousel-card-resize-duration);
+        transition-timing-function: var(--carousel-card-motion-ease);
+        transition-delay: 0s;
+
+        // Single grid item so 0fr clips title + parents together.
+        .community-card-footer-swap-inner {
+          min-height: 0;
+          overflow: hidden;
+        }
+
+        // Hover-only title copy: hidden at rest; hides instantly on leave.
+        .community-card-title {
+          opacity: 0;
+          visibility: hidden;
+          transition-property: opacity, visibility;
+          transition-duration: 0s, 0s;
+          transition-timing-function: linear, linear;
+          transition-delay: 0s, 0s;
+        }
 
         .parents {
+          overflow: hidden;
+          min-height: 0;
           opacity: 0;
           font-size: @small;
           line-height: 1.35;
-          overflow: hidden;
-          transition: opacity 0.3s ease;
+          transition: opacity var(--carousel-card-parents-fade-duration)
+            var(--carousel-card-motion-ease);
 
           a {
-            color: @ivy;
+            // Above the stretched title hit target.
+            // #767676 ≈ 4.54:1 on white — just over WCAG AA for normal text.
+            position: relative;
+            z-index: 2;
+            color: #767676;
           }
         }
       }
 
       &:hover,
       &:focus-within {
+        // Enter: intent delay → overlay fade → resize; z-index rises now.
+        transition-delay: var(--carousel-card-hover-resize-delay),
+          var(--carousel-card-hover-resize-delay),
+          var(--carousel-card-hover-resize-delay),
+          var(--carousel-card-hover-resize-delay),
+          var(--carousel-card-hover-resize-delay),
+          var(--carousel-card-hover-resize-delay), 0s;
         top: -0.95rem;
         z-index: 2;
         width: var(--carousel-card-hover-width) !important;
@@ -286,54 +413,59 @@
         transform: translateX(calc(var(--carousel-card-hover-expand) / -2));
         box-shadow: 0 0 0.9rem rgba(0, 0, 0, 0.28);
 
-        .community-card-top {
-          flex: 1 1 auto;
-          min-height: 0;
-          height: auto;
-        }
-
-        .community-card-logo {
-          height: 100%;
-          max-height: 100%;
-          width: auto;
-          aspect-ratio: 1;
-          max-width: var(--carousel-item-width);
-
-          .image {
-            max-height: 100%;
-          }
-        }
-
         .community-card-overlay {
           opacity: 1;
-          pointer-events: auto;
+          transition-duration: var(--carousel-card-overlay-fade-duration);
+          transition-delay: var(--carousel-card-hover-intent-delay);
 
           .desc-full {
             opacity: 1;
-            transition-delay: 0.35s;
+            transition-delay: calc(
+              var(--carousel-card-hover-intent-delay) +
+                var(--carousel-card-desc-fade-lead)
+            );
           }
         }
 
         .community-card-footer {
-          flex: 0 0 auto;
+          // Drop the rest spacer; footer sizes to title + parents (+ pad).
+          min-height: 0;
           padding-bottom: 1rem;
+          transition-delay: var(--carousel-card-hover-resize-delay);
 
-          .header {
-            -webkit-line-clamp: 3;
-            max-height: 3.9em;
-            animation: carousel-card-title-fade 0.7s ease forwards;
+          // Rest copy: text hides at intent; box collapses during grow.
+          > .community-card-title {
+            max-height: 0;
+            opacity: 0;
+            transition-delay: var(--carousel-card-hover-resize-delay),
+              var(--carousel-card-hover-intent-delay);
           }
         }
 
+        // Hover copy: appears when grow ends (quick fade); clamp 3 like grown card.
+        .community-card-footer-swap .community-card-title {
+          opacity: 1;
+          visibility: visible;
+          -webkit-line-clamp: 3;
+          line-clamp: 3;
+          max-height: 3.9em;
+          transition-duration: var(--carousel-card-title-fade-duration), 0s;
+          transition-delay: var(--carousel-card-title-reveal-delay),
+            var(--carousel-card-title-reveal-delay);
+        }
+
         .community-card-footer-swap {
-          height: auto;
-          overflow: visible;
-          pointer-events: auto;
+          grid-template-rows: 1fr;
           margin-top: 0.4rem;
+          pointer-events: auto;
+          transition-delay: var(--carousel-card-hover-resize-delay);
 
           .parents {
             opacity: 1;
-            transition-delay: 0.4s;
+            transition-delay: calc(
+              var(--carousel-card-hover-intent-delay) +
+                var(--carousel-card-parents-fade-lead)
+            );
           }
         }
       }
@@ -353,21 +485,6 @@
         )
       );
     }
-  }
-}
-
-@keyframes carousel-card-title-fade {
-  0% {
-    opacity: 1;
-  }
-  15% {
-    opacity: 0;
-  }
-  55% {
-    opacity: 0;
-  }
-  100% {
-    opacity: 1;
   }
 }
 

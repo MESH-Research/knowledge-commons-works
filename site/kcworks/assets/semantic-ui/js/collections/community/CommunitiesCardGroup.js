@@ -127,7 +127,6 @@ class CommunityCard extends Component {
     const collectionHref = `/collections/${community.slug}`;
     const ancestors = isCarousel ? getAncestorCommunities(community) : [];
     const commonsGroup = isCarousel ? getCommonsGroup(community) : null;
-    const hasFinePrint = Boolean(commonsGroup) || ancestors.length > 0;
     const headerBg = community.theme?.style?.mainHeaderBackgroundColor;
     const headerFg = community.theme?.style?.primaryTextColor;
     const themeStyle =
@@ -143,17 +142,14 @@ class CommunityCard extends Component {
         <Card fluid className="community" style={themeStyle}>
           <div className="community-card-top">
             <div className="community-card-logo">
-              <a href={collectionHref} tabIndex={isCarousel ? -1 : undefined}>
-                <Image
-                  wrapped
-                  centered
-                  ui={false}
-                  src={community.links.logo}
-                  alt={`logo for ${title} collection`}
-                  fallbackSrc={defaultLogo || "/static/images/square-placeholder.png"}
-                  loadFallbackFirst
-                />
-              </a>
+              <Image
+                wrapped
+                centered
+                ui={false}
+                src={community.links.logo}
+                alt={`logo for ${title} collection`}
+                fallbackSrc={defaultLogo || "/static/images/square-placeholder.png"}
+              />
             </div>
             {isCarousel && (
               <div className="community-card-overlay">
@@ -162,39 +158,52 @@ class CommunityCard extends Component {
             )}
           </div>
           <Card.Content className="community-card-footer">
-            <Card.Header as="a" href={collectionHref}>
-              {isCarousel ? title : _truncate(title, { length: 40 })}
+            <Card.Header as="a" href={collectionHref} className="community-card-title">
+              <span className="community-card-title-text">
+                {isCarousel ? title : _truncate(title, { length: 40 })}
+              </span>
             </Card.Header>
             {!isCarousel && description && (
               <Card.Description className="desc-compact">
                 <div className="truncate-lines-2">{description}</div>
               </Card.Description>
             )}
-            {isCarousel && hasFinePrint && (
+            {isCarousel && (
               <div className="community-card-footer-swap">
-                <div className="parents">
-                  {commonsGroup && (
-                    <span className="kc-group">
-                      <i className="users icon fitted" aria-hidden="true" />{" "}
-                      {commonsGroup.href ? (
-                        <a href={commonsGroup.href}>{commonsGroup.name}</a>
-                      ) : (
-                        <span>{commonsGroup.name}</span>
-                      )}
-                    </span>
-                  )}
-                  {commonsGroup && ancestors.length > 0 && <span className="parents-sep"> · </span>}
-                  {ancestors.length > 0 && (
-                    <>
-                      <span className="parents-label">Part of </span>
-                      {ancestors.map((item, index) => (
-                        <React.Fragment key={item.id || item.slug || index}>
-                          {index > 0 && <span className="parents-divider"> › </span>}
-                          <a href={`/collections/${item.slug}`}>{item.title}</a>
-                        </React.Fragment>
-                      ))}
-                    </>
-                  )}
+                <div className="community-card-footer-swap-inner">
+                  <Card.Header
+                    as="a"
+                    href={collectionHref}
+                    className="community-card-title"
+                    aria-hidden="true"
+                    tabIndex={-1}
+                  >
+                    <span className="community-card-title-text">{title}</span>
+                  </Card.Header>
+                  <div className="parents">
+                    {commonsGroup && (
+                      <span className="kc-group">
+                        <i className="users icon fitted" aria-hidden="true" />{" "}
+                        {commonsGroup.href ? (
+                          <a href={commonsGroup.href}>{commonsGroup.name}</a>
+                        ) : (
+                          <span>{commonsGroup.name}</span>
+                        )}
+                      </span>
+                    )}
+                    {commonsGroup && ancestors.length > 0 && <span className="parents-sep"> · </span>}
+                    {ancestors.length > 0 && (
+                      <>
+                        <span className="parents-label">Part of </span>
+                        {ancestors.map((item, index) => (
+                          <React.Fragment key={item.id || item.slug || index}>
+                            {index > 0 && <span className="parents-divider"> › </span>}
+                            <a href={`/collections/${item.slug}`}>{item.title}</a>
+                          </React.Fragment>
+                        ))}
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
