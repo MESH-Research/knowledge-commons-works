@@ -5,25 +5,49 @@
 # modify it under the terms of the MIT License; see LICENSE file for more
 # details.
 
-"""File transfer overrides for Scholar-friendly PDF delivery."""
+"""File transfer overrides for Scholar-friendly PDF delivery and logos."""
 
 from flask import Response
+from invenio_files_rest.helpers import MIMETYPE_WHITELIST
 from invenio_files_rest.utils import guess_mimetype
 from invenio_records_resources.services.files.transfer import LocalTransfer
 
+LOGO_KEY = "logo"
+LOGO_MIMETYPE = "image/png"
+LOGO_FILENAME = "logo.png"
+_LOGO_FILENAME_BY_MIMETYPE = {
+    "image/png": "logo.png",
+    "image/jpeg": "logo.jpg",
+}
+
+
+def allow_inline_pdf_mimetype() -> None:
+    """Add `application/pdf` to the inline-safe types in invenio-files-rest.
+
+    `sanitize_mimetype` rewrites any type outside `MIMETYPE_WHITELIST` to
+    `application/octet-stream` (and forces attachment) unless the send is
+    trusted. This affects local and S3 responses alike. Idempotent.
+    """
+    MIMETYPE_WHITELIST.add("application/pdf")
+
 
 class KCWorksLocalTransfer(LocalTransfer):
-    """Local transfer that re-guesses `application/octet-stream` mimetypes.
+    """Local transfer that corrects `application/octet-stream` on send.
 
     Stored ObjectVersion mimetypes are sometimes `application/octet-stream`
     even for `.pdf` keys. That forces `Content-Disposition: attachment` and
     S3 `ResponseContentType=application/octet-stream`, which hurts Google
     Scholar fulltext indexing. When the stored type is generic, re-guess from
     the object key before sending.
+
+    Community logos use the fixed key `logo` (no extension), so key-based
+    guessing stays octet-stream and files-rest forces attachment. For that
+    key, use the stored mimetype when set, else `LOGO_MIMETYPE`, and a
+    matching `logo.<ext>` download name (storage key stays `logo`).
     """
 
     def send_file(self, *, restricted: bool, as_attachment: bool) -> Response:
-        """Send file, preferring a guessed type over octet-stream.
+        """Send file, preferring a real type over octet-stream.
 
         Args:
             restricted: Whether the response should be treated as restricted.
@@ -34,12 +58,19 @@ class KCWorksLocalTransfer(LocalTransfer):
         """
         obj = self.file_record.object_version
         mimetype = obj.mimetype
-        if mimetype == "application/octet-stream":
+        filename = obj.basename
+
+        if obj.key == LOGO_KEY:
+            if mimetype == "application/octet-stream":
+                mimetype = LOGO_MIMETYPE
+            filename = _LOGO_FILENAME_BY_MIMETYPE.get(mimetype, LOGO_FILENAME)
+        elif mimetype == "application/octet-stream":
             guessed = guess_mimetype(obj.key)
             if guessed and guessed != "application/octet-stream":
                 mimetype = guessed
+
         return obj.file.send_file(
-            obj.basename,
+            filename,
             restricted=restricted,
             mimetype=mimetype,
             as_attachment=as_attachment,
