@@ -7,13 +7,10 @@
 
 """Service component to sanitize problematic characters in uploaded filenames."""
 
-import re
-
+from invenio_record_importer_kcworks.services.files import FilesHelper
 from invenio_records_resources.services.files.components.base import (
     FileServiceComponent,
 )
-
-_DISALLOWED_CHARACTERS = re.compile(r"[:;,#?%/\\]")
 
 
 class FileNameSanitizerComponent(FileServiceComponent):
@@ -22,14 +19,15 @@ class FileNameSanitizerComponent(FileServiceComponent):
     This is called by the init_files method of the invenio-rdm-records record
     file service (invenio-records-resources/services/files/service::FileService).
 
-    Characters that could create problems during file operations or REST API
-    requests are replaced by underscores. This sanitizes the file key on the
-    record's file manager, the uploaded filename, and the record file url links.
+    Filenames are sanitized with `FilesHelper.sanitize_filename` from the
+    record importer, so that uploads through the API and imports use the same
+    rules. This sanitizes the file key on the record's file manager, the
+    uploaded filename, and the record file url links.
     """
 
     def init_files(self, identity, id_, record, data):
-        """Strip problematic characters from filenames before initialization."""
+        """Sanitize filenames before initialization."""
         for file_metadata in data:
             raw_key = file_metadata.get("key")
             if isinstance(raw_key, str):
-                file_metadata["key"] = _DISALLOWED_CHARACTERS.sub("_", raw_key)
+                file_metadata["key"] = FilesHelper.sanitize_filename(raw_key)
