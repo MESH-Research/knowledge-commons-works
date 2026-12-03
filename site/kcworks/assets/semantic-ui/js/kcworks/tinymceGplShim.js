@@ -1,27 +1,27 @@
 /**
- * Webpack/rspack alias target for ``tinymce/tinymce``.
+ * Webpack/rspack alias target for `tinymce/tinymce`.
  *
- * Self-hosted TinyMCE 8+ requires ``license_key`` or editors mount read-only.
- * ``react-invenio-forms`` and other Invenio bundles ``require("tinymce/tinymce")``
- * without passing a key. This shim loads the real package entry (``tinymce``,
- * which does **not** hit the ``tinymce/tinymce`` alias) and sets GPL defaults for
- * every subsequent ``init``.
+ * Self-hosted TinyMCE 8+ requires `license_key` or editors mount read-only.
+ * `react-invenio-forms` and other Invenio bundles `require("tinymce/tinymce")`
+ * without passing a key. This shim loads the real package entry (`tinymce`,
+ * which does **not** hit the `tinymce/tinymce` alias) and sets GPL defaults for
+ * every subsequent `init`.
  *
- * Must use ESM ``export default``: TinyMCE 8 is an ES module, and the bundler's
- * ESM interop forbids ``module.exports =`` on that graph
- * (``ES Modules may not assign module.exports``).
+ * Must use ESM `export default`: TinyMCE 8 is an ES module, and the bundler's
+ * ESM interop forbids `module.exports =` on that graph
+ * (`ES Modules may not assign module.exports`).
+
+ * Skins: TinyMCE HTTP-loads `{baseURL}/skins/.../skin${suffix}.css` (and
+ * content CSS the same way). TinyMCE 6 hard-coded `.min`; TinyMCE 8 derives
+ * `suffix` from a `tinymce*.min.js` script tag, which webpack chunks do not
+ * provide — so `suffix` stays empty and it requests `skin.css` /
+ * `content.css`. Set `suffix: ".min"` to restore the 6.x filenames.
  *
- * Skins: TinyMCE HTTP-loads ``{baseURL}/skins/.../skin${suffix}.css`` (and
- * content CSS the same way). TinyMCE 6 hard-coded ``.min``; TinyMCE 8 derives
- * ``suffix`` from a ``tinymce*.min.js`` script tag, which webpack chunks do not
- * provide — so ``suffix`` stays empty and it requests ``skin.css`` /
- * ``content.css``. Set ``suffix: ".min"`` to restore the 6.x filenames.
+ * Paragraph styles: `RichEditor` always passes its own `content_style`, which
+ * replaces defaults — so we inject into each editor iframe on `init` instead.
  *
- * Paragraph styles: ``RichEditor`` always passes its own ``content_style``, which
- * replaces defaults — so we inject into each editor iframe on ``init`` instead.
- *
- * Paired with ``scripts/patch-webpack-assets-tinymce.py``, which bumps the generated
- * assets ``package.json`` to TinyMCE 8.9.3+ / ``@tinymce/tinymce-react`` ^6.3 so the
+ * Paired with `scripts/patch-webpack-assets-tinymce.py`, which bumps the generated
+ * assets `package.json` to TinyMCE 8.9.3+ / `@tinymce/tinymce-react` ^6.3 so the
  * install matches this shim.
  */
 
