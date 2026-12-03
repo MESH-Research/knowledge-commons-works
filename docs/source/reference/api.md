@@ -101,6 +101,21 @@ If the collection in question requires review before publication, the request wi
 
 - Step 7: Accept and publish the record
 
+## Hard-delete records (admin)
+
+KCWorks adds irreversible hard-delete endpoints for published or soft-deleted
+records (not part of upstream InvenioRDM soft-delete). Prefer soft-delete for
+moderation; use hard-delete only when a permanent purge is required.
+
+| Operation | Auth | Endpoint |
+| --- | --- | --- |
+| Hard-delete one record | Bearer + scope `records:delete`; administration identity | `DELETE /api/records/{id}/hard-delete` |
+| Hard-delete many (one `id_type`) | same | `POST /api/records/hard-delete` |
+
+Operator procedures, identifier types (`recid` / `doi` / `import-recid`), bulk
+caps, response codes (including **207** on partial failure), and the matching
+CLI: [Hard-delete records (API and CLI)](../admin_guide/record_hard_delete.md).
+
 ## Streamlined Import API
 
 In order to streamline the process of uploading works to KCWorks, particularly for works intended for publication in a collection, KCWorks provides a streamlined import API. This API allows clients to upload a work and its files in a single step, without the need to create a draft record, initialize file uploads, commit file uploads, or submit a review request.
@@ -155,11 +170,19 @@ This request must be made with a `multipart/form-data` request. The request body
 | `metadata`             | yes      | `application/json`         | An array of JSON metadata objects, each of which will be used to create a new work. Each must conform to the KCWorks implementation of the InvenioRDM metadata schema described {ref}`here <metadata:metadata-schema-vocabularies-and-identifiers>`. In addition, an array of owners for the work may optionally be provided by adding a `parent.access.owned_by` property to each metadata object. Note that if no owners are provided, the work will be created with the organizational account that issued the OAuth token as the owner.               |
 | `review_required`      | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the work should be reviewed before publication. This setting is only relevant if the work is intended for publication in a collection that requires review. It will override the collection's usual review policy, since the work is being uploaded by a collection administrator. (Default: "true")                                                                                                                                                                   |
 | `strict_validation`    | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the import request should be rejected if any validation errors are encountered. If this value is "false", the imported work will be created in KCWorks even if some of the provided metadata does not conform to the KCWorks metadata schema, provided these are not required fields. If this value is "true", the import request will be rejected if any validation errors are encountered. (Default: "true")                                                         |
-| `all_or_none`          | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the entire import request should be rejected if any of the works fail to be created (whether for validation errors, upload errors, or other reasons). If this value is "false", the import request will be accepted even if some of the works cannot be created. The response in this case will include a list of works that were successfully created and a list of errors for the works that failed to be created. (Default: "true")                                 |
+| `all_or_none`          | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the entire import request should be aborted if any of the works fail (validation, upload, or other errors). If "false", earlier successes are kept and the response lists both created works and failures (`207` when mixed). If "true" (default), the batch stops on the first failure and the importer attempts to roll back earlier successes in **this request only**. See the warning below: rollback of successful edits to pre-existing works is **not** guaranteed. |
 | `notify_record_owners` | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the owners of the work should be notified by email of the work's creation. (Default: `"false"`)                                                                                                                                                                                                                                                                                                                                                                       |
 | `id_scheme`            | no       | `text/plain`               | Identifier scheme used to match existing works for idempotent re-import (looked up in each work's `metadata.identifiers`). Default: `import-recid`. The scheme must already be defined in KCWorks (`RDM_RECORDS_IDENTIFIERS_SCHEMES`), or arranged with the KCWorks team for addition before import. Built-in import-oriented schemes include `import-recid` and `neh-recid`.                                                                                                                                                                         |
 | `alternate_id_scheme`  | no       | `text/plain`               | Optional secondary identifier scheme checked after `id_scheme` when looking up existing works. Same constraint as `id_scheme`. (Default: empty / unused)                                                                                                                                                                                                                                                                                                                                                                                                |
 | `no_updates`           | no       | `text/plain`               | When `"true"`, refuse to change an existing matched work if its **metadata** differs from the import payload (soft skip; file handling is not reached in that case). When `"false"` (default), differing metadata is applied to the existing draft/record, and files are reconciled as described below under {ref}`api:import-existing-record-files`. Matching uses DOI / `id_scheme` so identical re-imports do not create duplicates. |
+
+```{warning}
+`all_or_none` does **not** guarantee a full rollback when a later item fails after earlier items succeeded.
+
+What *can* be undone: works **newly created** in this request (still draft or already published), and an **edit draft this import opened** on a published work (reconcile found no existing draft and called `edit()`, and that draft is still open).
+
+What **cannot** be undone: successful metadata or file edits to **pre-existing** works once those changes have been applied—especially once re-published—and updates to a draft that already existed before the request. There is no stored prior snapshot of metadata or files, so `all_or_none` must not be treated as a transactional guarantee for idempotent re-imports that update existing records.
+```
 
 #### Identifying the owners of the work
 
@@ -167,9 +190,17 @@ The array of owners, if provided in a metadata object's `parent.access.owned_by`
 
 | key           | required | type     | description                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------- | -------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `full_name`   | yes      | `string` | The full name of the user.                                                                                                                                                                                                                                                                                                                                                                                            |
+| `full_name`   | yes      | `string` | The full name of the user (natural order).                                                                                                                                                                                                                                                                                                                                                                            |
 | `email`       | yes      | `string` | The email address of the user.                                                                                                                                                                                                                                                                                                                                                                                        |
 | `identifiers` | no       | `array`  | An array of identifiers for the user. Any identifier schemes supported by KCWorks will be accepted. If the user already has a KCWorks account, the `kc_username` scheme should be used and the user's username provided as the identifier. If you wish to provide an ORCID, it is recommended to use the `orcid` scheme. Identifiers for external organizations should be provided using the `import_user_id` scheme. |
+
+```{note}
+Import owners only require `full_name` (plus `email`). Once a local account
+exists, KCWorks also persists `user_profile.display_name` (inverted /
+bibliographic form) alongside `full_name`, structured name parts, and
+identifiers. See
+[How are names represented?](../admin_guide/user_data_management.md#how-are-names-represented).
+```
 
 The resulting `owners` list should be shaped like this:
 
@@ -592,11 +623,11 @@ Content-Type: application/json
 This response will include a JSON object with the following fields:
 
 - `status`: The status of the import request, which will be "success" if the import request was successful.
-- `data`: An array of JSON objects, one for each record that was created in the operation
-- `errors`: An array of JSON objects, one for each record that failed to be created. (In a successful import, this array will be empty.)
 - `message`: A message describing the import request. (In a successful import, this will be "All records were successfully imported".)
+- `errors`: An array of JSON objects, one for each record that failed to be created. (In a successful import, this array will be empty.)
+- `imported_records`: An array of JSON objects, one for each record that was successfully imported (created or updated) in the operation.
 
-Each object in the `data` array will have the following fields:
+Each object in the `imported_records` array will have the following fields:
 
 | key             | type      | description                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | --------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -614,7 +645,9 @@ The response object will be shaped like this:
 ```json
 {
   "status": "success",
-  "data": [
+  "message": "All records were successfully imported.",
+  "errors": [],
+  "imported_records": [
     {
       "item_index": 0,
       "record_id": "1234567890",
@@ -643,9 +676,7 @@ The response object will be shaped like this:
         /* ... */
       }
     }
-  ],
-  "errors": [],
-  "message": "All records were successfully imported."
+  ]
 }
 ```
 
@@ -679,10 +710,12 @@ a. the `strict_validation` request parameter was set to "true" and all of the su
 b. the `strict_validation` parameter is set to "false", but the validation errors affected fields that are required for the works to be created.
 c. the `all_or_none` request parameter is set to "true" and some of the supplied metadata objects raise validation errors.
 
+When `all_or_none` is `"true"` and a later item fails after earlier items already succeeded, the importer tries to undo those earlier successes before returning this error response. As warned above, that is **not** a full transactional rollback: successful edits to pre-existing records may remain. Only new creations and still-open edit drafts this import opened are deleted; drafts that already existed, and updates already re-published onto a pre-existing work, are left as-is.
+
 The response will include a JSON object with the same shape as the successful response, but with the following differences:
 
 - The `status` field will be "error".
-- The `data` field will be an empty array.
+- The `imported_records` field will be an empty array.
 - The `errors` field will be an array of objects, each of which describes a work that failed to be created. In each object the `record_id` and `record_url` fields will be `null`, since the work was not created. The `errors` field will be an array of objects, each of which describes an error that occurred during the attempt to create the work. The `metadata` field will still contain the metadata that was provided in the request for reference.
 
 ```json
@@ -693,7 +726,6 @@ The response will include a JSON object with the same shape as the successful re
         "in the 'errors' field for more information. Each failed item should have its own "
         "list of specific errors."
     ),
-    "data": [],
     "errors": [
         {
             "item_index": 0,
@@ -731,15 +763,14 @@ The response will include a JSON object with the same shape as the successful re
                 /* ... */
             }
         }
-    ]
+    ],
+    "imported_records": []
 }
 ```
 
 ### A partially successful import response
 
-> NOT YET IMPLEMENTED. At present the `all_or_none` request parameter will always be "true".
-
-If only some of the works to be imported are malformed or invalid, and the `all_or_none` request parameter is set to "false", the response will be `207 Multi-Status`. In this case the response will be shaped much like the successful and unsuccessful responses described above, but there will be items in _both_ the `data` and `errors` arrays. The items in the `data` array will be works that were successfully created, and the items in the `errors` array will be works that failed to be created.
+If only some of the works to be imported are malformed or invalid, and the `all_or_none` request parameter is set to "false", the response will be `207 Multi-Status`. In this case the response will be shaped much like the successful and unsuccessful responses described above, but there will be items in _both_ the `imported_records` and `errors` arrays. The items in the `imported_records` array will be works that were successfully created (or successfully updated, when the import matched an existing work), and the items in the `errors` array will be works that failed. With `all_or_none` false there is no rollback of the successes.
 
 The response will be shaped like this:
 
@@ -751,23 +782,6 @@ The response will be shaped like this:
         "list of failed records in the 'errors' field for more information. Each failed "
         "item should have its own list of specific errors."
     ),
-    "data": [
-        {
-            "item_index": 1,
-            "record_id": "1234567891",
-            "source_id": "xxx1234567891",
-            "record_url": "https://works.hcommons.org/records/1234567891",
-            "files": {
-                "file1.pdf": ["success", []],
-                "file2.pdf": ["success", []]
-            },
-            "collection_id": "1234567890",
-            "errors": [],
-            "metadata": {
-                /* ... */
-            }
-        }
-    ],
     "errors": [
         {
             "item_index": 0,
@@ -786,6 +800,23 @@ The response will be shaped like this:
                 /* ... */
             }
         },
+    ],
+    "imported_records": [
+        {
+            "item_index": 1,
+            "record_id": "1234567891",
+            "source_id": "xxx1234567891",
+            "record_url": "https://works.hcommons.org/records/1234567891",
+            "files": {
+                "file1.pdf": ["success", []],
+                "file2.pdf": ["success", []]
+            },
+            "collection_id": "1234567890",
+            "errors": [],
+            "metadata": {
+                /* ... */
+            }
+        }
     ]
 }
 ```
@@ -807,7 +838,6 @@ If the file content is uploaded but for some reason is considered corrupted or i
         "in the 'errors' field for more information. Each failed item should have its own "
         "list of specific errors."
     ),
-    "data": [],
     "errors": [
         {
             "item_index": 0,
@@ -862,7 +892,8 @@ If the file content is uploaded but for some reason is considered corrupted or i
                 /* ... */
             }
         }
-    ]
+    ],
+    "imported_records": []
 }
 ```
 
@@ -884,19 +915,41 @@ In the absence of such a unique identifier, however, KCWorks will not try to det
 https://works.hcommons.org/api/group_collections
 ```
 
-The `group_collections` REST API endpoint allows a client to create, read, modify, or delete a collection in KCWorks owned and administered by a Knowledge Commons group. GET requests to retrieve information about group collections are open to all clients. POST, PUT, and DELETE requests are secured by an oauth token that must be obtained from the Knowledge Commons Works administrator.
+The `group_collections` REST API endpoint allows a client to create, read,
+associate, transfer, or delete a collection in KCWorks owned and administered
+by a Knowledge Commons group. Requests require an OAuth token with
+`group-collections:read` (GET) or `group-collections:write` (POST / PATCH /
+DELETE). A token owned by the `svc-group-collections` service account may be 
+used for any of these tasks. (See {doc}`service_accounts_and_scopes`.) Otherwise
+methods that change collection data may only be used by an admin user or by
+a user who is both (a) an admin of the associated KC Group, and (b) an owner 
+of any pre-existing KCWorks collections being modified.
 
-This endpoint is not configured to receive all of the metadata required to create or modify group collections. Rather, the `group_collections` endpoint receives minimal signals from a Commons Instance and then obtains the full required metadata via an API callback to the Commons instance.
+This endpoint is not configured to receive all of the metadata about associated KC Groups directly. Rather, the `group_collections` endpoint obtains the full required metadata via an API callback to the Commons instance.
 
 ```{note}
 KCWorks uses the term "collection" in place of the default term "community" employed in other InvenioRDM installations. This is partly to accommodate exactly the integration with Knowledge Commons groups that is discussed here.
 ```
 
-### Group collection owner
+### Group collection ownership and membership
 
-InvenioRDM does not allow groups to be owners of a collection (community). When a collection is created for a group, though, we do not know which of the group's administrators to assign as the individual owner. It is also awkward to change ownership of a collection later on if the group's administrativer personnel change. So the collection is owned by an administrative user who is assigned the role `group-collections-owner`. The group's administrators are then assigned privileges as "managers" of the group collection. This allows them to manage the collection's settings and membership, but not to delete the collection or change its ownership.
+Invenio communities are owned by users or account roles, not by a Commons group
+as such. When a group collection is **created**, KCWorks:
 
-Before the invenio_group_collections_kcworks module can be used, the administrator must create a role called `group-collections-owner` and assign membership in that role to one administrative user account. If multiple user accounts belong to that role, the first user account in the list will be assigned as the owner of group collections. If no user accounts belong to the role, the group collection creation will fail with a NoOwnerAvailable error.
+1. Adds the site `administration` role as a community **owner** (group-type
+   member), so site admins can manage the collection without tying ownership to
+   a single person’s account.
+2. Creates Invenio account roles for the Commons group’s configured remote
+   roles (`{commons_instance}---{commons_group_id}|{label}`) and adds them as
+   community members at the permission levels from
+   `REMOTE_USER_DATA_API_ENDPOINTS[…].groups.group_roles` (for example
+   `owner`, `manager`, `curator`, `reader`).
+
+**Associate** and **transfer** attach (or swap) those Commons group roles and
+`kcr:commons_*` fields the same way; they do not invent a separate
+`group-collections-owner` user. Individual people who hold the Commons group
+admin role locally satisfy the non-admin permission path for associate/transfer
+when they are also community owners.
 
 ### Endpoint configuration
 
@@ -933,7 +986,7 @@ Four optional query parameters can be used to filter the results:
 
 | Parameter name     | Description                                                                                                                                                              |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `commons_instance` | the name of the Commons instance to which the group belongs. If this parameter is provided, the response will only include collections owned by groups in that instance. |
+| `commons_instance` | the name of the Commons instance to which the group belongs. Defaults to `knowledgeCommons` when omitted. Filters to collections owned by groups in that instance. |
 | `commons_group_id` | the ID of the Commons group. If this parameter is provided, the response will only include collections owned by that group.                                              |
 | `collection`       | the slug of the collection. If this parameter is provided, the response will include only metadata for that collection.                                                  |
 | `page`             | the page number of the results                                                                                                                                           |
@@ -1477,7 +1530,7 @@ The request body must be a JSON object with the following fields:
 
 | Field name              | Required | Description                                                                                                                                                                            |
 | ----------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `commons_instance`      | Y        | The name of the Commons instance to which the group belongs. This must be the same string used to identify the instance in the `GROUP_COLLECTIONS_METADATA_ENDPOINTS` config variable. |
+| `commons_instance`      | N        | The name of the Commons instance to which the group belongs. Must match a key in `GROUP_COLLECTIONS_METADATA_ENDPOINTS`. [default: `knowledgeCommons`]                                  |
 | `commons_group_id`      | Y        | The ID of the Commons group that will own the collection.                                                                                                                              |
 | `collection_visibility` | N        | The visibility setting for the collection to be created. Must be either "public" or "restricted". [default: "restricted"]                                                              |
 
@@ -1512,20 +1565,33 @@ The resulting request body will be shaped like this:
 - 403 Forbidden: The request is not authorized to modify the collection.
 - 409 Conflict: A collection already exists in Knowledge Commons Works linked to the specified group.
 
-### Changing the Group Ownership of a Collection (PATCH)
+### Associating an Existing Collection (PATCH …/associate)
 
-```{warning}
-PATCH requests to change group ownership of the collection are not yet implemented.
-```
+Associates an existing KCWorks collection (community) that is **not** yet
+linked to a Commons group. The path `<slug>` is the collection being linked.
+This does not create a new community; it writes `kcr:commons_*` custom fields
+and adds group roles as members. Collection title, description, and website
+are left unchanged.
 
-A PATCH request to this endpoint modifies an existing collection in Invenio by changing the Commons group to which it belongs. This is the _only_ modification that can be made to a collection via this endpoint. Other modifications to Commons group metadata should be handled by signalling the Invenio webhook for commons group metadata updates. Modifications to internal metadata or settings for the Invenio collection should be made view the Invenio "communities" API or the collection settings UI.
+Other modifications to Commons group metadata should be handled by signalling
+the Commons group metadata update webhook. Modifications to internal metadata
+or settings for the Invenio collection should be made via the `communities`
+API or the collection settings UI.
 
-Note that the collection memberships in Invenio will be automatically transferred to the new Commons group. The corporate roles for the old Commons group will be removed from the collection and corporate roles for the new Commons group will be added to its membership with appropriate permissions. But any individual memberships that have been granted through the Invenio UI will be left unchanged. If the new collection administrators wish to change these individual memberships, they will need to do so through the Invenio UI.
+Authorization (in addition to the `group-collections:write` OAuth scope):
+
+- the `group-collections-write` capability role (assigned by KCWorks admins), or
+- Administration / system process, or
+- community ownership **and** the KC group admin role for the target group
+  (`{commons_instance}---{commons_group_id}|administrator`)
+
+For operator steps, see
+{doc}`../admin_guide/group_collections`.
 
 #### Request
 
 ```http
-PATCH https://works.hcommons.org/api/group_collections/my-collection-slug HTTP/1.1
+PATCH https://works.hcommons.org/api/group_collections/my-collection-slug/associate HTTP/1.1
 ```
 
 Required request headers:
@@ -1540,12 +1606,13 @@ Required request headers:
 ```json
 {
   "commons_instance": "knowledgeCommons",
-  "old_commons_group_id": "12345",
-  "new_commons_group_id": "67890",
-  "new_commons_group_name": "My Group",
+  "commons_group_id": "12345",
   "collection_visibility": "public"
 }
 ```
+
+`commons_instance` defaults to `knowledgeCommons` when omitted.
+`collection_visibility` is optional.
 
 #### Successful response status code
 
@@ -1555,30 +1622,106 @@ Required request headers:
 
 ```json
 {
-    "collection": "my-collection-slug"
-    "old_commons_group_id": "12345",
-    "new_commons_group_id": "67890",
+  "commons_group_id": "12345",
+  "collection": "my-collection-slug",
+  "collection_id": "…"
 }
 ```
 
 #### Unsuccessful response codes
 
-- 400 Bad Request: The request body is missing required fields or contains
-  invalid data.
-- 404 Not Found: The collection does not exist.
-- 403 Forbidden: The request is not authorized to modify the collection.
-- 304 Not Modified: The collection is already owned by the specified
-  Commons group.
+- 400 Bad Request: Required fields missing.
+- 403 Forbidden: Caller lacks the write capability, administration, or
+  ownership plus KC group admin role.
+- 404 Not Found: Collection or Commons group not found.
+- 409 Conflict: Collection already linked to another group (use transfer), or
+  the target group already owns a different active collection.
+
+### Transferring Group Ownership (PATCH …/transfer)
+
+Moves an **already linked** collection from one Commons group to another. The
+path `<slug>` is the collection being transferred. Old group role memberships
+are removed via disown (individuals are re-added as individual members); new
+group roles are attached. Individual memberships granted through the Invenio
+UI are left unchanged.
+
+Authorization (in addition to the `group-collections:write` OAuth scope):
+
+- the `group-collections-write` capability role, or
+- Administration / system process, or
+- community ownership **and** the KC group admin role for **both** old and
+  new groups
+
+For operator steps, see
+{doc}`../admin_guide/group_collections`.
+
+#### Request
+
+```http
+PATCH https://works.hcommons.org/api/group_collections/my-collection-slug/transfer HTTP/1.1
+```
+
+Required request headers:
+
+| Header name   | Header value       |
+| ------------- | ------------------ |
+| Content-Type  | `application/json` |
+| Authorization | `Bearer <token>`   |
+
+#### Request body
+
+```json
+{
+  "commons_instance": "knowledgeCommons",
+  "commons_group_id": "67890",
+  "old_commons_instance": "knowledgeCommons",
+  "old_commons_group_id": "12345",
+  "collection_visibility": "public"
+}
+```
+
+`commons_instance` defaults to `knowledgeCommons` when omitted. `old_*` must
+match the collection’s current link. `collection_visibility` is optional.
+
+#### Successful response status code
+
+`200 OK`
+
+#### Successful response body
+
+```json
+{
+  "commons_group_id": "67890",
+  "old_commons_group_id": "12345",
+  "collection": "my-collection-slug",
+  "collection_id": "…"
+}
+```
+
+#### Unsuccessful response codes
+
+- 400 Bad Request: Required fields missing, collection is unlinked (use
+  associate), or `old_*` does not match the current link.
+- 403 Forbidden: Caller lacks the write capability, administration, or
+  ownership plus KC admin on both groups.
+- 404 Not Found: Collection or target Commons group not found.
+- 409 Conflict: Target group already owns a different active collection.
+
+`PATCH /group_collections/<slug>` (without `/associate` or `/transfer`)
+returns `501` and directs clients to the paths above.
 
 ### Deleting a Group's Collection (DELETE)
 
-A DELETE request to this endpoint deletes a collection in Invenio owned by the specified Commons group. Note that the request must include all of:
+A DELETE request to this endpoint soft-deletes a collection in Invenio owned
+by the specified Commons group. The request must include:
 
 - the collection slug as the url path parameter
-- the identifier of the Commons instance to which the group belongs, in the `commons_instance` query parameter
-- the Commons identifier of the group which owns the collection, in the `commons_group_id` query parameter
+- the Commons identifier of the group which owns the collection, in the
+  `commons_group_id` query parameter
 
-If any of these is missing the request will fail with a `400 Bad Request` error. This is to ensure that collections are not deleted accidentally or by agents without authorization.
+The `commons_instance` query parameter is optional and defaults to
+`knowledgeCommons`. If the slug or `commons_group_id` is missing the request
+will fail with a `400 Bad Request` error.
 
 If the collection is successfully deleted, the response status code will be 204 No Content.
 

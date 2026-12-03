@@ -23,3 +23,14 @@
   {%- set url_ids = record.metadata.identifiers | selectattr('scheme', 'equalto', 'url') | list if record.metadata.identifiers else [] -%}
   {{- url_ids[0].identifier if url_ids else '' -}}
 {%- endmacro -%}
+
+{%- macro citation_publication_date_value(raw) -%}
+  {#- Google Scholar prefers YYYY/M/D for full dates; year-only otherwise.
+      Leave slash-demarcated ranges and other non-ISO forms unchanged. -#}
+  {%- if raw is string and raw|length == 10 and raw[4] == '-' and raw[7] == '-' -%}
+    {{- raw[0:4] }}/{{ raw[5:7]|int }}/{{ raw[8:10]|int -}}
+  {%- else -%}
+    {{- raw -}}
+  {%- endif -%}
+{%- endmacro -%}
+

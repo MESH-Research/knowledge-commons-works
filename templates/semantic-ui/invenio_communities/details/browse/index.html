@@ -29,7 +29,7 @@
   {{ super() }}
   {%- for tree_id, ctree in trees.items() -%}
     <div class="ui container theme-font rel-mt-2 rel-mb-2">
-      <h2 class="ui header mb-0 align-self-center">
+      <h2 class="ui header mb-0">
         {{ ctree.title }}
       </h1>
       <div class="ui divider mt-0"></div>
@@ -40,31 +40,35 @@
       </div>
     </div>
   {%- endfor -%}
-  <div class="ui container theme-font communities-frontpage rel-mt-2 rel-mb-2">
-    <div class="flex">
-      <h2 class="ui header mb-0 align-self-center">
-        {{ config.get("APP_RDM_SUBCOMMUNITIES_LABEL", _("Subcommunities") ) }}
-      </h2>
-      {% if can_have_children %}
-        <a class="align-self-center rel-ml-1"
-           href="{{ url_for('invenio_communities.communities_subcommunities', pid_value=community_slug) }}">
-          {{ _("See all") }}
-        </a>
-        {% if permissions.can_update %}
-          <a class="ui mini button primary align-self-center rel-ml-1"
+  <div class="ui container theme-font communities-browse rel-mt-1 rel-mb-2">
+    {% if can_have_children %}
+      {% if permissions.can_update %}
+        <div class="subcommunities-create-buttons right floated pt-15">
+          <a class="ui mini button theme primary rel-ml-1"
              href="{{ url_for('invenio_communities.communities_new_subcommunity', pid_value=community_slug, mode='new') }}">
             {{ _("New subcollection") }}
           </a>
-          <a class="ui mini button align-self-center rel-ml-1"
+          <a class="ui mini button"
              href="{{ url_for('invenio_communities.communities_new_subcommunity', pid_value=community_slug, mode='link') }}">
             {{ _("Link existing") }}
           </a>
-        {% endif %}
+        </div>
       {% endif %}
-    </div>
+    {% endif %}
+    <h2 class="ui header mb-0 mt-10 align-self-center">
+      {{ config.get("APP_RDM_SUBCOMMUNITIES_LABEL", _("Subcommunities") ) }}
+      {% if can_have_children %}
+        <div class="sub header">
+          <a class="align-self-center rel-ml-1"
+             href="{{ url_for('invenio_communities.communities_subcommunities', pid_value=community_slug) }}">
+            {{ _("See all") }}
+          </a>
+        </div>
+      {% endif %}
+    </h2>
     {% if can_have_children %}
       <div id="subcommunities-container"
-           class="rel-mt-2"
+           class="mt-0"
            data-api-endpoint='{{ subcommunities_endpoint }}'></div>
     {% else %}
       <div class="ui icon message">

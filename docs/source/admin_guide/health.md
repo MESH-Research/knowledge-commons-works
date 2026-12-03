@@ -301,6 +301,8 @@ Often called with an OAuth token for `svc-group-collections`
 | `GET` | `https://works.hcommons.org/api/group_collections?commons_instance=&commons_group_id=` | Filtered list |
 | `GET` | `https://works.hcommons.org/api/group_collections/{slug}` | Read one |
 | `POST` | `https://works.hcommons.org/api/group_collections` | Create (Works then GETs Profiles group metadata) |
+| `PATCH` | `https://works.hcommons.org/api/group_collections/{slug}/associate` | Link an existing unlinked collection to a Commons group |
+| `PATCH` | `https://works.hcommons.org/api/group_collections/{slug}/transfer` | Move a linked collection to a different Commons group |
 | `DELETE` | `https://works.hcommons.org/api/group_collections/{slug}?commons_instance=&commons_group_id=` | Soft-delete |
 
 ```bash
@@ -330,11 +332,36 @@ curl -sS -X POST \
   }' \
   'https://works.hcommons.org/api/group_collections'
 
+curl -sS -X PATCH \
+  -H "Authorization: Bearer ${WORKS_API_TOKEN}" \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "commons_instance": "knowledgeCommons",
+    "commons_group_id": "REPLACE_WITH_REAL_GROUP_ID"
+  }' \
+  "https://works.hcommons.org/api/group_collections/${COLLECTION_SLUG}/associate"
+
+curl -sS -X PATCH \
+  -H "Authorization: Bearer ${WORKS_API_TOKEN}" \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{
+    "commons_instance": "knowledgeCommons",
+    "commons_group_id": "REPLACE_WITH_NEW_GROUP_ID",
+    "old_commons_instance": "knowledgeCommons",
+    "old_commons_group_id": "REPLACE_WITH_OLD_GROUP_ID"
+  }' \
+  "https://works.hcommons.org/api/group_collections/${COLLECTION_SLUG}/transfer"
+
 curl -sS -X DELETE \
   -H "Authorization: Bearer ${WORKS_API_TOKEN}" \
   -H 'Accept: application/json' \
   "https://works.hcommons.org/api/group_collections/${COLLECTION_SLUG}?commons_instance=knowledgeCommons&commons_group_id=${COMMONS_GROUP_ID}"
 ```
+
+Operator how-to:
+{doc}`group_collections`.
 
 ---
 
@@ -555,15 +582,33 @@ curl -sS \
   'https://works.hcommons.org/oai2d?verb=ListMetadataFormats'
 ```
 
-### Sitemap
+### Sitemap and Scholar crawl signals
+
+Sitemap and other crawler-infrastructure paths skip silent SSO for any client.
+Record HTML still runs silent SSO for browsers; configured bot User-Agents
+(`SSO_SILENT_LOGIN_SKIP_USER_AGENTS`, default `Googlebot` / `Googlebot-IA`)
+skip it on `/records/`.
 
 ```bash
-curl -sS -o /dev/null -w '%{http_code}\n' \
+# robots should advertise the sitemap and must not use Crawl-delay: 10
+curl -sS 'https://works.hcommons.org/robots.txt'
+
+# First hop (no cookies): expect 200 application/xml, not Profiles silent-login
+curl -sS -o /dev/null -w '%{http_code} %{content_type}\n' \
+  -A 'Mozilla/5.0' \
   'https://works.hcommons.org/sitemap.xml'
 
 curl -sS -o /dev/null -w '%{http_code}\n' \
-  'https://works.hcommons.org/sitemap_index_0.xml'
-
-curl -sS -o /dev/null -w '%{http_code}\n' \
   'https://works.hcommons.org/sitemap_0.xml'
+
+# Browser UA: anonymous /records/ may 302 to silent-login without _sso_checked
+curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  -A 'Mozilla/5.0 (Macintosh) Chrome/120.0.0.0' \
+  "https://works.hcommons.org/records/${RECORD_ID}"
+
+# Googlebot UA: expect 200 and citation_pdf_url under /records/.../*.pdf only
+curl -sS \
+  -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
+  "https://works.hcommons.org/records/${RECORD_ID}" \
+  | tr '"' '\n' | grep citation_pdf_url -A1 | head -20
 ```

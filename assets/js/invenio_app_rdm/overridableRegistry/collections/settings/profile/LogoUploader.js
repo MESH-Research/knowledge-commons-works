@@ -96,7 +96,6 @@ const LogoUploader = ({ community, defaultLogo, hasLogo, onError, logoMaxSize })
               key={logoUrl}
               src={logoUrl}
               fallbackSrc={logoDefault}
-              loadFallbackFirst
               fluid
               wrapped
               rounded

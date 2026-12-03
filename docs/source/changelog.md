@@ -3,7 +3,197 @@
 
 # Changes
 
-## Unreleased
+## 1.9.1 (2026-12-02)
+
+- **Upload form (bug fix)**: There was an infinite re-render bug that froze the
+  form page if a record lacked a day and/or month value (e.g., "2026-03"). This
+  is now fixed.
+
+## 1.9.0 (2026-12-02)
+
+- **Record importer**:
+  - **Zip file handling**: Distinguish properly betwen ZIP files that accompany
+    individual records and ZIP files carrying files for a record batch. When the
+    API view receives a zip file with a request, check to see whether its name
+    matches any of the filenames declared for record files in the accompanying
+    metadata.
+  - **File name sanitization**: Harmonize file name handling by using the same
+    sanitization function when the files are being renamed for upload and
+    whenever filenames and metadata file entry keys are being compared.
+- **Collections UI**: Several collection UI theme and layout improvements
+  - Includes changes to logo handling to provide stable, cacheable URLs for the
+    images, along with proper mimetypes and much longer expiries. This allows
+    client cacheing of the images, where before they had to be requested on
+    every page load.
+  - Includes reworking of collection card display and animation for a11y,
+    readability and polish
+  - Includes button and message layout fixes for collection-related search UI as
+    well as subcollection browse/search
+- **Server configuration**:
+  - Move to composing nginx conf files from templates at runtime so that we can
+    store some config values in secrets, injected into the environment when
+    necessary.
+  - Lazily load the Flask application in each forked uwsgi worker after forking
+    from the master process. This is to avoid creating pre-fork db TCP
+    connection descriptors during app initialization hooks. If those descriptors
+    are copied into the forked workers' app copies, we can get cross-wired
+    (interleaved) postgresql communication that fails.
+
+## 1.8.2 (2026-12-01)
+
+- **Google Scholar support**:
+
+Although we earlier enabled the sitemap intended to facilitate Google Scholar
+indexing of KCWorks records, this commit includes further changes intended to
+un-block GS crawler bots:
+
+- Remove api/ file download links that led to bot-forbidden routes from the
+  highwire embedded metadata on detail pages.
+- Add sitemap URL to robots.txt to surface it for bots.
+- Ensure proper mimetype is supplied for files (like PDFs) that have sometimes
+  been saved with application/octet-stream as the mimetype.
+- Exempt GS bot user agents and bot-friendly paths (like robots.txt) from SSO
+  silent login checks, since those redirects could block bot requests.
+- Bump anonymous request rate from 200/minute to 600/minute to facilitate
+  crawlers moving through sitemap (although per hour rate remains the same).
+- Embed plain-html metadata in the record detail page prior to the React
+  initialization of the dynamic detail page app. This provides GS crawlers with
+  the no-JS metadata they need. We visually hide this text (and set aria-hidden)
+  so that there is no initial flash of unstyled content.
+
+## 1.8.1 (2026-11-30)
+
+- **Importer**:
+  - Fix larger body payload limits on importer route
+  - Fix file handling so that metadata-only records can be updated to carry
+    records when the same recid is reimported.
+  - Minor formatting fixes
+  - Tests for fixed functionality
+
+## 1.8.0 (2026-11-27)
+
+- **Smarter person search**: Search with person-related fields or aliases now
+  tries first to resolve a specific KC user. If it finds one, it does an
+  intelligent search for all of that users name forms and identifiers.
+
+- **Name handling**: Harmonize natural vs inverted names across profiles,
+  search, deposit, CLI, and the remote-user-data package.
+
+  Scattered name logic treated `full_name` inconsistently as natural or inverted
+  form. This release adds inverted `user_profile.display_name` on the KCWorks
+  profile schema and wires the rest of the stack to that field.
+  - Add `display_name` to `CustomUserProfileSchema`.
+  - Bump `invenio-remote-user-data-kcworks` for centralized profile/Names/
+    creatibutor sync (`UserProfileService`, `RecordCreatibutorSyncService`,
+    Jinja `user_profile_dict`, `user-data users|records` CLIs). See that
+    package's 1.1.0 notes.
+  - Bump `invenio-modular-deposit-form` so creatibutor `person_or_org.name`
+    autofill prefers inverted/bibliographic form from profile `display_name`,
+    Names `props.display_name`, or ORCID `credit-name`.
+  - Move name-parts / creatibutor-username CLI ownership into `user-data` (drop
+    `kcworks-users name-parts` and
+    `kcworks-records update_contributors_username`; `migrate_user` now calls the
+    `user-data records` command).
+  - Relocate `UserSearchHelper` under `services/search/` and build **My Works**
+    queries from `full_name`, `display_name`, name aliases, and profile
+    identifiers so works stay findable across name forms.
+  - Resolve-first person aliases on record search (`author` / `creator` /
+    `contributor` / `user` / `name`): match a local Works user, then expand with
+    the same creatibutor clause set as My Works; fall back to literal
+    multi-field OR on miss or wildcards.
+  - Keep only `user_works_search_url` in kcworks template filters;
+    `user_profile_dict` now registers from the remote-user-data extension.
+  - Docs: field chart / ORCID provenance / `kcworks-user`·`kcworks-cited` tags
+    in user-data and Names guides; CLI and My Works search notes. See
+    [User Data Management](admin_guide/user_data_management.md#how-are-names-represented).
+
+## 1.7.1 (2026-11-26)
+
+- **Testing**: Update user data test to fit new behaviour.
+- **Importer**: Raise uwsgi timeout limit to match nginx for import route.
+- **Security (JS assets)**:
+  - raise pinned minimum package versions for js packages affected by current
+    dependabot alerts: `axios`, `react-router-dom`, `lodash`, `video.js`,
+    `admin-lte`, `shell-quote`.
+  - sync root `package.json` and `pnpm.lock` (used for testing) with the dynamic
+    versions built inside app containers by invenio-assets.
+
+## 1.7.0 (2026-11-26)
+
+- **Group collecctions**: associate existing collection or transfer collection
+  between KC groups
+  - Until now it has only been possible to link a new community to a KC group.
+    This updat3e introduces the ability to associate existing communities with
+    KC groups and to transfer that association between groups. These actions are
+    exposed through new API endpoints and protected by a combination of OAuth
+    scopes, KC group role, KCWorks role, and in some cases role in an existing
+    KCWorks collection.
+  - This version also includes tests for the new functionality, as well as a
+    reorganization of the package's test suite. It can now run either
+    stand-alone or as part of the central KCWorks test suite (as with our other
+    extension submodules.)
+- **Security**: update nginx in Alpine linux container for frontend
+
+## 1.6.0 (2026-11-25)
+
+- **Hard delete**: Introduces the ability to completely and permanently delete a
+  record and all of its associated PIDs and artifacts from KCWorks. (This does
+  not extend to removing the record from external services we do not control.)
+  Includes API and CLI interfaces restricted to administrative users with the
+  required OAuth scope.
+- **Importer**:
+  - Changes the default "all_or_none" and "clean_filesnames" settings. By
+    default the importer will not continue after errors or failures with
+    individual import records and report the mixed success and failure results.
+    It will also now sanitize filenames by default, ensuring any problematic
+    characters are removed.
+  - Raises request body size limits for the import endpoint to allow large JSON
+    metadata payloads (up to 10 Mb).
+
+## 1.5.5 (2026-11-21)
+
+- **Importer**:
+  - Fix owner comparison failure if owner of existing record is "system".
+  - Fix lazy string evaluation bug with some validation errors when collecting
+    error messages.
+  - Improve order and naming of JSON result report keys for better readability.
+  - Update import client to work with new JSON report shape.
+
+## 1.5.4 (2026-11-20)
+
+- Updates to record importer (now 1.1.0)
+  - **Error reporting**
+    - Normalize validation errors from all origins to a consistent format: lists
+      of {field, messages} with dot-separated field paths for readability.
+    - Catch ValidationErrorWithMessageAsList raised by PID failures on
+      publication _after_ schema validation passes. (This was causing 502 errors
+      that short-circuited the proper result reporting.)
+  - **Safer record cleanup**
+    - Avoid deleting records or files that weren't created during the current
+      import session. (Pre-existing drafts, but especially pre-existing
+      published records.)
+    - Document limitations to rollback of earlier successfully imported records
+      after a subsequent failure with the `all_or_none` flag.
+  - **Better partial-success handling**
+    - Correctly return HTTP 207 response after a partial success (with
+      `all_or_none=False`);
+  - **Pre-existing reviews**
+    - Properly cancel pre-existing reviews before trying to delete them.
+    - Centralize review cancellation logic in a new ReviewsHelper
+      (`services/reviews.py`)
+  - **Other refactoring**
+    - Encapsulate DOI/source-id deleted-record paths;
+  - **Other bug fixes**
+    - Fix key error caused by empty DOI field.
+  - **New/updated tests**
+    - Mixed publish-validation REST cases (all_or_none true/false)
+    - Empty-DOI / metadata error typing fixes
+    - Soft-deleted re-import service test (new)
+    - Records-helper coverage additions
+    - conftest / uv.lock tweaks
+    - tests/fixtures pointer: a18ce09 → f027b59 (source of the 3 ruff fails)
+
+## 1.5.3 (2026-11-20)
 
 - Front page:
   - fixed obsolete "publish" help link
@@ -11,6 +201,8 @@
   - clarified and added an extra sharing link to the access settings restricted
     messages
 - Bug fixes:
+  - Fix importer issue where metadata-only API imports were triggering an
+    attempt to sanitize local filenames
   - Fix regression in the ordering of CommunityService components in ext.py
   - Fix ruff errors
 

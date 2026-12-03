@@ -9,3 +9,4 @@ Disallow: /login
 Disallow: /logout
 Disallow: /records/*/preview
 Crawl-delay: 10
+Sitemap: https://works.hcommons.org/sitemap.xml

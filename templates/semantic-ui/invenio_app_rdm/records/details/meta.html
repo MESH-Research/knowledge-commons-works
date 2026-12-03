@@ -37,13 +37,10 @@
 {%- set meta_keywords = record.metadata.subjects | map(attribute="subject") | join(':') %}
 {%- set meta_url = record.links.self_html %}
 {%- set files = record.files %}
-{% if preview_file_item is defined %}
-  {%- set meta_pdf_url = preview_file_item.links.content if preview_file_item.mimetype=="application/pdf" else None %}
-{% else %}
-  {%- set meta_pdf_url = None %}
-{% endif %}
+{# citation_pdf_url comes only from UI record_file_download URLs in meta_highwire
+   (upstream App RDM pattern). Do not use preview_file_item.links.content (/api/...). #}
 <meta name="description" content="{{ meta_description }}" />
-{{- meta_highwire(record, meta_title, meta_description, meta_authors, meta_contributors, meta_editors, meta_publisher, meta_publication_date, meta_doi, meta_keywords, meta_url, meta_pdf_url, permissions, files) }}
+{{- meta_highwire(record, meta_title, meta_description, meta_authors, meta_contributors, meta_editors, meta_publisher, meta_publication_date, meta_doi, meta_keywords, meta_url, permissions=permissions, files=files) }}
 {{- meta_dublin_core(record, meta_title, meta_authors, meta_description, meta_publication_date, meta_publisher, meta_doi, meta_url) }}
 {{- meta_zotero(record) }}
 {# Open Graph / Twitter Card — social link previews, not scholarly metadata harvesters. #}

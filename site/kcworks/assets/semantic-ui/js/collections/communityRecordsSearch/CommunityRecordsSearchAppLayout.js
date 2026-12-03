@@ -12,7 +12,7 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName, currentResult
   const loading = currentResultsState.loading;
 
   return (
-    <Container className="rel-pt-2">
+    <Container className="pt-0">
       <Grid>
         <Grid.Row className="community-record-search-bar pb-10">
           <Grid.Column computer={12} tablet={16} mobile={16}>
@@ -46,7 +46,7 @@ export const CommunityRecordsSearchAppLayout = ({ config, appName, currentResult
               )}
             />
           </Grid.Column>
-          <Grid.Column tablet={7} computer={8} mobile={4} textAlign="right" className="pl-0">
+          <Grid.Column tablet={9} computer={8} mobile={4} textAlign="right" className="pl-0">
             {!loading && totalResults > 0 && (
               <Label secondary>
                 <Icon name="target" className="mobile only" />

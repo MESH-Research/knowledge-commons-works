@@ -765,6 +765,20 @@ html.cover-page {
 }
 
 // detail page
+// Crawler/no-JS bibliographic fallback inside #detail-main-content. Keep in
+// the HTML source; hide from the pre-React flash for humans.
+#record-ssr-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 #detail-main-content {
   > div {
     @media screen and (max-width: @largestMobileScreen) {
@@ -1343,6 +1357,21 @@ html.cover-page {
         }
       }
     }
+  }
+}
+
+.communities-browse {
+  .subcommunities-create-buttons {
+    position: relative;
+    z-index: 0;
+  }
+}
+
+
+.communities-subcommunities {
+  .subcommunities-create-buttons {
+    position: relative;
+    z-index: 0;
   }
 }
 

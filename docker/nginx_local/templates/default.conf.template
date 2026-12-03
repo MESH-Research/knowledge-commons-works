@@ -17,6 +17,15 @@
 # a variable, nginx uses the `resolver` defined below at request time, with the
 # `valid=10s` TTL controlling re-resolution frequency.
 
+# Prefer the client IP header for uWSGI REMOTE_ADDR when present (e.g. manual
+# CF-header tests); otherwise the connecting client. The header name is injected
+# at container start from CLOUDFRONT_REFERRER_HEADER. Mirrors production's map; local has
+# no real_ip / ALB XFF path.
+map $http_${CLOUDFRONT_REFERRER_HEADER} $trusted_client_ip {
+    default $http_${CLOUDFRONT_REFERRER_HEADER};
+    ''      $remote_addr;
+}
+
 # HTTP server
 server {
   # Redirects all requests to https. - this is in addition to HAProxy which
@@ -84,6 +93,7 @@ server {
     uwsgi_buffering off;
     uwsgi_request_buffering off;
     uwsgi_param Host $host;
+    uwsgi_param REMOTE_ADDR $trusted_client_ip;
     uwsgi_param X-Forwarded-For $proxy_add_x_forwarded_for;
     uwsgi_param X-Forwarded-Proto $scheme;
     # Pass request id to the ui server
@@ -106,6 +116,7 @@ server {
     uwsgi_send_timeout 300s;
     uwsgi_connect_timeout 60s;
     uwsgi_param Host $host;
+    uwsgi_param REMOTE_ADDR $trusted_client_ip;
     uwsgi_param X-Forwarded-For $proxy_add_x_forwarded_for;
     uwsgi_param X-Forwarded-Proto $scheme;
     uwsgi_param X-Request-ID $request_id;
@@ -122,6 +133,7 @@ server {
     uwsgi_buffering off;
     uwsgi_request_buffering off;
     uwsgi_param Host $host;
+    uwsgi_param REMOTE_ADDR $trusted_client_ip;
     uwsgi_param X-Forwarded-For $proxy_add_x_forwarded_for;
     uwsgi_param X-Forwarded-Proto $scheme;
     # Pass request id to the api server
@@ -148,6 +160,7 @@ server {
     uwsgi_send_timeout 300s;
     uwsgi_connect_timeout 180s;
     uwsgi_param Host $host;
+    uwsgi_param REMOTE_ADDR $trusted_client_ip;
     uwsgi_param X-Forwarded-For $proxy_add_x_forwarded_for;
     uwsgi_param X-Forwarded-Proto $scheme;
     # Pass request id to api server
