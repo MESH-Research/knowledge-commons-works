@@ -23,7 +23,7 @@ class HardDeleteLookupErrorCode(StrEnum):
     DRAFT_ONLY = "draft_only"
 
 
-RDM_RECORDS_MAX_TITLE_LENGTH = 260
+RDM_RECORDS_MAX_TITLE_LENGTH = 380
 """Maximum length for record and additional title fields (metadata validation)."""
 
 RDM_RECORD_SCHEMA = KCWorksRDMRecordSchema
