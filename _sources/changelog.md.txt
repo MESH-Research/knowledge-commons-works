@@ -3,6 +3,13 @@
 
 # Changes
 
+## 1.9.2 (2026-12-03)
+
+- **Importer**: Fix uwsgi config settings to properly allow a 300s extended
+  timeout on the /api/import route.
+- **Display-name utilities**: Fix a bug in db access during the display names
+  utility CLI commands.
+
 ## 1.9.1 (2026-12-02)
 
 - **Upload form (bug fix)**: There was an infinite re-render bug that froze the
