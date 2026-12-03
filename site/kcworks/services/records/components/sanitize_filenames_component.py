@@ -7,10 +7,11 @@
 
 """Service component to sanitize problematic characters in uploaded filenames."""
 
-from invenio_record_importer_kcworks.services.files import FilesHelper
 from invenio_records_resources.services.files.components.base import (
     FileServiceComponent,
 )
+
+from invenio_record_importer_kcworks.services.files import FilesHelper
 
 
 class FileNameSanitizerComponent(FileServiceComponent):
