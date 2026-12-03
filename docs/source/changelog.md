@@ -3,6 +3,12 @@
 
 # Changes
 
+## 1.9.1 (2026-12-02)
+
+- **Upload form (bug fix)**: There was an infinite re-render bug that froze the
+  form page if a record lacked a day and/or month value (e.g., "2026-03"). This
+  is now fixed.
+
 ## 1.9.0 (2026-12-02)
 
 - **Record importer**:
