@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Development Roadmap" href="roadmap.html"><link rel="prev" title="Feature Highlights" href="feature_highlights.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Changes - Knowledge Commons Works 1.9.2 documentation</title>
+        <title>Changes - Knowledge Commons Works 1.9.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Knowledge Commons Works 1.9.2 documentation</div></a>
+      <a href="index.html"><div class="brand">Knowledge Commons Works 1.9.3 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.9.2 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.9.3 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -291,7 +291,35 @@
 <section id="changes">
 <h1>Changes<a class="headerlink" href="#changes" title="Link to this heading">¶</a></h1>
 <section id="id1">
-<h2>1.9.2 (2026-12-03)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>1.9.3 (2026-12-03)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Record importer bug fixes</strong></p>
+<ul>
+<li><p><strong>Embargoed record handling</strong>: Fix loader handling of access validation
+issues. Embargoed records without any access.record value were being
+silently skipped. This is solved by fixing two issues:</p>
+<ol class="arabic simple">
+<li><p>Ensuring that validation errors from the access object validation (which
+happens separately from the main metadata validation) are picked up in
+the result object as a ValidationError; and</p></li>
+<li><p>Ensuring that records without an access.status value are assigned a
+default so that they can pass access validation. (Especially if the
+provider of the metadata assumes that <code class="docutils literal notranslate"><span class="pre">embargoed</span></code> renders the <code class="docutils literal notranslate"><span class="pre">record</span></code>
+access value unnecessary.)</p></li>
+</ol>
+</li>
+<li><p><strong>Record loader</strong>: Along with these fixes come some organizational refactors
+to improve code clarity and maintainability.</p></li>
+<li><p><strong>Testing</strong>: This version also includes a small update to CI testing
+configuration to mimic mimetype overrides added to KCWorks.</p></li>
+</ul>
+</li>
+<li><p><strong>Record title length</strong>: Increase record title length limit to 370 characters
+to allow for some member institutions’ valid titles.</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>1.9.2 (2026-12-03)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Importer</strong>: Fix uwsgi config settings to properly allow a 300s extended
 timeout on the /api/import route.</p></li>
@@ -299,16 +327,16 @@ timeout on the /api/import route.</p></li>
 utility CLI commands.</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>1.9.1 (2026-12-02)<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id3">
+<h2>1.9.1 (2026-12-02)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Upload form (bug fix)</strong>: There was an infinite re-render bug that froze the
 form page if a record lacked a day and/or month value (e.g., “2026-03”). This
 is now fixed.</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>1.9.0 (2026-12-02)<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h2>1.9.0 (2026-12-02)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Record importer</strong>:</p>
 <ul>
@@ -348,8 +376,8 @@ are copied into the forked workers’ app copies, we can get cross-wired
 </li>
 </ul>
 </section>
-<section id="id4">
-<h2>1.8.2 (2026-12-01)<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h2>1.8.2 (2026-12-01)<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Google Scholar support</strong>:</p></li>
 </ul>
@@ -372,8 +400,8 @@ the no-JS metadata they need. We visually hide this text (and set aria-hidden)
 so that there is no initial flash of unstyled content.</p></li>
 </ul>
 </section>
-<section id="id5">
-<h2>1.8.1 (2026-11-30)<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h2>1.8.1 (2026-11-30)<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Importer</strong>:</p>
 <ul>
@@ -386,8 +414,8 @@ records when the same recid is reimported.</p></li>
 </li>
 </ul>
 </section>
-<section id="id6">
-<h2>1.8.0 (2026-11-27)<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<h2>1.8.0 (2026-11-27)<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <ul>
 <li><p><strong>Smarter person search</strong>: Search with person-related fields or aliases now
 tries first to resolve a specific KC user. If it finds one, it does an
@@ -426,8 +454,8 @@ in user-data and Names guides; CLI and My Works search notes. See
 </li>
 </ul>
 </section>
-<section id="id7">
-<h2>1.7.1 (2026-11-26)<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id8">
+<h2>1.7.1 (2026-11-26)<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Testing</strong>: Update user data test to fit new behaviour.</p></li>
 <li><p><strong>Importer</strong>: Raise uwsgi timeout limit to match nginx for import route.</p></li>
@@ -442,8 +470,8 @@ versions built inside app containers by invenio-assets.</p></li>
 </li>
 </ul>
 </section>
-<section id="id8">
-<h2>1.7.0 (2026-11-26)<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h2>1.7.0 (2026-11-26)<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Group collecctions</strong>: associate existing collection or transfer collection
 between KC groups</p>
@@ -463,8 +491,8 @@ extension submodules.)</p></li>
 <li><p><strong>Security</strong>: update nginx in Alpine linux container for frontend</p></li>
 </ul>
 </section>
-<section id="id9">
-<h2>1.6.0 (2026-11-25)<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<section id="id10">
+<h2>1.6.0 (2026-11-25)<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Hard delete</strong>: Introduces the ability to completely and permanently delete a
 record and all of its associated PIDs and artifacts from KCWorks. (This does
@@ -484,8 +512,8 @@ metadata payloads (up to 10 Mb).</p></li>
 </li>
 </ul>
 </section>
-<section id="id10">
-<h2>1.5.5 (2026-11-21)<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<section id="id11">
+<h2>1.5.5 (2026-11-21)<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Importer</strong>:</p>
 <ul>
@@ -498,8 +526,8 @@ error messages.</p></li>
 </li>
 </ul>
 </section>
-<section id="id11">
-<h2>1.5.4 (2026-11-20)<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<h2>1.5.4 (2026-11-20)<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Updates to record importer (now 1.1.0)</p>
 <ul>
@@ -558,8 +586,8 @@ after a subsequent failure with the <code class="docutils literal notranslate"><
 </li>
 </ul>
 </section>
-<section id="id12">
-<h2>1.5.3 (2026-11-20)<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<section id="id13">
+<h2>1.5.3 (2026-11-20)<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Front page:</p>
 <ul>
@@ -582,8 +610,8 @@ attempt to sanitize local filenames</p></li>
 </li>
 </ul>
 </section>
-<section id="id13">
-<h2>1.5.2 (2026-11-18)<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h2>
+<section id="id14">
+<h2>1.5.2 (2026-11-18)<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Upload form</strong>: tweak layout of the error messages</p></li>
 <li><p><strong>Importer</strong>: reorganize the importer test suite in preparation for expanding
@@ -592,8 +620,8 @@ coverage of edge cases</p></li>
 rule naming after recent updates</p></li>
 </ul>
 </section>
-<section id="id14">
-<h2>1.5.1 (2026-11-18)<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+<section id="id15">
+<h2>1.5.1 (2026-11-18)<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><strong>Admin</strong>: Updated task_results endpoint for listing running Celery tasks by
 ID (admin restricted)</p></li>
@@ -602,8 +630,8 @@ python-discovery, ty</p></li>
 <li><p><strong>Testing</strong>: updated test fixtures submodule</p></li>
 </ul>
 </section>
-<section id="id15">
-<h2>1.5.0 (2026-11-17)<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<section id="id16">
+<h2>1.5.0 (2026-11-17)<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Collections (feature): subcollections now add their pre-existing records to
 the contents of their new parent collection and any other new ancestors.</p></li>
@@ -611,8 +639,8 @@ the contents of their new parent collection and any other new ancestors.</p></li
 records</p></li>
 </ul>
 </section>
-<section id="id16">
-<h2>1.4.2 (2026-11-14)<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
+<section id="id17">
+<h2>1.4.2 (2026-11-14)<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Theme: fix colours for “embargoed” label</p></li>
 <li><p>Tests</p>
@@ -623,8 +651,8 @@ records</p></li>
 </li>
 </ul>
 </section>
-<section id="id17">
-<h2>1.4.1 (2026-11-14)<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h2>
+<section id="id18">
+<h2>1.4.1 (2026-11-14)<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fix: Fix identifier collision when names sync service encountered two
 users with different usernames but the same ORCID.</p></li>
@@ -639,8 +667,8 @@ since the Names schema is not easily overridable.</p></li>
 <li><p>Security: Update soupsieve Python dependency</p></li>
 </ul>
 </section>
-<section id="id18">
-<h2>1.4.0 (2026-11-13)<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h2>
+<section id="id19">
+<h2>1.4.0 (2026-11-13)<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Feature</p>
 <ul>
@@ -650,8 +678,8 @@ API reports.</p></li>
 </li>
 </ul>
 </section>
-<section id="id19">
-<h2>1.3.2 (2026-11-12)<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h2>
+<section id="id20">
+<h2>1.3.2 (2026-11-12)<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fixes</p>
 <ul>
@@ -663,8 +691,8 @@ API reports.</p></li>
 </li>
 </ul>
 </section>
-<section id="id20">
-<h2>1.3.1 (2026-11-12)<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h2>
+<section id="id21">
+<h2>1.3.1 (2026-11-12)<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fixes</p>
 <ul>
@@ -689,8 +717,8 @@ latin1 headers</p></li>
 </li>
 </ul>
 </section>
-<section id="id21">
-<h2>1.3.0 (2026-11-11)<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h2>
+<section id="id22">
+<h2>1.3.0 (2026-11-11)<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fixes</p>
 <ul>
@@ -735,8 +763,8 @@ connections</p></li>
 </li>
 </ul>
 </section>
-<section id="id22">
-<h2>1.2.1 (2026-11-04)<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h2>
+<section id="id23">
+<h2>1.2.1 (2026-11-04)<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Importer</p>
 <ul>
@@ -770,8 +798,8 @@ TinyMCE webpack assets test Docs - Admin guide index order - new PIDs admin
 guide page</p></li>
 </ul>
 </section>
-<section id="id23">
-<h2>1.2.0 (2026-10-28)<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h2>
+<section id="id24">
+<h2>1.2.0 (2026-10-28)<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>File uploads</p>
 <ul>
@@ -813,8 +841,8 @@ guide page</p></li>
 </li>
 </ul>
 </section>
-<section id="id24">
-<h2>1.1.3 (2026-10-27)<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h2>
+<section id="id25">
+<h2>1.1.3 (2026-10-27)<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Security / dependencies</p>
 <ul>
@@ -823,8 +851,8 @@ guide page</p></li>
 </li>
 </ul>
 </section>
-<section id="id25">
-<h2>1.1.2 (2026-10-24)<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
+<section id="id26">
+<h2>1.1.2 (2026-10-24)<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Security / dependencies</p>
 <ul>
@@ -849,8 +877,8 @@ secrets by default in tests</p></li>
 </li>
 </ul>
 </section>
-<section id="id26">
-<h2>1.1.1 (2026-10-21)<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
+<section id="id27">
+<h2>1.1.1 (2026-10-21)<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>update many dependencies with reported vulnerabilities:</p>
 <ul>
@@ -867,8 +895,8 @@ nbconvert, multidict, marshmallow, pygments, setuptools</p></li>
 </li>
 </ul>
 </section>
-<section id="id27">
-<h2>1.1.0 (2026-10-20)<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h2>
+<section id="id28">
+<h2>1.1.0 (2026-10-20)<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Authentication &amp; API security</p>
 <ul>
@@ -965,8 +993,8 @@ as for certifi (which drops some compromised CA certificates).</p></li>
 </li>
 </ul>
 </section>
-<section id="id28">
-<h2>1.0.0 (2026-09-24)<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h2>
+<section id="id29">
+<h2>1.0.0 (2026-09-24)<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
 <p>This 1.0.0 release represents not only an upgrade of our underlying InvenioRDM
 platform, but a major step forward in features, stability, and security. These
 enhancements include:</p>
@@ -1139,8 +1167,8 @@ images</p></li>
 </li>
 </ul>
 </section>
-<section id="id29">
-<h2>0.8.1 (2026-06-09)<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h2>
+<section id="id30">
+<h2>0.8.1 (2026-06-09)<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fix release</p>
 <ul>
@@ -1150,8 +1178,8 @@ often causing “jammed” uploads.</p></li>
 </li>
 </ul>
 </section>
-<section id="id30">
-<h2>0.8.0 (2026-05-19)<a class="headerlink" href="#id30" title="Link to this heading">¶</a></h2>
+<section id="id31">
+<h2>0.8.0 (2026-05-19)<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
 <p>Major feature release</p>
 <ul class="simple">
 <li><p>New single-sign-on login and user-data sync system based on KCProfiles and
@@ -1213,8 +1241,8 @@ user/community flows</p></li>
 </li>
 </ul>
 </section>
-<section id="id31">
-<h2>0.7.3 (2026-02-12)<a class="headerlink" href="#id31" title="Link to this heading">¶</a></h2>
+<section id="id32">
+<h2>0.7.3 (2026-02-12)<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
 <p>Bug fix release</p>
 <ul class="simple">
 <li><p>Collections</p>
@@ -1252,8 +1280,8 @@ instances on the same machine.</p></li>
 </li>
 </ul>
 </section>
-<section id="id32">
-<h2>0.7.2 (2026-01-20)<a class="headerlink" href="#id32" title="Link to this heading">¶</a></h2>
+<section id="id33">
+<h2>0.7.2 (2026-01-20)<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Search paging and navigation improvements</p>
 <ul>
@@ -1286,8 +1314,8 @@ in many tabs at once.</p></li>
 </li>
 </ul>
 </section>
-<section id="id33">
-<h2>0.7.1 (2025-12-19)<a class="headerlink" href="#id33" title="Link to this heading">¶</a></h2>
+<section id="id34">
+<h2>0.7.1 (2025-12-19)<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fix</p>
 <ul>
@@ -1303,8 +1331,8 @@ weren’t filtered by community properly.</p></li>
 </li>
 </ul>
 </section>
-<section id="id34">
-<h2>0.7.0 (2025-12-15)<a class="headerlink" href="#id34" title="Link to this heading">¶</a></h2>
+<section id="id35">
+<h2>0.7.0 (2025-12-15)<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Major new feature: Stats dashboards for collections and KCWorks as a whole</p></li>
 <li><p>Other misc. user-facing improvements and bug fixes:</p>
@@ -1410,8 +1438,8 @@ better handling of test .env files</p></li>
 </li>
 </ul>
 </section>
-<section id="id35">
-<h2>0.5.6 (2025-09-30)<a class="headerlink" href="#id35" title="Link to this heading">¶</a></h2>
+<section id="id36">
+<h2>0.5.6 (2025-09-30)<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Upload form</p>
 <ul>
@@ -1420,8 +1448,8 @@ better handling of test .env files</p></li>
 </li>
 </ul>
 </section>
-<section id="id36">
-<h2>0.5.5 (2025-09-10)<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h2>
+<section id="id37">
+<h2>0.5.5 (2025-09-10)<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Upload form</p>
 <ul>
@@ -1431,8 +1459,8 @@ publication submissions.</p></li>
 </li>
 </ul>
 </section>
-<section id="id37">
-<h2>0.5.4 (2025-08-14)<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h2>
+<section id="id38">
+<h2>0.5.4 (2025-08-14)<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Bug fixes</p>
 <ul>
@@ -1450,8 +1478,8 @@ publication information line of search result items.</p></li>
 </li>
 </ul>
 </section>
-<section id="id38">
-<h2>0.5.3 (2025-07-17)<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h2>
+<section id="id39">
+<h2>0.5.3 (2025-07-17)<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Group collections</p>
 <ul>
@@ -1510,16 +1538,16 @@ invenio-rdm-records, invenio-vocabularies.</p></li>
 <li><p>Public roadmap updates</p></li>
 </ul>
 </section>
-<section id="id39">
-<h2>0.5.2 (2025-05-29)<a class="headerlink" href="#id39" title="Link to this heading">¶</a></h2>
+<section id="id40">
+<h2>0.5.2 (2025-05-29)<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Added a new CLI command to allow admins to bulk update a single metadata field
 to a single new fixed value for every record in a collection.</p></li>
 <li><p>Added public roadmap to the documentation.</p></li>
 </ul>
 </section>
-<section id="id40">
-<h2>0.5.1 (2025-05-13)<a class="headerlink" href="#id40" title="Link to this heading">¶</a></h2>
+<section id="id41">
+<h2>0.5.1 (2025-05-13)<a class="headerlink" href="#id41" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Removed BETA status from the site.</p>
 <ul>
@@ -2058,46 +2086,47 @@ upload form. Now, the default publisher is “Knowledge Commons”.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Changes</a><ul>
-<li><a class="reference internal" href="#id1">1.9.2 (2026-12-03)</a></li>
-<li><a class="reference internal" href="#id2">1.9.1 (2026-12-02)</a></li>
-<li><a class="reference internal" href="#id3">1.9.0 (2026-12-02)</a></li>
-<li><a class="reference internal" href="#id4">1.8.2 (2026-12-01)</a></li>
-<li><a class="reference internal" href="#id5">1.8.1 (2026-11-30)</a></li>
-<li><a class="reference internal" href="#id6">1.8.0 (2026-11-27)</a></li>
-<li><a class="reference internal" href="#id7">1.7.1 (2026-11-26)</a></li>
-<li><a class="reference internal" href="#id8">1.7.0 (2026-11-26)</a></li>
-<li><a class="reference internal" href="#id9">1.6.0 (2026-11-25)</a></li>
-<li><a class="reference internal" href="#id10">1.5.5 (2026-11-21)</a></li>
-<li><a class="reference internal" href="#id11">1.5.4 (2026-11-20)</a></li>
-<li><a class="reference internal" href="#id12">1.5.3 (2026-11-20)</a></li>
-<li><a class="reference internal" href="#id13">1.5.2 (2026-11-18)</a></li>
-<li><a class="reference internal" href="#id14">1.5.1 (2026-11-18)</a></li>
-<li><a class="reference internal" href="#id15">1.5.0 (2026-11-17)</a></li>
-<li><a class="reference internal" href="#id16">1.4.2 (2026-11-14)</a></li>
-<li><a class="reference internal" href="#id17">1.4.1 (2026-11-14)</a></li>
-<li><a class="reference internal" href="#id18">1.4.0 (2026-11-13)</a></li>
-<li><a class="reference internal" href="#id19">1.3.2 (2026-11-12)</a></li>
-<li><a class="reference internal" href="#id20">1.3.1 (2026-11-12)</a></li>
-<li><a class="reference internal" href="#id21">1.3.0 (2026-11-11)</a></li>
-<li><a class="reference internal" href="#id22">1.2.1 (2026-11-04)</a></li>
-<li><a class="reference internal" href="#id23">1.2.0 (2026-10-28)</a></li>
-<li><a class="reference internal" href="#id24">1.1.3 (2026-10-27)</a></li>
-<li><a class="reference internal" href="#id25">1.1.2 (2026-10-24)</a></li>
-<li><a class="reference internal" href="#id26">1.1.1 (2026-10-21)</a></li>
-<li><a class="reference internal" href="#id27">1.1.0 (2026-10-20)</a></li>
-<li><a class="reference internal" href="#id28">1.0.0 (2026-09-24)</a></li>
-<li><a class="reference internal" href="#id29">0.8.1 (2026-06-09)</a></li>
-<li><a class="reference internal" href="#id30">0.8.0 (2026-05-19)</a></li>
-<li><a class="reference internal" href="#id31">0.7.3 (2026-02-12)</a></li>
-<li><a class="reference internal" href="#id32">0.7.2 (2026-01-20)</a></li>
-<li><a class="reference internal" href="#id33">0.7.1 (2025-12-19)</a></li>
-<li><a class="reference internal" href="#id34">0.7.0 (2025-12-15)</a></li>
-<li><a class="reference internal" href="#id35">0.5.6 (2025-09-30)</a></li>
-<li><a class="reference internal" href="#id36">0.5.5 (2025-09-10)</a></li>
-<li><a class="reference internal" href="#id37">0.5.4 (2025-08-14)</a></li>
-<li><a class="reference internal" href="#id38">0.5.3 (2025-07-17)</a></li>
-<li><a class="reference internal" href="#id39">0.5.2 (2025-05-29)</a></li>
-<li><a class="reference internal" href="#id40">0.5.1 (2025-05-13)</a></li>
+<li><a class="reference internal" href="#id1">1.9.3 (2026-12-03)</a></li>
+<li><a class="reference internal" href="#id2">1.9.2 (2026-12-03)</a></li>
+<li><a class="reference internal" href="#id3">1.9.1 (2026-12-02)</a></li>
+<li><a class="reference internal" href="#id4">1.9.0 (2026-12-02)</a></li>
+<li><a class="reference internal" href="#id5">1.8.2 (2026-12-01)</a></li>
+<li><a class="reference internal" href="#id6">1.8.1 (2026-11-30)</a></li>
+<li><a class="reference internal" href="#id7">1.8.0 (2026-11-27)</a></li>
+<li><a class="reference internal" href="#id8">1.7.1 (2026-11-26)</a></li>
+<li><a class="reference internal" href="#id9">1.7.0 (2026-11-26)</a></li>
+<li><a class="reference internal" href="#id10">1.6.0 (2026-11-25)</a></li>
+<li><a class="reference internal" href="#id11">1.5.5 (2026-11-21)</a></li>
+<li><a class="reference internal" href="#id12">1.5.4 (2026-11-20)</a></li>
+<li><a class="reference internal" href="#id13">1.5.3 (2026-11-20)</a></li>
+<li><a class="reference internal" href="#id14">1.5.2 (2026-11-18)</a></li>
+<li><a class="reference internal" href="#id15">1.5.1 (2026-11-18)</a></li>
+<li><a class="reference internal" href="#id16">1.5.0 (2026-11-17)</a></li>
+<li><a class="reference internal" href="#id17">1.4.2 (2026-11-14)</a></li>
+<li><a class="reference internal" href="#id18">1.4.1 (2026-11-14)</a></li>
+<li><a class="reference internal" href="#id19">1.4.0 (2026-11-13)</a></li>
+<li><a class="reference internal" href="#id20">1.3.2 (2026-11-12)</a></li>
+<li><a class="reference internal" href="#id21">1.3.1 (2026-11-12)</a></li>
+<li><a class="reference internal" href="#id22">1.3.0 (2026-11-11)</a></li>
+<li><a class="reference internal" href="#id23">1.2.1 (2026-11-04)</a></li>
+<li><a class="reference internal" href="#id24">1.2.0 (2026-10-28)</a></li>
+<li><a class="reference internal" href="#id25">1.1.3 (2026-10-27)</a></li>
+<li><a class="reference internal" href="#id26">1.1.2 (2026-10-24)</a></li>
+<li><a class="reference internal" href="#id27">1.1.1 (2026-10-21)</a></li>
+<li><a class="reference internal" href="#id28">1.1.0 (2026-10-20)</a></li>
+<li><a class="reference internal" href="#id29">1.0.0 (2026-09-24)</a></li>
+<li><a class="reference internal" href="#id30">0.8.1 (2026-06-09)</a></li>
+<li><a class="reference internal" href="#id31">0.8.0 (2026-05-19)</a></li>
+<li><a class="reference internal" href="#id32">0.7.3 (2026-02-12)</a></li>
+<li><a class="reference internal" href="#id33">0.7.2 (2026-01-20)</a></li>
+<li><a class="reference internal" href="#id34">0.7.1 (2025-12-19)</a></li>
+<li><a class="reference internal" href="#id35">0.7.0 (2025-12-15)</a></li>
+<li><a class="reference internal" href="#id36">0.5.6 (2025-09-30)</a></li>
+<li><a class="reference internal" href="#id37">0.5.5 (2025-09-10)</a></li>
+<li><a class="reference internal" href="#id38">0.5.4 (2025-08-14)</a></li>
+<li><a class="reference internal" href="#id39">0.5.3 (2025-07-17)</a></li>
+<li><a class="reference internal" href="#id40">0.5.2 (2025-05-29)</a></li>
+<li><a class="reference internal" href="#id41">0.5.1 (2025-05-13)</a></li>
 <li><a class="reference internal" href="#beta13-2025-05-05">0.5.0-beta13 (2025-05-05)</a></li>
 <li><a class="reference internal" href="#beta12-2025-04-30">0.4.0-beta12 (2025-04-30)</a></li>
 <li><a class="reference internal" href="#beta11-2025-03-14">0.3.8-beta11 (2025-03-14)</a></li>
@@ -2120,7 +2149,7 @@ upload form. Now, the default publisher is “Knowledge Commons”.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=574b2d58"></script>
+</div><script src="_static/documentation_options.js?v=f333a941"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

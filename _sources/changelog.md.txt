@@ -3,6 +3,26 @@
 
 # Changes
 
+## 1.9.3 (2026-12-03)
+
+- **Record importer bug fixes**
+  - **Embargoed record handling**: Fix loader handling of access validation
+    issues. Embargoed records without any access.record value were being
+    silently skipped. This is solved by fixing two issues:
+    1. Ensuring that validation errors from the access object validation (which
+       happens separately from the main metadata validation) are picked up in
+       the result object as a ValidationError; and
+    2. Ensuring that records without an access.status value are assigned a
+       default so that they can pass access validation. (Especially if the
+       provider of the metadata assumes that `embargoed` renders the `record`
+       access value unnecessary.)
+  - **Record loader**: Along with these fixes come some organizational refactors
+    to improve code clarity and maintainability.
+  - **Testing**: This version also includes a small update to CI testing
+    configuration to mimic mimetype overrides added to KCWorks.
+- **Record title length**: Increase record title length limit to 370 characters
+  to allow for some member institutions' valid titles.
+
 ## 1.9.2 (2026-12-03)
 
 - **Importer**: Fix uwsgi config settings to properly allow a 300s extended
