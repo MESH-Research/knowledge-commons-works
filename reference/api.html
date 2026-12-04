@@ -288,10 +288,13 @@
         <article role="main" id="furo-main-content">
           <section id="api">
 <h1>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h1>
-<p>KCWorks provides a robust REST API that allows clients to perform most operations on KCWorks records and collections.</p>
+<p>KCWorks provides a robust REST API that allows clients to perform most
+operations on KCWorks records and collections.</p>
 <section id="the-inveniordm-rest-api">
 <h2>The InvenioRDM REST API<a class="headerlink" href="#the-inveniordm-rest-api" title="Link to this heading">¶</a></h2>
-<p>KCWorks is built on top of InvenioRDM, which provides a REST API for creating, managing, and querying records. This API is documented at <a class="reference external" href="https://inveniordm.docs.cern.ch/reference/rest_api_index/">https://inveniordm.docs.cern.ch/reference/rest_api_index/</a>.</p>
+<p>KCWorks is built on top of InvenioRDM, which provides a REST API for creating,
+managing, and querying records. This API is documented at
+<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/rest_api_index/">https://inveniordm.docs.cern.ch/reference/rest_api_index/</a>.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>“Collections” are referred to as “communities” in the InvenioRDM API and its documentation. To avoid confusion with the social groups that are part of the Knowledge Commons network, KCWorks uses the term “collections” in its documentation and user interface. But operations involving collections are handled via the “communities” endpoint in the InvenioRDM REST API.</p>
@@ -491,32 +494,46 @@
 </tbody>
 </table>
 </div>
-<p>Note that for some operations where authentication is required, the client must also possess the appropriate permissions. (E.g., to edit a draft work, manage collection requests, etc.)</p>
+<p>Note that for some operations where authentication is required, the client must
+also possess the appropriate permissions. (E.g., to edit a draft work, manage
+collection requests, etc.)</p>
 <p>Note that several operations are NOT possible via the REST API, including:</p>
 <ul class="simple">
 <li><p>searching draft records</p>
 <ul>
-<li><p>Draft records are by definition not intended to be distributed, and so are not discoverable via the search API until they have been published.</p></li>
+<li><p>Draft records are by definition not intended to be distributed, and so are
+not discoverable via the search API until they have been published.</p></li>
 </ul>
 </li>
 <li><p>creating a published work directly</p>
 <ul>
-<li><p>Published works can only be created by first creating a draft work and then publishing it.</p></li>
+<li><p>Published works can only be created by first creating a draft work and then
+publishing it.</p></li>
 </ul>
 </li>
 <li><p>deleting a published work</p>
 <ul>
-<li><p>Published works are generally considered to be permanent and so cannot be deleted. If desired, access to a published work, or a version of a published work, can be set to “restricted”, in which case the work is no longer discoverable via the search API.</p></li>
+<li><p>Published works are generally considered to be permanent and so cannot be
+deleted. If desired, access to a published work, or a version of a published
+work, can be set to “restricted”, in which case the work is no longer
+discoverable via the search API.</p></li>
 </ul>
 </li>
 <li><p>modifying files for a published work</p>
 <ul>
-<li><p>Again, published works are generally considered to be permanent and so their files cannot be modified. The only way to update the files associated with a published work is to create a new version of the work. If desired, access to the original version of the published work can be set to “restricted”, in which case only the new version and its files are discoverable.</p></li>
+<li><p>Again, published works are generally considered to be permanent and so their
+files cannot be modified. The only way to update the files associated with a
+published work is to create a new version of the work. If desired, access to
+the original version of the published work can be set to “restricted”, in
+which case only the new version and its files are discoverable.</p></li>
 </ul>
 </li>
 <li><p>creating or modifying user accounts</p>
 <ul>
-<li><p>The REST API endpoint for users is currently read-only. It is not possible to create or modify user accounts, or change and user profile information, via the REST API. These operations are handled via the KCWorks admin interface or via CLI commands.</p></li>
+<li><p>The REST API endpoint for users is currently read-only. It is not possible
+to create or modify user accounts, or change and user profile information,
+via the REST API. These operations are handled via the KCWorks admin
+interface or via CLI commands.</p></li>
 </ul>
 </li>
 <li><p>creating or modifying groups (permissions)</p></li>
@@ -536,12 +553,16 @@
 <li><p>Step 4: Commit the file upload</p></li>
 <li><p>Step 5: Publish the draft record</p></li>
 </ul>
-<p>If you want the work to be included in a collection at publication time, you must submit a request for the work to be published in the collection. The first four steps are the same as above, but in place of Step 5 (publication), you must submit a request for the work to be published in the collection.</p>
+<p>If you want the work to be included in a collection at publication time, you
+must submit a request for the work to be published in the collection. The first
+four steps are the same as above, but in place of Step 5 (publication), you must
+submit a request for the work to be published in the collection.</p>
 <ul class="simple">
 <li><p>Step 5: Create a review request</p></li>
 <li><p>Step 6: Submit review request</p></li>
 </ul>
-<p>If the collection in question requires review before publication, the request will not be published until the review is accepted.</p>
+<p>If the collection in question requires review before publication, the request
+will not be published until the review is accepted.</p>
 <ul class="simple">
 <li><p>Step 7: Accept and publish the record</p></li>
 </ul>
@@ -578,21 +599,44 @@ CLI: <a class="reference internal" href="../admin_guide/record_hard_delete.html"
 </section>
 <section id="streamlined-import-api">
 <h2>Streamlined Import API<a class="headerlink" href="#streamlined-import-api" title="Link to this heading">¶</a></h2>
-<p>In order to streamline the process of uploading works to KCWorks, particularly for works intended for publication in a collection, KCWorks provides a streamlined import API. This API allows clients to upload a work and its files in a single step, without the need to create a draft record, initialize file uploads, commit file uploads, or submit a review request.</p>
-<p>Why is this API needed? The InvenioRDM REST API can be fragile and difficult to use, particularly for clients who are not familiar with the system. The creation and acceptance of a review request is redundant where collection administrators are uploading works for a collection they administer. The file upload steps are also not truly stateless, introducing the possibility of a file upload being interrupted and left incomplete, even if the upload of the file’s content was successful.</p>
+<p>In order to streamline the process of uploading works to KCWorks, particularly
+for works intended for publication in a collection, KCWorks provides a
+streamlined import API. This API allows clients to upload a work and its files
+in a single step, without the need to create a draft record, initialize file
+uploads, commit file uploads, or submit a review request.</p>
+<p>Why is this API needed? The InvenioRDM REST API can be fragile and difficult to
+use, particularly for clients who are not familiar with the system. The creation
+and acceptance of a review request is redundant where collection administrators
+are uploading works for a collection they administer. The file upload steps are
+also not truly stateless, introducing the possibility of a file upload being
+interrupted and left incomplete, even if the upload of the file’s content was
+successful.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>KCWorks provides a standalone Python package <a class="reference external" href="https://github.com/MESH-Research/kcworks-import-client"><code class="docutils literal notranslate"><span class="pre">kcworks-import-client</span></code></a> that simplifies using the import API (library classes and CLI). Package documentation: <a class="reference external" href="https://mesh-research.github.io/kcworks-import-client/">kcworks-import-client docs</a>. The single-collection importer handles authentication, file uploads, and response formatting automatically. See <span class="xref std std-ref">the script documentation</span> below for a summary. For importing into multiple collections (creating collections and parent links as needed), see <span class="xref std std-ref">the multi-collection importer</span>.</p>
 </div>
 <section id="who-can-use-the-import-api">
 <h3>Who can use the import API?<a class="headerlink" href="#who-can-use-the-import-api" title="Link to this heading">¶</a></h3>
-<p>The import API is available to authorized organizations who have obtained an OAuth token for API operations. The import API places the works directly in a collection, without passing through the review process. So, the user to whom the token is issued must have sufficient permissions to publish directly in the collection. The exact role required depends on the collection’s review policy:</p>
+<p>The import API is available to authorized organizations who have obtained an
+OAuth token for API operations. The import API places the works directly in a
+collection, without passing through the review process. So, the user to whom the
+token is issued must have sufficient permissions to publish directly in the
+collection. The exact role required depends on the collection’s review policy:</p>
 <ul class="simple">
-<li><p><em>If the review policy allows managers and curators to skip the review process</em>, the user of the import API must have one of the roles “manager,” “curator,” or “owner” in the collection.</p></li>
-<li><p><em>If the review policy requires all submissions to be reviewed</em>, the user of the import API must have the “owner” role in the collection.
-The import API places the works directly in a collection, without passing through the review process. So, the user to whom the token is issued must have sufficient permissions to publish directly in the collection. The exact role required depends on the collection’s review policy:</p></li>
-<li><p><em>If the review policy allows managers and curators to skip the review process</em>, the user of the import API must have one of the roles “manager,” “curator,” or “owner” in the collection.</p></li>
-<li><p><em>If the review policy requires all submissions to be reviewed</em>, the user of the import API must have the “owner” role in the collection.</p></li>
+<li><p><em>If the review policy allows managers and curators to skip the review
+process</em>, the user of the import API must have one of the roles “manager,”
+“curator,” or “owner” in the collection.</p></li>
+<li><p><em>If the review policy requires all submissions to be reviewed</em>, the user of
+the import API must have the “owner” role in the collection. The import API
+places the works directly in a collection, without passing through the review
+process. So, the user to whom the token is issued must have sufficient
+permissions to publish directly in the collection. The exact role required
+depends on the collection’s review policy:</p></li>
+<li><p><em>If the review policy allows managers and curators to skip the review
+process</em>, the user of the import API must have one of the roles “manager,”
+“curator,” or “owner” in the collection.</p></li>
+<li><p><em>If the review policy requires all submissions to be reviewed</em>, the user of
+the import API must have the “owner” role in the collection.</p></li>
 </ul>
 </section>
 <section id="the-import-request">
@@ -635,7 +679,8 @@ Authorization: Bearer &lt;your-api-key&gt;
 </section>
 <section id="request-body">
 <h4>Request body<a class="headerlink" href="#request-body" title="Link to this heading">¶</a></h4>
-<p>This request must be made with a <code class="docutils literal notranslate"><span class="pre">multipart/form-data</span></code> request. The request body must include parts with following names:</p>
+<p>This request must be made with a <code class="docutils literal notranslate"><span class="pre">multipart/form-data</span></code> request. The request body
+must include parts with following names:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -703,7 +748,12 @@ Authorization: Bearer &lt;your-api-key&gt;
 </section>
 <section id="identifying-the-owners-of-the-work">
 <h4>Identifying the owners of the work<a class="headerlink" href="#identifying-the-owners-of-the-work" title="Link to this heading">¶</a></h4>
-<p>The array of owners, if provided in a metadata object’s <code class="docutils literal notranslate"><span class="pre">parent.access.owned_by</span></code> property, must include at least the full name and email address of the users to be added as owners of the work. If the user already has a Knowledge Commons account, their username should also be provided. Additional identifiers (e.g., ORCID) may be provided as well to help avoid duplicate accounts, since a KCWorks account will be created for each user if they do not already have one.</p>
+<p>The array of owners, if provided in a metadata object’s <code class="docutils literal notranslate"><span class="pre">parent.access.owned_by</span></code>
+property, must include at least the full name and email address of the users to
+be added as owners of the work. If the user already has a Knowledge Commons
+account, their username should also be provided. Additional identifiers (e.g.,
+ORCID) may be provided as well to help avoid duplicate accounts, since a KCWorks
+account will be created for each user if they do not already have one.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -763,30 +813,61 @@ identifiers. See
 <span class="p">]</span>
 </pre></div>
 </div>
-<p>Note that it is <em>not</em> assumed that the creators of a work should be the work’s owners. The creators will only be added as owners if each of them is listed in the <code class="docutils literal notranslate"><span class="pre">access.owned_by</span></code> property of the work’s metadata object.</p>
+<p>Note that it is <em>not</em> assumed that the creators of a work should be the work’s
+owners. The creators will only be added as owners if each of them is listed in
+the <code class="docutils literal notranslate"><span class="pre">access.owned_by</span></code> property of the work’s metadata object.</p>
 <blockquote>
-<div><p>Note, too, that only the first member of the owners array will technically be assigned as the work’s owner in KCWorks. The other owners will be assigned access grants to the work with “manage” permissions.</p>
+<div><p>Note, too, that only the first member of the owners array will technically be
+assigned as the work’s owner in KCWorks. The other owners will be assigned
+access grants to the work with “manage” permissions.</p>
 </div></blockquote>
 </section>
 <section id="kc-accounts-for-work-owners">
 <h4>KC accounts for work owners<a class="headerlink" href="#kc-accounts-for-work-owners" title="Link to this heading">¶</a></h4>
-<p>KCWorks will create an internal KCWorks account for each work owner who does not already have an account on Knowledge Commons. Note that this <em>does not</em> create a full Knowledge Commons account. The owner will still need to visit Knowledge Commons to create an account through the usual registration process. When they do so, their KCWorks account will be linked to their Knowledge Commons account and they will be able to manage and edit their uploaded works.</p>
+<p>KCWorks will create an internal KCWorks account for each work owner who does not
+already have an account on Knowledge Commons. Note that this <em>does not</em> create a
+full Knowledge Commons account. The owner will still need to visit Knowledge
+Commons to create an account through the usual registration process. When they
+do so, their KCWorks account will be linked to their Knowledge Commons account
+and they will be able to manage and edit their uploaded works.</p>
 <blockquote>
-<div><p>It is vital that the owner provide an identifier when they create their Knowledge Commons account that matches an identifier provided for them in the <code class="docutils literal notranslate"><span class="pre">owned_by</span></code> property of the work’s metadata object. This allows KCWorks to link the owner’s KCWorks account to their Knowledge Commons account after they register. The connecting identifier may be</p>
+<div><p>It is vital that the owner provide an identifier when they create their
+Knowledge Commons account that matches an identifier provided for them in the
+<code class="docutils literal notranslate"><span class="pre">owned_by</span></code> property of the work’s metadata object. This allows KCWorks to link
+the owner’s KCWorks account to their Knowledge Commons account after they
+register. The connecting identifier may be</p>
 <ul class="simple">
 <li><p>the same primary email address</p></li>
 <li><p>the same ORCID identifier</p></li>
 </ul>
 </div></blockquote>
-<p>If an owner does not already belong to the collection to which the records are being imported, that owner will also be added to the collection’s membership with the “reader” role. The allows them access to any records restricted to the collection’s membership, but does not afford them any additional permissions. What it does mean is that collection managers will be able to see all of the work owners in the list of collection members on the collection’s landing page.</p>
+<p>If an owner does not already belong to the collection to which the records are
+being imported, that owner will also be added to the collection’s membership
+with the “reader” role. The allows them access to any records restricted to the
+collection’s membership, but does not afford them any additional permissions.
+What it does mean is that collection managers will be able to see all of the
+work owners in the list of collection members on the collection’s landing page.</p>
 </section>
 <section id="email-notifications-for-work-owners">
 <h4>Email notifications for work owners<a class="headerlink" href="#email-notifications-for-work-owners" title="Link to this heading">¶</a></h4>
-<p>When a work is imported into a collection, the work owners will receive an email notification only if the <code class="docutils literal notranslate"><span class="pre">notify_record_owners</span></code> parameter is set to <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code>. (The default is <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>.) This email will include a link to the work’s landing page on KCWorks. The email subject line and the email template used for this notification are configurable on a collection-by-collection basis. Authorized organizations should discuss the desired content with the KCWorks team.</p>
-<p>For KCWorks developers: The configuration for this email is found in the config variable <code class="docutils literal notranslate"><span class="pre">RECORD_IMPORTER_COMMUNITIES</span></code> in the KCWorks instance’s <code class="docutils literal notranslate"><span class="pre">invenio.cfg</span></code> file. This is a dictionary whose keys are the collection slugs and whose values are dictionaries with the following keys:</p>
+<p>When a work is imported into a collection, the work owners will receive an email
+notification only if the <code class="docutils literal notranslate"><span class="pre">notify_record_owners</span></code> parameter is set to <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code>.
+(The default is <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>.) This email will include a link to the work’s landing
+page on KCWorks. The email subject line and the email template used for this
+notification are configurable on a collection-by-collection basis. Authorized
+organizations should discuss the desired content with the KCWorks team.</p>
+<p>For KCWorks developers: The configuration for this email is found in the config
+variable <code class="docutils literal notranslate"><span class="pre">RECORD_IMPORTER_COMMUNITIES</span></code> in the KCWorks instance’s <code class="docutils literal notranslate"><span class="pre">invenio.cfg</span></code>
+file. This is a dictionary whose keys are the collection slugs and whose values
+are dictionaries with the following keys:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">email_subject_import</span></code>: The subject line for the email notification.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">email_template_import</span></code>: The name of the Jinja2 template file to use for the email notification. These templates must be located in the <code class="docutils literal notranslate"><span class="pre">templates/security/email</span></code> directory. One template file with an <code class="docutils literal notranslate"><span class="pre">.html</span></code> extension and one with a <code class="docutils literal notranslate"><span class="pre">.txt</span></code> extension are required, with identical names apart from the extension. The name provided in the <code class="docutils literal notranslate"><span class="pre">email_template_import</span></code> key should be the filename without the <code class="docutils literal notranslate"><span class="pre">.html</span></code> or <code class="docutils literal notranslate"><span class="pre">.txt</span></code> extension.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">email_template_import</span></code>: The name of the Jinja2 template file to use for the
+email notification. These templates must be located in the
+<code class="docutils literal notranslate"><span class="pre">templates/security/email</span></code> directory. One template file with an <code class="docutils literal notranslate"><span class="pre">.html</span></code>
+extension and one with a <code class="docutils literal notranslate"><span class="pre">.txt</span></code> extension are required, with identical names
+apart from the extension. The name provided in the <code class="docutils literal notranslate"><span class="pre">email_template_import</span></code> key
+should be the filename without the <code class="docutils literal notranslate"><span class="pre">.html</span></code> or <code class="docutils literal notranslate"><span class="pre">.txt</span></code> extension.</p></li>
 </ul>
 <p>The template will receive the following variables:</p>
 <ul class="simple">
@@ -798,8 +879,15 @@ identifiers. See
 </section>
 <section id="identifying-the-work-for-import">
 <h4>Identifying the work for import<a class="headerlink" href="#identifying-the-work-for-import" title="Link to this heading">¶</a></h4>
-<p>It is crucial that each work to be imported is assigned a unique identifier. This may be an identifier used internally by the importing organization, it may be a universally unique string such as a UUID, or it may be a universal identifier such as a DOI or a handle. In either case it must be unique across all works to be imported for the collection. This identifier will be used to identify the work in the response, and will be used to identify the work when checking for duplicate imports.</p>
-<p>By default, the identifier is provided in the <code class="docutils literal notranslate"><span class="pre">metadata</span></code> object as an <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> array with the scheme <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>. E.g.,</p>
+<p>It is crucial that each work to be imported is assigned a unique identifier.
+This may be an identifier used internally by the importing organization, it may
+be a universally unique string such as a UUID, or it may be a universal
+identifier such as a DOI or a handle. In either case it must be unique across
+all works to be imported for the collection. This identifier will be used to
+identify the work in the response, and will be used to identify the work when
+checking for duplicate imports.</p>
+<p>By default, the identifier is provided in the <code class="docutils literal notranslate"><span class="pre">metadata</span></code> object as an
+<code class="docutils literal notranslate"><span class="pre">identifiers</span></code> array with the scheme <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>. E.g.,</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span>
@@ -811,27 +899,41 @@ identifiers. See
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>To use a different scheme for deduplication, set the request form field <code class="docutils literal notranslate"><span class="pre">id_scheme</span></code> (and optionally <code class="docutils literal notranslate"><span class="pre">alternate_id_scheme</span></code>) to that scheme name, and use the same scheme in each work’s <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code>. The scheme must already be defined in KCWorks (<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the KCWorks team for addition before import. Built-in import-oriented schemes include <code class="docutils literal notranslate"><span class="pre">import-recid</span></code> and <code class="docutils literal notranslate"><span class="pre">neh-recid</span></code>. DOI values in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> are also used for matching when present.</p>
+<p>To use a different scheme for deduplication, set the request form field
+<code class="docutils literal notranslate"><span class="pre">id_scheme</span></code> (and optionally <code class="docutils literal notranslate"><span class="pre">alternate_id_scheme</span></code>) to that scheme name, and use
+the same scheme in each work’s <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code>. The scheme must already
+be defined in KCWorks (<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the
+KCWorks team for addition before import. Built-in import-oriented schemes
+include <code class="docutils literal notranslate"><span class="pre">import-recid</span></code> and <code class="docutils literal notranslate"><span class="pre">neh-recid</span></code>. DOI values in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> are also used
+for matching when present.</p>
 </section>
 <section id="import-existing-record-files">
 <span id="files-when-re-importing-an-existing-work-no-updates-is-false"></span><h4>Files when re-importing an existing work (<code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code>)<a class="headerlink" href="#import-existing-record-files" title="Link to this heading">¶</a></h4>
-<p>When an import matches an existing draft or published work and <code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code> (the default), or when <code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> but metadata is unchanged so the load continues, KCWorks reconciles files against the existing record as follows:</p>
+<p>When an import matches an existing draft or published work and <code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is
+<code class="docutils literal notranslate"><span class="pre">&quot;false&quot;</span></code> (the default), or when <code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> but metadata is
+unchanged so the load continues, KCWorks reconciles files against the existing
+record as follows:</p>
 <ul class="simple">
 <li><p>Same filename (key) and same size → leave the existing file; no re-upload.</p></li>
-<li><p>Same filename but different size, or a file still marked pending → delete the existing object and upload the new file.</p></li>
+<li><p>Same filename but different size, or a file still marked pending → delete the
+existing object and upload the new file.</p></li>
 <li><p>Filename present only in the import payload → upload as a new file.</p></li>
 <li><p>Filename present only on the existing record → delete it from the record.</p></li>
 </ul>
-<p>Comparison is by <strong>filename and size</strong>, not by checksum or byte content. Two different files with the same name and size are treated as unchanged.</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> and metadata <strong>differs</strong>, the import stops before this file step; existing files are not modified.</p>
+<p>Comparison is by <strong>filename and size</strong>, not by checksum or byte content. Two
+different files with the same name and size are treated as unchanged.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">no_updates</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> and metadata <strong>differs</strong>, the import stops before
+this file step; existing files are not modified.</p>
 </section>
 </section>
 <section id="example-import-request">
 <h3>Example import request<a class="headerlink" href="#example-import-request" title="Link to this heading">¶</a></h3>
-<p>The following example shows a request to import a single work with two files and a single owner.</p>
+<p>The following example shows a request to import a single work with two files and
+a single owner.</p>
 <section id="metadata-json-object">
 <h4>Metadata JSON object<a class="headerlink" href="#metadata-json-object" title="Link to this heading">¶</a></h4>
-<p>The metadata JSON string for a journal article with a PDF file and a Word file, with a single owner might look like the sample below.</p>
+<p>The metadata JSON string for a journal article with a PDF file and a Word file,
+with a single owner might look like the sample below.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The metadata must be provided as an array of metadata objects, even if it contains only a single object.</p>
@@ -913,7 +1015,8 @@ identifiers. See
 </section>
 <section id="id6">
 <h4>Request<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
-<p>To submit the article to be included in the <code class="docutils literal notranslate"><span class="pre">my-organization</span></code> collection, one might use a command line tool like <code class="docutils literal notranslate"><span class="pre">curl</span></code>, with the following command.</p>
+<p>To submit the article to be included in the <code class="docutils literal notranslate"><span class="pre">my-organization</span></code> collection, one
+might use a command line tool like <code class="docutils literal notranslate"><span class="pre">curl</span></code>, with the following command.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">works</span><span class="o">.</span><span class="n">hcommons</span><span class="o">.</span><span class="n">org</span><span class="o">/</span><span class="n">api</span><span class="o">/</span><span class="n">import</span><span class="o">/</span><span class="n">my</span><span class="o">-</span><span class="n">collection</span><span class="o">-</span><span class="nb">id</span> \
   <span class="o">-</span><span class="n">H</span> <span class="s2">"Content-Type: multipart/form-data"</span> \
   <span class="o">-</span><span class="n">H</span> <span class="s2">"Accept: application/json"</span> \
@@ -923,21 +1026,80 @@ identifiers. See
   <span class="o">-</span><span class="n">F</span> <span class="s2">"metadata={// ... metadata JSON object goes here as a string ... //}"</span>
 </pre></div>
 </div>
-<p>Of course, in most cases the request will be made programmatically, not via a command line tool. The syntax for the request will vary depending on the programming language and tools being used.</p>
+<p>Of course, in most cases the request will be made programmatically, not via a
+command line tool. The syntax for the request will vary depending on the
+programming language and tools being used.</p>
+</section>
+</section>
+<section id="overriding-specific-metadata-fields">
+<h3>Overriding specific metadata fields<a class="headerlink" href="#overriding-specific-metadata-fields" title="Link to this heading">¶</a></h3>
+<section id="overriding-the-record-created-date">
+<h4>Overriding the record “created” date<a class="headerlink" href="#overriding-the-record-created-date" title="Link to this heading">¶</a></h4>
+<p>Normally, when KCWorks creates a new work record, it places an ISO 8601
+timestamp with the current date and time (UTC timezone) in the record’s
+“created” field. This can cause problems with things like statistics generation.
+The history of record additions to the source system for an import end up being
+lost, and it looks (on the KCWorks collection stats dashboard) like all records
+were added at the time of import into KCWorks.</p>
+<p>The streamlined import API solves this problem by optionally overriding the
+automatic “created” datestamp. If you wish to back-date the imported work’s
+“created” datestamp, simply place a “created” field at the root level of the
+work’s import JSON metadata like this:</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"created"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2026-12-03T00:06:53.841671+00:00"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// ...</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">// ...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The importer will replace the automatic import timestamp with the supplied date
+and time.</p>
+<p>The automatic timestamp is an ISO 8601 string with a UTC offset, for example
+2021-11-10T15:06:20.123456+00:00. For an override “created” date and time, you
+must also provide a similar ISO 8601 date string. If you include a timezone
+offset, this can be included in one of two formats:</p>
+<ul class="simple">
+<li><p>2021-11-10T15:06:20Z</p></li>
+<li><p>2021-11-10T15:06:20+00:00</p></li>
+</ul>
+<p>Any offset is converted to UTC. You may also use a naive string with no offset:</p>
+<ul class="simple">
+<li><p>2021-11-10T15:06:20</p></li>
+</ul>
+<p>In this case the string will be assumed to be in UTC time. It is also allowable
+to provide more basic dates like these:</p>
+<ul class="simple">
+<li><p>2021-11-10 (becomes 2021-11-10T00:00:00+00:00</p></li>
+<li><p>2021-11 (becomes 2021-11-01T00:00:00+00:00)</p></li>
+<li><p>2021 (becomes 2021-01-01T00:00:00+00:00)</p></li>
+</ul>
+<p>If month and day are provided, the order must be year-month-day.</p>
+<p>If no “created” datestamp is included, the import API simply leaves the
+automatic timestamp on the imported record.</p>
 </section>
 </section>
 <section id="using-the-kcworks-api-importer-script">
 <h3>Using the KCWorks API Importer Script<a class="headerlink" href="#using-the-kcworks-api-importer-script" title="Link to this heading">¶</a></h3>
-<p id="kcworks-api-importer-script">KCWorks provides a standalone Python package that simplifies the process of importing works via the import API. The package (<a class="reference external" href="https://github.com/MESH-Research/kcworks-import-client"><code class="docutils literal notranslate"><span class="pre">kcworks-import-client</span></code></a>, module <code class="docutils literal notranslate"><span class="pre">kcworks_import_client</span></code>) handles authentication, file uploads, multipart form data encoding, and provides human-readable success and error messages. Full client documentation: <a class="reference external" href="https://mesh-research.github.io/kcworks-import-client/">kcworks-import-client docs</a>.</p>
+<p id="kcworks-api-importer-script">KCWorks provides a standalone Python package that simplifies the process of
+importing works via the import API. The package
+(<a class="reference external" href="https://github.com/MESH-Research/kcworks-import-client"><code class="docutils literal notranslate"><span class="pre">kcworks-import-client</span></code></a>,
+module <code class="docutils literal notranslate"><span class="pre">kcworks_import_client</span></code>) handles authentication, file uploads, multipart
+form data encoding, and provides human-readable success and error messages. Full
+client documentation:
+<a class="reference external" href="https://mesh-research.github.io/kcworks-import-client/">kcworks-import-client docs</a>.</p>
 <section id="requirements">
 <h4>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h4>
-<p>The client requires Python 3.12 or later and the <code class="docutils literal notranslate"><span class="pre">requests</span></code> library. Install from the monorepo package directory:</p>
+<p>The client requires Python 3.12 or later and the <code class="docutils literal notranslate"><span class="pre">requests</span></code> library. Install
+from the monorepo package directory:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>site/kcworks/dependencies/kcworks-import-client
 <span class="c1"># or with uv:</span>
 uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>site/kcworks/dependencies/kcworks-import-client
 </pre></div>
 </div>
-<p>This installs the <code class="docutils literal notranslate"><span class="pre">kcworks-api-importer</span></code> and <code class="docutils literal notranslate"><span class="pre">kcworks-multi-collection-importer</span></code> console commands.</p>
+<p>This installs the <code class="docutils literal notranslate"><span class="pre">kcworks-api-importer</span></code> and <code class="docutils literal notranslate"><span class="pre">kcworks-multi-collection-importer</span></code>
+console commands.</p>
 </section>
 <section id="library-api">
 <h4>Library API<a class="headerlink" href="#library-api" title="Link to this heading">¶</a></h4>
@@ -956,7 +1118,10 @@ uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </s
 <span class="n">multi</span> <span class="o">=</span> <span class="n">importer</span><span class="o">.</span><span class="n">run_manifest</span><span class="p">(</span><span class="s2">"manifest.json"</span><span class="p">,</span> <span class="n">assign_parents</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">ImportResult</span></code> / <code class="docutils literal notranslate"><span class="pre">MultiCollectionImportResult</span></code> are returned for HTTP outcomes; transport failures raise <code class="docutils literal notranslate"><span class="pre">ImportRequestError</span></code>. Prefer these classes over the CLI-oriented <code class="docutils literal notranslate"><span class="pre">import_works(...)</span></code> helper (which prints status and returns an exit code).</p>
+<p><code class="docutils literal notranslate"><span class="pre">ImportResult</span></code> / <code class="docutils literal notranslate"><span class="pre">MultiCollectionImportResult</span></code> are returned for HTTP outcomes;
+transport failures raise <code class="docutils literal notranslate"><span class="pre">ImportRequestError</span></code>. Prefer these classes over the
+CLI-oriented <code class="docutils literal notranslate"><span class="pre">import_works(...)</span></code> helper (which prints status and returns an exit
+code).</p>
 </section>
 <section id="command-line-arguments">
 <h4>Command-Line Arguments<a class="headerlink" href="#command-line-arguments" title="Link to this heading">¶</a></h4>
@@ -1048,13 +1213,18 @@ python<span class="w"> </span>-m<span class="w"> </span>kcworks_import_client.ap
 </section>
 <section id="response-handling">
 <h4>Response Handling<a class="headerlink" href="#response-handling" title="Link to this heading">¶</a></h4>
-<p>The script provides human-readable output for both successful and failed imports:</p>
+<p>The script provides human-readable output for both successful and failed
+imports:</p>
 <ul class="simple">
-<li><p><strong>Success (201)</strong>: Shows checkmark, number of records imported, record IDs, and URLs</p></li>
-<li><p><strong>Partial success (207)</strong>: Shows warning, lists successful and failed records with error details</p></li>
-<li><p><strong>Failure (400, 403, 500)</strong>: Shows error message, explains the issue, and lists failed records with specific errors</p></li>
+<li><p><strong>Success (201)</strong>: Shows checkmark, number of records imported, record IDs,
+and URLs</p></li>
+<li><p><strong>Partial success (207)</strong>: Shows warning, lists successful and failed records
+with error details</p></li>
+<li><p><strong>Failure (400, 403, 500)</strong>: Shows error message, explains the issue, and
+lists failed records with specific errors</p></li>
 </ul>
-<p>If an output path is provided, the full API response is also saved to that file as formatted JSON (or plain text if the response is not JSON).</p>
+<p>If an output path is provided, the full API response is also saved to that file
+as formatted JSON (or plain text if the response is not JSON).</p>
 </section>
 <section id="exit-codes">
 <h4>Exit Codes<a class="headerlink" href="#exit-codes" title="Link to this heading">¶</a></h4>
@@ -1066,8 +1236,16 @@ python<span class="w"> </span>-m<span class="w"> </span>kcworks_import_client.ap
 </section>
 <section id="using-the-multi-collection-importer-script">
 <h3>Using the Multi-Collection Importer Script<a class="headerlink" href="#using-the-multi-collection-importer-script" title="Link to this heading">¶</a></h3>
-<p id="kcworks-multi-collection-importer-script">For bulk imports that span multiple collections, use <a class="reference external" href="https://github.com/MESH-Research/knowledge-commons-works/tree/main/site/kcworks/dependencies/kcworks-import-client"><code class="docutils literal notranslate"><span class="pre">kcworks-multi-collection-importer</span></code></a> (<code class="docutils literal notranslate"><span class="pre">kcworks_import_client.multi_collection_importer</span></code>). Install with the <code class="docutils literal notranslate"><span class="pre">yaml</span></code> extra if you use YAML manifests (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;site/kcworks/dependencies/kcworks-import-client[yaml]&quot;</span></code>). It reads a JSON or YAML <strong>manifest</strong>, creates any missing collections via the communities API, optionally links parent/child collections, and then calls the same import logic as the single-collection importer for each entry.</p>
-<p>The single-collection importer remains usable on its own. The multi-collection wrapper is for when you want one command driven by a manifest.</p>
+<p id="kcworks-multi-collection-importer-script">For bulk imports that span multiple collections, use
+<a class="reference external" href="https://github.com/MESH-Research/knowledge-commons-works/tree/main/site/kcworks/dependencies/kcworks-import-client"><code class="docutils literal notranslate"><span class="pre">kcworks-multi-collection-importer</span></code></a>
+(<code class="docutils literal notranslate"><span class="pre">kcworks_import_client.multi_collection_importer</span></code>). Install with the <code class="docutils literal notranslate"><span class="pre">yaml</span></code>
+extra if you use YAML manifests
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;site/kcworks/dependencies/kcworks-import-client[yaml]&quot;</span></code>). It
+reads a JSON or YAML <strong>manifest</strong>, creates any missing collections via the
+communities API, optionally links parent/child collections, and then calls the
+same import logic as the single-collection importer for each entry.</p>
+<p>The single-collection importer remains usable on its own. The multi-collection
+wrapper is for when you want one command driven by a manifest.</p>
 <section id="manifest-format">
 <h4>Manifest format<a class="headerlink" href="#manifest-format" title="Link to this heading">¶</a></h4>
 <p>YAML example:</p>
@@ -1112,23 +1290,40 @@ python<span class="w"> </span>-m<span class="w"> </span>kcworks_import_client.ap
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>Relative paths in the manifest are resolved against the manifest file’s directory. YAML manifests require <a class="reference external" href="https://pyyaml.org/">PyYAML</a>.</p>
-<p>Each collection <strong>slug</strong> may appear only once in a given manifest. The importer treats that as a single create/link/import batch for that collection. Duplicate slugs are not supported as multiple batches (later rows silently override earlier ones for the same slug). To import more records into a collection later, use another manifest run or the single-collection importer.</p>
+<p>Relative paths in the manifest are resolved against the manifest file’s
+directory. YAML manifests require <a class="reference external" href="https://pyyaml.org/">PyYAML</a>.</p>
+<p>Each collection <strong>slug</strong> may appear only once in a given manifest. The importer
+treats that as a single create/link/import batch for that collection. Duplicate
+slugs are not supported as multiple batches (later rows silently override
+earlier ones for the same slug). To import more records into a collection later,
+use another manifest run or the single-collection importer.</p>
 <p>Optional per-entry fields:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">id_scheme</span></code> / <code class="docutils literal notranslate"><span class="pre">alternate_id_scheme</span></code> — override the CLI defaults for that collection. Schemes must already be defined in KCWorks (<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the KCWorks team for addition before import.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">notify_record_owners</span></code> — <code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code> for that collection; overrides <code class="docutils literal notranslate"><span class="pre">--notify-record-owners</span></code> for the entry.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">no_updates</span></code> — <code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code> for that collection; overrides <code class="docutils literal notranslate"><span class="pre">--no-updates</span></code> for the entry. Default is to allow metadata updates on existing matches (with file reconciliation as in <span class="xref std std-ref">api:import-existing-record-files</span>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">id_scheme</span></code> / <code class="docutils literal notranslate"><span class="pre">alternate_id_scheme</span></code> — override the CLI defaults for that
+collection. Schemes must already be defined in KCWorks
+(<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the KCWorks team for
+addition before import.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">notify_record_owners</span></code> — <code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code> for that collection; overrides
+<code class="docutils literal notranslate"><span class="pre">--notify-record-owners</span></code> for the entry.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">no_updates</span></code> — <code class="docutils literal notranslate"><span class="pre">true</span></code>/<code class="docutils literal notranslate"><span class="pre">false</span></code> for that collection; overrides <code class="docutils literal notranslate"><span class="pre">--no-updates</span></code>
+for the entry. Default is to allow metadata updates on existing matches (with
+file reconciliation as in <span class="xref std std-ref">api:import-existing-record-files</span>).</p></li>
 </ul>
 </section>
 <section id="parent-child-links">
 <h4>Parent / child links<a class="headerlink" href="#parent-child-links" title="Link to this heading">¶</a></h4>
-<p>With <code class="docutils literal notranslate"><span class="pre">--assign-parents</span></code>, entries that list <code class="docutils literal notranslate"><span class="pre">parent_slug</span></code> are linked under that parent. The script:</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">--assign-parents</span></code>, entries that list <code class="docutils literal notranslate"><span class="pre">parent_slug</span></code> are linked under that
+parent. The script:</p>
 <ol class="arabic simple">
-<li><p>Ensures the parent has <code class="docutils literal notranslate"><span class="pre">children.allow=true</span></code> (collection owners can set this on KCWorks).</p></li>
-<li><p>Submits a subcommunity <strong>join-request</strong>. When the OAuth user owns both collections, the request is <strong>auto-accepted</strong> and the link is created immediately.</p></li>
+<li><p>Ensures the parent has <code class="docutils literal notranslate"><span class="pre">children.allow=true</span></code> (collection owners can set this
+on KCWorks).</p></li>
+<li><p>Submits a subcommunity <strong>join-request</strong>. When the OAuth user owns both
+collections, the request is <strong>auto-accepted</strong> and the link is created
+immediately.</p></li>
 </ol>
-<p>See <a class="reference internal" href="../admin_guide/collection_hierarchy.html"><span class="std std-doc">Collection hierarchy and subcollection requests</span></a> for the full operator documentation on collection hierarchy.</p>
+<p>See
+<a class="reference internal" href="../admin_guide/collection_hierarchy.html"><span class="std std-doc">Collection hierarchy and subcollection requests</span></a>
+for the full operator documentation on collection hierarchy.</p>
 </section>
 <section id="id7">
 <h4>Command-Line Arguments<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
@@ -1186,10 +1381,14 @@ python<span class="w"> </span>-m<span class="w"> </span>kcworks_import_client.ap
 </div>
 <p>This response will include a JSON object with the following fields:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>: The status of the import request, which will be “success” if the import request was successful.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code>: A message describing the import request. (In a successful import, this will be “All records were successfully imported”.)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">errors</span></code>: An array of JSON objects, one for each record that failed to be created. (In a successful import, this array will be empty.)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">imported_records</span></code>: An array of JSON objects, one for each record that was successfully imported (created or updated) in the operation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">status</span></code>: The status of the import request, which will be “success” if the
+import request was successful.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">message</span></code>: A message describing the import request. (In a successful import,
+this will be “All records were successfully imported”.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">errors</span></code>: An array of JSON objects, one for each record that failed to be
+created. (In a successful import, this array will be empty.)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">imported_records</span></code>: An array of JSON objects, one for each record that was
+successfully imported (created or updated) in the operation.</p></li>
 </ul>
 <p>Each object in the <code class="docutils literal notranslate"><span class="pre">imported_records</span></code> array will have the following fields:</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -1297,16 +1496,33 @@ python<span class="w"> </span>-m<span class="w"> </span>kcworks_import_client.ap
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
 </pre></div>
 </div>
-<p>This response is returned when some of the provided metadata for all of the works to be imported is malformed or invalid. This indicates that <em>none of the works has been created</em> and a new request must be made with corrected metadata. This response will only be received if either
-a. the <code class="docutils literal notranslate"><span class="pre">strict_validation</span></code> request parameter was set to “true” and all of the supplied metadata objects raise validation errors, or
-b. the <code class="docutils literal notranslate"><span class="pre">strict_validation</span></code> parameter is set to “false”, but the validation errors affected fields that are required for the works to be created.
-c. the <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> request parameter is set to “true” and some of the supplied metadata objects raise validation errors.</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> and a later item fails after earlier items already succeeded, the importer tries to undo those earlier successes before returning this error response. As warned above, that is <strong>not</strong> a full transactional rollback: successful edits to pre-existing records may remain. Only new creations and still-open edit drafts this import opened are deleted; drafts that already existed, and updates already re-published onto a pre-existing work, are left as-is.</p>
-<p>The response will include a JSON object with the same shape as the successful response, but with the following differences:</p>
+<p>This response is returned when some of the provided metadata for all of the
+works to be imported is malformed or invalid. This indicates that <em>none of the
+works has been created</em> and a new request must be made with corrected metadata.
+This response will only be received if either a. the <code class="docutils literal notranslate"><span class="pre">strict_validation</span></code> request
+parameter was set to “true” and all of the supplied metadata objects raise
+validation errors, or b. the <code class="docutils literal notranslate"><span class="pre">strict_validation</span></code> parameter is set to “false”,
+but the validation errors affected fields that are required for the works to be
+created. c. the <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> request parameter is set to “true” and some of the
+supplied metadata objects raise validation errors.</p>
+<p>When <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> and a later item fails after earlier items
+already succeeded, the importer tries to undo those earlier successes before
+returning this error response. As warned above, that is <strong>not</strong> a full
+transactional rollback: successful edits to pre-existing records may remain.
+Only new creations and still-open edit drafts this import opened are deleted;
+drafts that already existed, and updates already re-published onto a
+pre-existing work, are left as-is.</p>
+<p>The response will include a JSON object with the same shape as the successful
+response, but with the following differences:</p>
 <ul class="simple">
 <li><p>The <code class="docutils literal notranslate"><span class="pre">status</span></code> field will be “error”.</p></li>
 <li><p>The <code class="docutils literal notranslate"><span class="pre">imported_records</span></code> field will be an empty array.</p></li>
-<li><p>The <code class="docutils literal notranslate"><span class="pre">errors</span></code> field will be an array of objects, each of which describes a work that failed to be created. In each object the <code class="docutils literal notranslate"><span class="pre">record_id</span></code> and <code class="docutils literal notranslate"><span class="pre">record_url</span></code> fields will be <code class="docutils literal notranslate"><span class="pre">null</span></code>, since the work was not created. The <code class="docutils literal notranslate"><span class="pre">errors</span></code> field will be an array of objects, each of which describes an error that occurred during the attempt to create the work. The <code class="docutils literal notranslate"><span class="pre">metadata</span></code> field will still contain the metadata that was provided in the request for reference.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">errors</span></code> field will be an array of objects, each of which describes a work
+that failed to be created. In each object the <code class="docutils literal notranslate"><span class="pre">record_id</span></code> and <code class="docutils literal notranslate"><span class="pre">record_url</span></code>
+fields will be <code class="docutils literal notranslate"><span class="pre">null</span></code>, since the work was not created. The <code class="docutils literal notranslate"><span class="pre">errors</span></code> field will
+be an array of objects, each of which describes an error that occurred during
+the attempt to create the work. The <code class="docutils literal notranslate"><span class="pre">metadata</span></code> field will still contain the
+metadata that was provided in the request for reference.</p></li>
 </ul>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span>
@@ -1361,7 +1577,15 @@ c. the <code class="docutils literal notranslate"><span class="pre">all_or_none<
 </section>
 <section id="a-partially-successful-import-response">
 <h3>A partially successful import response<a class="headerlink" href="#a-partially-successful-import-response" title="Link to this heading">¶</a></h3>
-<p>If only some of the works to be imported are malformed or invalid, and the <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> request parameter is set to “false”, the response will be <code class="docutils literal notranslate"><span class="pre">207</span> <span class="pre">Multi-Status</span></code>. In this case the response will be shaped much like the successful and unsuccessful responses described above, but there will be items in <em>both</em> the <code class="docutils literal notranslate"><span class="pre">imported_records</span></code> and <code class="docutils literal notranslate"><span class="pre">errors</span></code> arrays. The items in the <code class="docutils literal notranslate"><span class="pre">imported_records</span></code> array will be works that were successfully created (or successfully updated, when the import matched an existing work), and the items in the <code class="docutils literal notranslate"><span class="pre">errors</span></code> array will be works that failed. With <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> false there is no rollback of the successes.</p>
+<p>If only some of the works to be imported are malformed or invalid, and the
+<code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> request parameter is set to “false”, the response will be
+<code class="docutils literal notranslate"><span class="pre">207</span> <span class="pre">Multi-Status</span></code>. In this case the response will be shaped much like the
+successful and unsuccessful responses described above, but there will be items
+in <em>both</em> the <code class="docutils literal notranslate"><span class="pre">imported_records</span></code> and <code class="docutils literal notranslate"><span class="pre">errors</span></code> arrays. The items in the
+<code class="docutils literal notranslate"><span class="pre">imported_records</span></code> array will be works that were successfully created (or
+successfully updated, when the import matched an existing work), and the items
+in the <code class="docutils literal notranslate"><span class="pre">errors</span></code> array will be works that failed. With <code class="docutils literal notranslate"><span class="pre">all_or_none</span></code> false there
+is no rollback of the successes.</p>
 <p>The response will be shaped like this:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"multi_status"</span><span class="p">,</span>
@@ -1415,7 +1639,9 @@ c. the <code class="docutils literal notranslate"><span class="pre">all_or_none<
 <span class="na">Content-Type</span><span class="o">:</span> <span class="l">application/json</span>
 </pre></div>
 </div>
-<p>If the file content is uploaded but for some reason is considered corrupted or invalid, a <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code> response will be returned. This response will include a JSON object with the following fields:</p>
+<p>If the file content is uploaded but for some reason is considered corrupted or
+invalid, a <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code> response will be returned. This response will
+include a JSON object with the following fields:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"error"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="err">(</span>
@@ -1482,17 +1708,29 @@ c. the <code class="docutils literal notranslate"><span class="pre">all_or_none<
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>If an upload simply fails to complete and times out, the client will instead receive a <code class="docutils literal notranslate"><span class="pre">504</span> <span class="pre">Gateway</span> <span class="pre">Timeout</span></code> response.</p>
+<p>If an upload simply fails to complete and times out, the client will instead
+receive a <code class="docutils literal notranslate"><span class="pre">504</span> <span class="pre">Gateway</span> <span class="pre">Timeout</span></code> response.</p>
 </section>
 </section>
 <section id="what-happens-to-an-import-request-that-fails">
 <h3>What happens to an import request that fails?<a class="headerlink" href="#what-happens-to-an-import-request-that-fails" title="Link to this heading">¶</a></h3>
-<p>If all steps of an import request do not complete successfully, the work will not be created. The files that were successfully uploaded will be deleted, and any draft record created as part of the import request will be deleted. The client may attempt the import request again.</p>
+<p>If all steps of an import request do not complete successfully, the work will
+not be created. The files that were successfully uploaded will be deleted, and
+any draft record created as part of the import request will be deleted. The
+client may attempt the import request again.</p>
 </section>
 <section id="making-duplicate-import-requests">
 <h3>Making duplicate import requests<a class="headerlink" href="#making-duplicate-import-requests" title="Link to this heading">¶</a></h3>
-<p>Note that it is possible to make duplicate import requests <em>unless</em> the work to be imported includes a pre-existing DOI identifier or some other unique identifier that has already been registered in KCWorks. In this case, the import request will be rejected with a <code class="docutils literal notranslate"><span class="pre">409</span> <span class="pre">Conflict</span></code> response code and a <code class="docutils literal notranslate"><span class="pre">Location</span></code> header pointing to the existing work.</p>
-<p>In the absence of such a unique identifier, however, KCWorks will not try to detect duplicate works based on the metadata, file name, or file content. If the same work is imported multiple times without a pre-existing unique identifier, it will be created multiple times in KCWorks and each version will be assigned a newly minted DOI.</p>
+<p>Note that it is possible to make duplicate import requests <em>unless</em> the work to
+be imported includes a pre-existing DOI identifier or some other unique
+identifier that has already been registered in KCWorks. In this case, the import
+request will be rejected with a <code class="docutils literal notranslate"><span class="pre">409</span> <span class="pre">Conflict</span></code> response code and a <code class="docutils literal notranslate"><span class="pre">Location</span></code>
+header pointing to the existing work.</p>
+<p>In the absence of such a unique identifier, however, KCWorks will not try to
+detect duplicate works based on the metadata, file name, or file content. If the
+same work is imported multiple times without a pre-existing unique identifier,
+it will be created multiple times in KCWorks and each version will be assigned a
+newly minted DOI.</p>
 </section>
 </section>
 <section id="group-collections-api">
@@ -1501,15 +1739,17 @@ c. the <code class="docutils literal notranslate"><span class="pre">all_or_none<
 </pre></div>
 </div>
 <p>The <code class="docutils literal notranslate"><span class="pre">group_collections</span></code> REST API endpoint allows a client to create, read,
-associate, transfer, or delete a collection in KCWorks owned and administered
-by a Knowledge Commons group. Requests require an OAuth token with
+associate, transfer, or delete a collection in KCWorks owned and administered by
+a Knowledge Commons group. Requests require an OAuth token with
 <code class="docutils literal notranslate"><span class="pre">group-collections:read</span></code> (GET) or <code class="docutils literal notranslate"><span class="pre">group-collections:write</span></code> (POST / PATCH /
 DELETE). A token owned by the <code class="docutils literal notranslate"><span class="pre">svc-group-collections</span></code> service account may be
 used for any of these tasks. (See <a class="reference internal" href="service_accounts_and_scopes.html"><span class="doc">Service accounts and OAuth scopes</span></a>.) Otherwise
-methods that change collection data may only be used by an admin user or by
-a user who is both (a) an admin of the associated KC Group, and (b) an owner
-of any pre-existing KCWorks collections being modified.</p>
-<p>This endpoint is not configured to receive all of the metadata about associated KC Groups directly. Rather, the <code class="docutils literal notranslate"><span class="pre">group_collections</span></code> endpoint obtains the full required metadata via an API callback to the Commons instance.</p>
+methods that change collection data may only be used by an admin user or by a
+user who is both (a) an admin of the associated KC Group, and (b) an owner of
+any pre-existing KCWorks collections being modified.</p>
+<p>This endpoint is not configured to receive all of the metadata about associated
+KC Groups directly. Rather, the <code class="docutils literal notranslate"><span class="pre">group_collections</span></code> endpoint obtains the full
+required metadata via an API callback to the Commons instance.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>KCWorks uses the term “collection” in place of the default term “community” employed in other InvenioRDM installations. This is partly to accommodate exactly the integration with Knowledge Commons groups that is discussed here.</p>
@@ -1522,11 +1762,11 @@ as such. When a group collection is <strong>created</strong>, KCWorks:</p>
 <li><p>Adds the site <code class="docutils literal notranslate"><span class="pre">administration</span></code> role as a community <strong>owner</strong> (group-type
 member), so site admins can manage the collection without tying ownership to
 a single person’s account.</p></li>
-<li><p>Creates Invenio account roles for the Commons group’s configured remote
-roles (<code class="docutils literal notranslate"><span class="pre">{commons_instance}---{commons_group_id}|{label}</span></code>) and adds them as
+<li><p>Creates Invenio account roles for the Commons group’s configured remote roles
+(<code class="docutils literal notranslate"><span class="pre">{commons_instance}---{commons_group_id}|{label}</span></code>) and adds them as
 community members at the permission levels from
-<code class="docutils literal notranslate"><span class="pre">REMOTE_USER_DATA_API_ENDPOINTS[…].groups.group_roles</span></code> (for example
-<code class="docutils literal notranslate"><span class="pre">owner</span></code>, <code class="docutils literal notranslate"><span class="pre">manager</span></code>, <code class="docutils literal notranslate"><span class="pre">curator</span></code>, <code class="docutils literal notranslate"><span class="pre">reader</span></code>).</p></li>
+<code class="docutils literal notranslate"><span class="pre">REMOTE_USER_DATA_API_ENDPOINTS[…].groups.group_roles</span></code> (for example <code class="docutils literal notranslate"><span class="pre">owner</span></code>,
+<code class="docutils literal notranslate"><span class="pre">manager</span></code>, <code class="docutils literal notranslate"><span class="pre">curator</span></code>, <code class="docutils literal notranslate"><span class="pre">reader</span></code>).</p></li>
 </ol>
 <p><strong>Associate</strong> and <strong>transfer</strong> attach (or swap) those Commons group roles and
 <code class="docutils literal notranslate"><span class="pre">kcr:commons_*</span></code> fields the same way; they do not invent a separate
@@ -1536,7 +1776,10 @@ when they are also community owners.</p>
 </section>
 <section id="endpoint-configuration">
 <h3>Endpoint configuration<a class="headerlink" href="#endpoint-configuration" title="Link to this heading">¶</a></h3>
-<p>The configuration variable <code class="docutils literal notranslate"><span class="pre">GROUP_COLLECTIONS_METADATA_ENDPOINTS</span></code> must be provided in the <code class="docutils literal notranslate"><span class="pre">invenio.cfg</span></code> file in order to use this endpoint. This variable should hold a dictionary whose keys are Commons instance names. The value for each key is a dictionary containing the following keys:</p>
+<p>The configuration variable <code class="docutils literal notranslate"><span class="pre">GROUP_COLLECTIONS_METADATA_ENDPOINTS</span></code> must be
+provided in the <code class="docutils literal notranslate"><span class="pre">invenio.cfg</span></code> file in order to use this endpoint. This variable
+should hold a dictionary whose keys are Commons instance names. The value for
+each key is a dictionary containing the following keys:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1580,8 +1823,10 @@ when they are also community owners.</p>
 <h3>Retrieving Group Collection Metadata (GET)<a class="headerlink" href="#retrieving-group-collection-metadata-get" title="Link to this heading">¶</a></h3>
 <p>A GET request to this endpoint will retrieve metadata on Invenio collections
 that are owned by a Commons group. A request to the bare endpoint without a
-group ID or collection slug will return a list of all collections owned by
-all Commons groups. (Commons Works collections not linked to a Commons group will not be included. If you wish to query all groups, please use the <code class="docutils literal notranslate"><span class="pre">communities</span></code> API endpoint.)</p>
+group ID or collection slug will return a list of all collections owned by all
+Commons groups. (Commons Works collections not linked to a Commons group will
+not be included. If you wish to query all groups, please use the <code class="docutils literal notranslate"><span class="pre">communities</span></code>
+API endpoint.)</p>
 <section id="query-parameters">
 <h4>Query parameters<a class="headerlink" href="#query-parameters" title="Link to this heading">¶</a></h4>
 <p>Four optional query parameters can be used to filter the results:</p>
@@ -1645,7 +1890,11 @@ all Commons groups. (Commons Works collections not linked to a Commons group wil
 </section>
 <section id="pagination">
 <h4>Pagination<a class="headerlink" href="#pagination" title="Link to this heading">¶</a></h4>
-<p>Long result sets will be paginated. The response will include urls for the <code class="docutils literal notranslate"><span class="pre">first</span></code>, <code class="docutils literal notranslate"><span class="pre">last</span></code>, <code class="docutils literal notranslate"><span class="pre">previous</span></code>, and <code class="docutils literal notranslate"><span class="pre">next</span></code> pages of results in the <code class="docutils literal notranslate"><span class="pre">link</span></code> property of the response body. A url for the current page of results will also be included in the list as a <code class="docutils literal notranslate"><span class="pre">self</span></code> link. By default the page size is 25, but this can be changed by providing a value for the <code class="docutils literal notranslate"><span class="pre">size</span></code> query parameter.</p>
+<p>Long result sets will be paginated. The response will include urls for the
+<code class="docutils literal notranslate"><span class="pre">first</span></code>, <code class="docutils literal notranslate"><span class="pre">last</span></code>, <code class="docutils literal notranslate"><span class="pre">previous</span></code>, and <code class="docutils literal notranslate"><span class="pre">next</span></code> pages of results in the <code class="docutils literal notranslate"><span class="pre">link</span></code> property
+of the response body. A url for the current page of results will also be
+included in the list as a <code class="docutils literal notranslate"><span class="pre">self</span></code> link. By default the page size is 25, but this
+can be changed by providing a value for the <code class="docutils literal notranslate"><span class="pre">size</span></code> query parameter.</p>
 </section>
 <section id="requesting-all-collections">
 <h4>Requesting all collections<a class="headerlink" href="#requesting-all-collections" title="Link to this heading">¶</a></h4>
@@ -1935,7 +2184,9 @@ all Commons groups. (Commons Works collections not linked to a Commons group wil
 </section>
 <section id="requesting-collections-for-a-specific-group">
 <h4>Requesting collections for a specific group<a class="headerlink" href="#requesting-collections-for-a-specific-group" title="Link to this heading">¶</a></h4>
-<p>Note that if you specify a <code class="docutils literal notranslate"><span class="pre">commons_group_id</span></code> value, you must <em>also</em> provide a <code class="docutils literal notranslate"><span class="pre">commons_instance</span></code> value. This is to avoid confusion if different Commons instances use the same internal id for groups.</p>
+<p>Note that if you specify a <code class="docutils literal notranslate"><span class="pre">commons_group_id</span></code> value, you must <em>also</em> provide a
+<code class="docutils literal notranslate"><span class="pre">commons_instance</span></code> value. This is to avoid confusion if different Commons
+instances use the same internal id for groups.</p>
 <section id="id13">
 <h5>Request<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h5>
 <div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">GET</span> <span class="nn">https://works.hcommons.org/api/group_collections?commons_instance=knowledgeCommons&amp;commons_group_id=12345</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
@@ -2077,7 +2328,13 @@ all Commons groups. (Commons Works collections not linked to a Commons group wil
 </section>
 <section id="requesting-a-specific-collection">
 <h4>Requesting a specific collection<a class="headerlink" href="#requesting-a-specific-collection" title="Link to this heading">¶</a></h4>
-<p>While other kinds of requests require query parameters, a request for metadata on a specific Commons Works collection can be made by simply adding the community’s slug to the end of the url path. Once again, this will only succeed for collections that are linked to a Commons instance group. Collections that exist independently on Knowledge Commons Works will not be found at the <code class="docutils literal notranslate"><span class="pre">group_collections</span></code> endpoint and should be requested at the <code class="docutils literal notranslate"><span class="pre">communities</span></code> endpoint instead.</p>
+<p>While other kinds of requests require query parameters, a request for metadata
+on a specific Commons Works collection can be made by simply adding the
+community’s slug to the end of the url path. Once again, this will only succeed
+for collections that are linked to a Commons instance group. Collections that
+exist independently on Knowledge Commons Works will not be found at the
+<code class="docutils literal notranslate"><span class="pre">group_collections</span></code> endpoint and should be requested at the <code class="docutils literal notranslate"><span class="pre">communities</span></code>
+endpoint instead.</p>
 <section id="id17">
 <h5>Request<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h5>
 <div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">GET</span> <span class="nn">https://works.hcommons.org/api/group_collections/my-collection-slug</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
@@ -2150,12 +2407,31 @@ all Commons groups. (Commons Works collections not linked to a Commons group wil
 </section>
 <section id="creating-a-collection-for-a-group-post">
 <h3>Creating a Collection for a Group (POST)<a class="headerlink" href="#creating-a-collection-for-a-group-post" title="Link to this heading">¶</a></h3>
-<p>A POST request to this endpoint creates a new collection in Invenio owned by the specified Commons group. If the collection is successfully created, the response status code will be 201 Created, and the response body will be a JSON object containing the URL slug for the newly created collection.</p>
-<p>The POST request will trigger a callback to the Commons instance to get the metadata for the specified group, using the configuration dictionary declared in the <code class="docutils literal notranslate"><span class="pre">GROUP_COLLECTIONS_METADATA_ENDPOINTS</span></code> config variable, under the key matching the Commons instance’s SAML IDP provider name (declared in the <code class="docutils literal notranslate"><span class="pre">SSO_SAML_IDPS</span></code> config variable). This callback request will be sent to the “url” specified in the configuration dictionary (e.g., <code class="docutils literal notranslate"><span class="pre">GROUP_COLLECTIONS_METADATA_ENDPOINTS[&quot;knowledgeCommons&quot;][&quot;url&quot;]</span></code>). This request will be authenticated using the environment variable whose name matches the <code class="docutils literal notranslate"><span class="pre">token_name</span></code> from the same configuration dictionary. The metadata from this callback request will then be used to populate the collection metadata in Invenio.</p>
-<p>If the metadata returned from the Commons instance includes a url for an avatar, that avatar will be downloaded and stored in the Invenio instance’s file storage. Since we do not want to use a placeholder avatar for the group, the instance’s configuration can include a <code class="docutils literal notranslate"><span class="pre">placeholder_avatar</span></code> key. If the file name or last segment of the supplied avatar url matches this <code class="docutils literal notranslate"><span class="pre">placeholder_avatar</span></code> value, it will be ignored.</p>
+<p>A POST request to this endpoint creates a new collection in Invenio owned by the
+specified Commons group. If the collection is successfully created, the response
+status code will be 201 Created, and the response body will be a JSON object
+containing the URL slug for the newly created collection.</p>
+<p>The POST request will trigger a callback to the Commons instance to get the
+metadata for the specified group, using the configuration dictionary declared in
+the <code class="docutils literal notranslate"><span class="pre">GROUP_COLLECTIONS_METADATA_ENDPOINTS</span></code> config variable, under the key
+matching the Commons instance’s SAML IDP provider name (declared in the
+<code class="docutils literal notranslate"><span class="pre">SSO_SAML_IDPS</span></code> config variable). This callback request will be sent to the
+“url” specified in the configuration dictionary (e.g.,
+<code class="docutils literal notranslate"><span class="pre">GROUP_COLLECTIONS_METADATA_ENDPOINTS[&quot;knowledgeCommons&quot;][&quot;url&quot;]</span></code>). This request
+will be authenticated using the environment variable whose name matches the
+<code class="docutils literal notranslate"><span class="pre">token_name</span></code> from the same configuration dictionary. The metadata from this
+callback request will then be used to populate the collection metadata in
+Invenio.</p>
+<p>If the metadata returned from the Commons instance includes a url for an avatar,
+that avatar will be downloaded and stored in the Invenio instance’s file
+storage. Since we do not want to use a placeholder avatar for the group, the
+instance’s configuration can include a <code class="docutils literal notranslate"><span class="pre">placeholder_avatar</span></code> key. If the file
+name or last segment of the supplied avatar url matches this
+<code class="docutils literal notranslate"><span class="pre">placeholder_avatar</span></code> value, it will be ignored.</p>
 <section id="permissions-and-access-in-newly-created-collections">
 <h4>Permissions and access in newly created collections<a class="headerlink" href="#permissions-and-access-in-newly-created-collections" title="Link to this heading">¶</a></h4>
-<p>By default, the newly created collection will have the following access settings:</p>
+<p>By default, the newly created collection will have the following access
+settings:</p>
 <ul class="simple">
 <li><p>Visibility: “public”</p></li>
 <li><p>Member visibility: “public”</p></li>
@@ -2163,21 +2439,47 @@ all Commons groups. (Commons Works collections not linked to a Commons group wil
 <li><p>Record policy: “closed”</p></li>
 <li><p>Review policy: “closed”</p></li>
 </ul>
-<p>They will appear in search results and be visible to non-members of the collection. But users who are not group members will not be able to request membership, and all submissions to the group will be held for review by the collection curators.</p>
-<p>The collection’s administrators can change these settings in the collection’s settings page.</p>
+<p>They will appear in search results and be visible to non-members of the
+collection. But users who are not group members will not be able to request
+membership, and all submissions to the group will be held for review by the
+collection curators.</p>
+<p>The collection’s administrators can change these settings in the collection’s
+settings page.</p>
 </section>
 <section id="handling-group-name-changes">
 <h4>Handling group name changes<a class="headerlink" href="#handling-group-name-changes" title="Link to this heading">¶</a></h4>
-<p>Note that when a collection is created for a group, the collection’s slug will be generated from the group’s name. If the group’s name is changed in the Commons instance, the collection’s slug will not be automatically updated. This is to avoid breaking links to the collection. If the group’s name is changed, the collection’s slug will remain the same, but the collection’s metadata will be updated to reflect the new group name.</p>
+<p>Note that when a collection is created for a group, the collection’s slug will
+be generated from the group’s name. If the group’s name is changed in the
+Commons instance, the collection’s slug will not be automatically updated. This
+is to avoid breaking links to the collection. If the group’s name is changed,
+the collection’s slug will remain the same, but the collection’s metadata will
+be updated to reflect the new group name.</p>
 </section>
 <section id="handling-collection-name-collisions">
 <h4>Handling collection name collisions<a class="headerlink" href="#handling-collection-name-collisions" title="Link to this heading">¶</a></h4>
-<p>It is possible for two groups on Commons instances to share the same human readable name, even though their ids are different. Knowledge Commons Works <em>will</em> allow multiple collections to share identical human readable names, but group url <em>slugs</em> must be unique across all KC Works collections. So where group names collide, only the first of the identically-named collections will have its slug generated normally. Susequent collections with the same name will have a numerical disambiguator appended to the end of their slugs. So if we have three groups named “Panda Studies,” the first collection created for one of the groups will have the slug <code class="docutils literal notranslate"><span class="pre">panda-studies</span></code>. The other collections created by these groups will be assigned the slugs <code class="docutils literal notranslate"><span class="pre">panda-studies-1</span></code> and <code class="docutils literal notranslate"><span class="pre">panda-studies-2</span></code>, in order of their creation in Knowledge Commons Works.</p>
+<p>It is possible for two groups on Commons instances to share the same human
+readable name, even though their ids are different. Knowledge Commons Works
+<em>will</em> allow multiple collections to share identical human readable names, but
+group url <em>slugs</em> must be unique across all KC Works collections. So where group
+names collide, only the first of the identically-named collections will have its
+slug generated normally. Susequent collections with the same name will have a
+numerical disambiguator appended to the end of their slugs. So if we have three
+groups named “Panda Studies,” the first collection created for one of the groups
+will have the slug <code class="docutils literal notranslate"><span class="pre">panda-studies</span></code>. The other collections created by these
+groups will be assigned the slugs <code class="docutils literal notranslate"><span class="pre">panda-studies-1</span></code> and <code class="docutils literal notranslate"><span class="pre">panda-studies-2</span></code>, in
+order of their creation in Knowledge Commons Works.</p>
 </section>
 <section id="handling-deleted-group-collections">
 <h4>Handling deleted group collections<a class="headerlink" href="#handling-deleted-group-collections" title="Link to this heading">¶</a></h4>
-<p>If a group collection is deleted, its slug will be reserved in the Invenio PID store and cannot be re-used for a new collection. If a new collection is created for the same group, the slug will have a numerical disambiguator appended to the end, exactly as in cases of group name collision. E.g., if the group <code class="docutils literal notranslate"><span class="pre">panda-studies</span></code> were deleted earlier, a request to create a new collection for the “Panda Studies” group would be assigned the URL slug <code class="docutils literal notranslate"><span class="pre">panda-studies-1</span></code>. This is to avoid breaking links to the deleted collection.</p>
-<p>In future it may be possible to restore deleted collections, but this is not currently implemented.</p>
+<p>If a group collection is deleted, its slug will be reserved in the Invenio PID
+store and cannot be re-used for a new collection. If a new collection is created
+for the same group, the slug will have a numerical disambiguator appended to the
+end, exactly as in cases of group name collision. E.g., if the group
+<code class="docutils literal notranslate"><span class="pre">panda-studies</span></code> were deleted earlier, a request to create a new collection for
+the “Panda Studies” group would be assigned the URL slug <code class="docutils literal notranslate"><span class="pre">panda-studies-1</span></code>. This
+is to avoid breaking links to the deleted collection.</p>
+<p>In future it may be possible to restore deleted collections, but this is not
+currently implemented.</p>
 <!-- TODO: Implement collection restoration -->
 </section>
 <section id="id20">
@@ -2258,23 +2560,25 @@ all Commons groups. (Commons Works collections not linked to a Commons group wil
 <ul class="simple">
 <li><p>400 Bad Request: The request body is missing required fields or contains
 invalid data.</p></li>
-<li><p>404 Not Found: The specified group could not be found by the callback to the Commons instance.</p></li>
+<li><p>404 Not Found: The specified group could not be found by the callback to the
+Commons instance.</p></li>
 <li><p>403 Forbidden: The request is not authorized to modify the collection.</p></li>
-<li><p>409 Conflict: A collection already exists in Knowledge Commons Works linked to the specified group.</p></li>
+<li><p>409 Conflict: A collection already exists in Knowledge Commons Works linked to
+the specified group.</p></li>
 </ul>
 </section>
 </section>
 <section id="associating-an-existing-collection-patch-associate">
 <h3>Associating an Existing Collection (PATCH …/associate)<a class="headerlink" href="#associating-an-existing-collection-patch-associate" title="Link to this heading">¶</a></h3>
-<p>Associates an existing KCWorks collection (community) that is <strong>not</strong> yet
-linked to a Commons group. The path <code class="docutils literal notranslate"><span class="pre">&lt;slug&gt;</span></code> is the collection being linked.
-This does not create a new community; it writes <code class="docutils literal notranslate"><span class="pre">kcr:commons_*</span></code> custom fields
-and adds group roles as members. Collection title, description, and website
-are left unchanged.</p>
+<p>Associates an existing KCWorks collection (community) that is <strong>not</strong> yet linked
+to a Commons group. The path <code class="docutils literal notranslate"><span class="pre">&lt;slug&gt;</span></code> is the collection being linked. This does
+not create a new community; it writes <code class="docutils literal notranslate"><span class="pre">kcr:commons_*</span></code> custom fields and adds
+group roles as members. Collection title, description, and website are left
+unchanged.</p>
 <p>Other modifications to Commons group metadata should be handled by signalling
-the Commons group metadata update webhook. Modifications to internal metadata
-or settings for the Invenio collection should be made via the <code class="docutils literal notranslate"><span class="pre">communities</span></code>
-API or the collection settings UI.</p>
+the Commons group metadata update webhook. Modifications to internal metadata or
+settings for the Invenio collection should be made via the <code class="docutils literal notranslate"><span class="pre">communities</span></code> API or
+the collection settings UI.</p>
 <p>Authorization (in addition to the <code class="docutils literal notranslate"><span class="pre">group-collections:write</span></code> OAuth scope):</p>
 <ul class="simple">
 <li><p>the <code class="docutils literal notranslate"><span class="pre">group-collections-write</span></code> capability role (assigned by KCWorks admins), or</p></li>
@@ -2282,8 +2586,7 @@ API or the collection settings UI.</p>
 <li><p>community ownership <strong>and</strong> the KC group admin role for the target group
 (<code class="docutils literal notranslate"><span class="pre">{commons_instance}---{commons_group_id}|administrator</span></code>)</p></li>
 </ul>
-<p>For operator steps, see
-<a class="reference internal" href="../admin_guide/group_collections.html"><span class="doc">Group collections</span></a>.</p>
+<p>For operator steps, see <a class="reference internal" href="../admin_guide/group_collections.html"><span class="doc">Group collections</span></a>.</p>
 <section id="id24">
 <h4>Request<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h4>
 <div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">PATCH</span> <span class="nn">https://works.hcommons.org/api/group_collections/my-collection-slug/associate</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
@@ -2338,8 +2641,8 @@ API or the collection settings UI.</p>
 <h4>Unsuccessful response codes<a class="headerlink" href="#id28" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p>400 Bad Request: Required fields missing.</p></li>
-<li><p>403 Forbidden: Caller lacks the write capability, administration, or
-ownership plus KC group admin role.</p></li>
+<li><p>403 Forbidden: Caller lacks the write capability, administration, or ownership
+plus KC group admin role.</p></li>
 <li><p>404 Not Found: Collection or Commons group not found.</p></li>
 <li><p>409 Conflict: Collection already linked to another group (use transfer), or
 the target group already owns a different active collection.</p></li>
@@ -2351,17 +2654,16 @@ the target group already owns a different active collection.</p></li>
 <p>Moves an <strong>already linked</strong> collection from one Commons group to another. The
 path <code class="docutils literal notranslate"><span class="pre">&lt;slug&gt;</span></code> is the collection being transferred. Old group role memberships
 are removed via disown (individuals are re-added as individual members); new
-group roles are attached. Individual memberships granted through the Invenio
-UI are left unchanged.</p>
+group roles are attached. Individual memberships granted through the Invenio UI
+are left unchanged.</p>
 <p>Authorization (in addition to the <code class="docutils literal notranslate"><span class="pre">group-collections:write</span></code> OAuth scope):</p>
 <ul class="simple">
 <li><p>the <code class="docutils literal notranslate"><span class="pre">group-collections-write</span></code> capability role, or</p></li>
 <li><p>Administration / system process, or</p></li>
-<li><p>community ownership <strong>and</strong> the KC group admin role for <strong>both</strong> old and
-new groups</p></li>
+<li><p>community ownership <strong>and</strong> the KC group admin role for <strong>both</strong> old and new
+groups</p></li>
 </ul>
-<p>For operator steps, see
-<a class="reference internal" href="../admin_guide/group_collections.html"><span class="doc">Group collections</span></a>.</p>
+<p>For operator steps, see <a class="reference internal" href="../admin_guide/group_collections.html"><span class="doc">Group collections</span></a>.</p>
 <section id="id29">
 <h4>Request<a class="headerlink" href="#id29" title="Link to this heading">¶</a></h4>
 <div class="highlight-http notranslate"><div class="highlight"><pre><span></span><span class="nf">PATCH</span> <span class="nn">https://works.hcommons.org/api/group_collections/my-collection-slug/transfer</span> <span class="kr">HTTP</span><span class="o">/</span><span class="m">1.1</span>
@@ -2420,19 +2722,19 @@ match the collection’s current link. <code class="docutils literal notranslate
 <ul class="simple">
 <li><p>400 Bad Request: Required fields missing, collection is unlinked (use
 associate), or <code class="docutils literal notranslate"><span class="pre">old_*</span></code> does not match the current link.</p></li>
-<li><p>403 Forbidden: Caller lacks the write capability, administration, or
-ownership plus KC admin on both groups.</p></li>
+<li><p>403 Forbidden: Caller lacks the write capability, administration, or ownership
+plus KC admin on both groups.</p></li>
 <li><p>404 Not Found: Collection or target Commons group not found.</p></li>
 <li><p>409 Conflict: Target group already owns a different active collection.</p></li>
 </ul>
-<p><code class="docutils literal notranslate"><span class="pre">PATCH</span> <span class="pre">/group_collections/&lt;slug&gt;</span></code> (without <code class="docutils literal notranslate"><span class="pre">/associate</span></code> or <code class="docutils literal notranslate"><span class="pre">/transfer</span></code>)
-returns <code class="docutils literal notranslate"><span class="pre">501</span></code> and directs clients to the paths above.</p>
+<p><code class="docutils literal notranslate"><span class="pre">PATCH</span> <span class="pre">/group_collections/&lt;slug&gt;</span></code> (without <code class="docutils literal notranslate"><span class="pre">/associate</span></code> or <code class="docutils literal notranslate"><span class="pre">/transfer</span></code>) returns
+<code class="docutils literal notranslate"><span class="pre">501</span></code> and directs clients to the paths above.</p>
 </section>
 </section>
 <section id="deleting-a-group-s-collection-delete">
 <h3>Deleting a Group’s Collection (DELETE)<a class="headerlink" href="#deleting-a-group-s-collection-delete" title="Link to this heading">¶</a></h3>
-<p>A DELETE request to this endpoint soft-deletes a collection in Invenio owned
-by the specified Commons group. The request must include:</p>
+<p>A DELETE request to this endpoint soft-deletes a collection in Invenio owned by
+the specified Commons group. The request must include:</p>
 <ul class="simple">
 <li><p>the collection slug as the url path parameter</p></li>
 <li><p>the Commons identifier of the group which owns the collection, in the
@@ -2441,7 +2743,8 @@ by the specified Commons group. The request must include:</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">commons_instance</span></code> query parameter is optional and defaults to
 <code class="docutils literal notranslate"><span class="pre">knowledgeCommons</span></code>. If the slug or <code class="docutils literal notranslate"><span class="pre">commons_group_id</span></code> is missing the request
 will fail with a <code class="docutils literal notranslate"><span class="pre">400</span> <span class="pre">Bad</span> <span class="pre">Request</span></code> error.</p>
-<p>If the collection is successfully deleted, the response status code will be 204 No Content.</p>
+<p>If the collection is successfully deleted, the response status code will be 204
+No Content.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Once a group collection has been deleted, its former URL slug is still registered in Invenio’s PID store and reserved for the (now deleted) collection. Subsequent requests to create a collection for the same group cannot re-use the same URL slug. Instead the new slug will have a numerical disambiguator added to the end, exactly as in cases of group name collision. E.g., if the group <code class="docutils literal notranslate"><span class="pre">panda-studies</span></code> were deleted earlier, a request to create a new collection for the “Panda Studies” group would be assigned the URL slug <code class="docutils literal notranslate"><span class="pre">panda-studies-1</span></code>.</p>
@@ -2482,8 +2785,11 @@ automatically purged entirely from the database. There is also no API mechanism 
 <section id="id36">
 <h4>Unsuccessful response codes<a class="headerlink" href="#id36" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>400 Bad Request: The request did not include the required parameters or the parameters are not well formed.</p></li>
-<li><p>403 Forbidden: The requesting agent is not authorized to delete the collection. The collection may not belong to the Commons instance making the request, or it may not belong to the specified Commons group.</p></li>
+<li><p>400 Bad Request: The request did not include the required parameters or the
+parameters are not well formed.</p></li>
+<li><p>403 Forbidden: The requesting agent is not authorized to delete the
+collection. The collection may not belong to the Commons instance making the
+request, or it may not belong to the specified Commons group.</p></li>
 <li><p>404 Not Found: The collection does not exist.</p></li>
 <li><p>422 UnprocessableEntity: The deletion could not be performed because the</p></li>
 </ul>
@@ -2505,16 +2811,44 @@ automatically purged entirely from the database. There is also no API mechanism 
 <p class="admonition-title">Note</p>
 <p>This API was implemented with a distributed network of independent Commons instances in mind. Currently, only the Knowledge Commons instance exists and is supported as a SAML IDP by KCWorks.</p>
 </div>
-<p>The endpoint <code class="docutils literal notranslate"><span class="pre">/api/webhooks/users/update</span></code> (and the deprecated <code class="docutils literal notranslate"><span class="pre">/api/webhooks/user_data_update</span></code>) is provided for Knowledge Commons applications and instances to signal that user or group metadata has been changed. These endpoints do not receive the actual updated data. They only receive notices <em>that</em> the metadata for a user or group has changed. KCWorks will then query the Commons instance’s endpoint to retrieve current metadata for the user or group.</p>
-<p>In addition to ordinary metadata-change notifications, this endpoint also accepts <code class="docutils literal notranslate"><span class="pre">created</span></code> events for newly-registered Commons users so that KCWorks can lazily provision a matching local user account on demand. There is no corresponding <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users – see <a class="reference internal" href="#no-deleted-event-for-users"><span class="xref myst">No <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users</span></a> below for the rationale.</p>
+<p>The endpoint <code class="docutils literal notranslate"><span class="pre">/api/webhooks/users/update</span></code> (and the deprecated
+<code class="docutils literal notranslate"><span class="pre">/api/webhooks/user_data_update</span></code>) is provided for Knowledge Commons applications
+and instances to signal that user or group metadata has been changed. These
+endpoints do not receive the actual updated data. They only receive notices
+<em>that</em> the metadata for a user or group has changed. KCWorks will then query the
+Commons instance’s endpoint to retrieve current metadata for the user or group.</p>
+<p>In addition to ordinary metadata-change notifications, this endpoint also
+accepts <code class="docutils literal notranslate"><span class="pre">created</span></code> events for newly-registered Commons users so that KCWorks can
+lazily provision a matching local user account on demand. There is no
+corresponding <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users – see
+<a class="reference internal" href="#no-deleted-event-for-users"><span class="xref myst">No <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users</span></a> below for the
+rationale.</p>
 <section id="user-groups-metadata-updates-and-saml-authentication">
 <h3>User/Groups Metadata updates and SAML authentication<a class="headerlink" href="#user-groups-metadata-updates-and-saml-authentication" title="Link to this heading">¶</a></h3>
-<p>It is assumed that Commons instances have registered a SAML authentication IDP with KCWorks. The Commons identifiers for users in metadata update signals must be the <strong>OAuth <code class="docutils literal notranslate"><span class="pre">sub</span></code></strong> values that the instance’s SAML/OAuth IDP issues for those users – i.e. the same identifier KCWorks stores as <code class="docutils literal notranslate"><span class="pre">UserIdentity.id</span></code> when the user logs in. They are <strong>not</strong> Commons usernames. This allows KCWorks to reliably identify the correct KCWorks user account, even if the same identifier happens to be used internally by multiple Commons instances. It also allows KCWorks to store Commons instance user ids in one central place within KCWorks, minimizing the chances of those links between a Commons instance user account and a KCWorks user account becoming corrupted.</p>
-<p>When KCWorks needs to address a status callback to the Commons-side <code class="docutils literal notranslate"><span class="pre">/api/v1/members/{member_name}/works/status</span></code> endpoint, it resolves the KC member name (Commons username) locally from the <code class="docutils literal notranslate"><span class="pre">sub</span></code> via <code class="docutils literal notranslate"><span class="pre">UserIdentity</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">User.user_profile[&quot;identifier_kc_username&quot;]</span></code>. If no local member name can yet be resolved (e.g. the very first attempt to provision a brand-new user failed before the local row was created), the callback URL falls back to the literal slug <code class="docutils literal notranslate"><span class="pre">unknown</span></code> and the request body still carries the raw <code class="docutils literal notranslate"><span class="pre">sub</span></code> so the Profiles operator can correlate manually. See <a class="reference internal" href="#status-callback"><span class="xref myst">Status callback</span></a> below.</p>
+<p>It is assumed that Commons instances have registered a SAML authentication IDP
+with KCWorks. The Commons identifiers for users in metadata update signals must
+be the <strong>OAuth <code class="docutils literal notranslate"><span class="pre">sub</span></code></strong> values that the instance’s SAML/OAuth IDP issues for
+those users – i.e. the same identifier KCWorks stores as <code class="docutils literal notranslate"><span class="pre">UserIdentity.id</span></code> when
+the user logs in. They are <strong>not</strong> Commons usernames. This allows KCWorks to
+reliably identify the correct KCWorks user account, even if the same identifier
+happens to be used internally by multiple Commons instances. It also allows
+KCWorks to store Commons instance user ids in one central place within KCWorks,
+minimizing the chances of those links between a Commons instance user account
+and a KCWorks user account becoming corrupted.</p>
+<p>When KCWorks needs to address a status callback to the Commons-side
+<code class="docutils literal notranslate"><span class="pre">/api/v1/members/{member_name}/works/status</span></code> endpoint, it resolves the KC member
+name (Commons username) locally from the <code class="docutils literal notranslate"><span class="pre">sub</span></code> via <code class="docutils literal notranslate"><span class="pre">UserIdentity</span></code> -&gt;
+<code class="docutils literal notranslate"><span class="pre">User.user_profile[&quot;identifier_kc_username&quot;]</span></code>. If no local member name can yet
+be resolved (e.g. the very first attempt to provision a brand-new user failed
+before the local row was created), the callback URL falls back to the literal
+slug <code class="docutils literal notranslate"><span class="pre">unknown</span></code> and the request body still carries the raw <code class="docutils literal notranslate"><span class="pre">sub</span></code> so the Profiles
+operator can correlate manually. See <a class="reference internal" href="#status-callback"><span class="xref myst">Status callback</span></a> below.</p>
 </section>
 <section id="get-requests">
 <h3>GET requests<a class="headerlink" href="#get-requests" title="Link to this heading">¶</a></h3>
-<p>A <code class="docutils literal notranslate"><span class="pre">GET</span></code> request to either endpoint can be used to check that the webhook receiver is available and receiving messages. The response should have a <code class="docutils literal notranslate"><span class="pre">200</span></code> status code and should carry the following JSON response body:</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">GET</span></code> request to either endpoint can be used to check that the webhook
+receiver is available and receiving messages. The response should have a <code class="docutils literal notranslate"><span class="pre">200</span></code>
+status code and should carry the following JSON response body:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Webhook receiver is active"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span>
@@ -2526,15 +2860,17 @@ automatically purged entirely from the database. There is also no API mechanism 
 <h3>POST requests<a class="headerlink" href="#post-requests" title="Link to this heading">¶</a></h3>
 <section id="payload-objects">
 <h4>Payload objects<a class="headerlink" href="#payload-objects" title="Link to this heading">¶</a></h4>
-<p>Update notices should be sent via a <code class="docutils literal notranslate"><span class="pre">POST</span></code> request to <code class="docutils literal notranslate"><span class="pre">/api/webhooks/users/update</span></code> (or the deprecated <code class="docutils literal notranslate"><span class="pre">/api/webhooks/user_data_update</span></code>) with a JSON payload object shaped like this:</p>
+<p>Update notices should be sent via a <code class="docutils literal notranslate"><span class="pre">POST</span></code> request to
+<code class="docutils literal notranslate"><span class="pre">/api/webhooks/users/update</span></code> (or the deprecated
+<code class="docutils literal notranslate"><span class="pre">/api/webhooks/user_data_update</span></code>) with a JSON payload object shaped like this:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"idp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"knowledgeCommons"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"updates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"users"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">      </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth0|abc123"</span><span class="p">,</span><span class="w"> </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated"</span><span class="p">},</span>
-<span class="w">      </span><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth0|def456"</span><span class="p">,</span><span class="w"> </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"created"</span><span class="p">}</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth0|abc123"</span><span class="p">,</span><span class="w"> </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated"</span><span class="w"> </span><span class="p">},</span>
+<span class="w">      </span><span class="p">{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth0|def456"</span><span class="p">,</span><span class="w"> </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"created"</span><span class="w"> </span><span class="p">}</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"groups"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234"</span><span class="p">,</span><span class="w"> </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated"</span><span class="p">}]</span>
+<span class="w">    </span><span class="nt">"groups"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w"> </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234"</span><span class="p">,</span><span class="w"> </span><span class="nt">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"updated"</span><span class="w"> </span><span class="p">}]</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
@@ -2615,36 +2951,87 @@ automatically purged entirely from the database. There is also no API mechanism 
 </tbody>
 </table>
 </div>
-<p>NOTE: A valid payload’s user and/or group objects must each include <em>both</em> an <code class="docutils literal notranslate"><span class="pre">id</span></code> <em>and</em> an <code class="docutils literal notranslate"><span class="pre">event</span></code> value.</p>
+<p>NOTE: A valid payload’s user and/or group objects must each include <em>both</em> an
+<code class="docutils literal notranslate"><span class="pre">id</span></code> <em>and</em> an <code class="docutils literal notranslate"><span class="pre">event</span></code> value.</p>
 </section>
 <section id="per-event-behaviour">
 <h4>Per-event behaviour<a class="headerlink" href="#per-event-behaviour" title="Link to this heading">¶</a></h4>
 <p>For <code class="docutils literal notranslate"><span class="pre">users</span></code> events:</p>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">created</span></code></strong> — KCWorks treats this as a request to lazily provision a local user matching the supplied OAuth <code class="docutils literal notranslate"><span class="pre">sub</span></code>. KCWorks queries the Commons instance for the user’s full profile, then either matches an existing local user (by external id, ORCID, KC username, or email) and links the OAuth identity, or creates a new local user from the profile data. The provisioning is idempotent: re-sending <code class="docutils literal notranslate"><span class="pre">created</span></code> for a sub that’s already linked just refreshes the user’s profile data via the <code class="docutils literal notranslate"><span class="pre">updated</span></code> path.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">updated</span></code></strong> — KCWorks queries the Commons instance for the user’s current profile and applies any changes (profile fields, group memberships, etc.) to the matching local user. If the supplied <code class="docutils literal notranslate"><span class="pre">sub</span></code> does not correspond to any known local user, KCWorks <strong>automatically converts the event to <code class="docutils literal notranslate"><span class="pre">created</span></code></strong> and provisions the user lazily. A warning is logged so operators can spot cases where a <code class="docutils literal notranslate"><span class="pre">created</span></code> event was missed earlier; no separate response code is returned.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">deleted</span></code></strong> — <em>Not supported.</em> See <a class="reference internal" href="#no-deleted-event-for-users"><span class="xref myst">No <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users</span></a>.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">created</span></code></strong> — KCWorks treats this as a request to lazily provision a local
+user matching the supplied OAuth <code class="docutils literal notranslate"><span class="pre">sub</span></code>. KCWorks queries the Commons instance
+for the user’s full profile, then either matches an existing local user (by
+external id, ORCID, KC username, or email) and links the OAuth identity, or
+creates a new local user from the profile data. The provisioning is
+idempotent: re-sending <code class="docutils literal notranslate"><span class="pre">created</span></code> for a sub that’s already linked just
+refreshes the user’s profile data via the <code class="docutils literal notranslate"><span class="pre">updated</span></code> path.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">updated</span></code></strong> — KCWorks queries the Commons instance for the user’s current
+profile and applies any changes (profile fields, group memberships, etc.) to
+the matching local user. If the supplied <code class="docutils literal notranslate"><span class="pre">sub</span></code> does not correspond to any
+known local user, KCWorks <strong>automatically converts the event to <code class="docutils literal notranslate"><span class="pre">created</span></code></strong>
+and provisions the user lazily. A warning is logged so operators can spot
+cases where a <code class="docutils literal notranslate"><span class="pre">created</span></code> event was missed earlier; no separate response code is
+returned.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">deleted</span></code></strong> — <em>Not supported.</em> See
+<a class="reference internal" href="#no-deleted-event-for-users"><span class="xref myst">No <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users</span></a>.</p></li>
 </ul>
 <p>For <code class="docutils literal notranslate"><span class="pre">groups</span></code> events:</p>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">created</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">updated</span></code></strong> are processed; KCWorks fetches the group’s current metadata from the Commons instance and updates (or creates) the corresponding KCWorks group collection.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">deleted</span></code></strong> is currently dropped at the dispatcher with a warning logged; deletion of group collections is handled by the operator-driven <code class="docutils literal notranslate"><span class="pre">invenio_group_collections_kcworks</span></code> flow rather than by automatic webhook deletion.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">created</span></code></strong> and <strong><code class="docutils literal notranslate"><span class="pre">updated</span></code></strong> are processed; KCWorks fetches the group’s
+current metadata from the Commons instance and updates (or creates) the
+corresponding KCWorks group collection.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">deleted</span></code></strong> is currently dropped at the dispatcher with a warning logged;
+deletion of group collections is handled by the operator-driven
+<code class="docutils literal notranslate"><span class="pre">invenio_group_collections_kcworks</span></code> flow rather than by automatic webhook
+deletion.</p></li>
 </ul>
 </section>
 <section id="no-deleted-event-for-users">
 <h4>No <code class="docutils literal notranslate"><span class="pre">deleted</span></code> event for users<a class="headerlink" href="#no-deleted-event-for-users" title="Link to this heading">¶</a></h4>
-<p>KCWorks intentionally does <strong>not</strong> implement automatic deletion of local users in response to <code class="docutils literal notranslate"><span class="pre">users.deleted</span></code> webhook events. KCWorks records (deposits, drafts, communities, comments) created by a user on KCWorks belong to that user even after the user has left the originating Commons instance, and we do not want a remote deletion to silently orphan or remove them. If a Commons instance does send a <code class="docutils literal notranslate"><span class="pre">users.deleted</span></code> event for a user, KCWorks will accept the payload (the event passes payload validation) but the dispatcher will log a warning and take no further action on the local user account.</p>
-<p>User account removal in KCWorks should instead be handled by an operator-driven flow that explicitly decides what to do with each user’s items (transfer ownership, mark as community-owned, archive, anonymise, etc.) before deleting the local account.</p>
+<p>KCWorks intentionally does <strong>not</strong> implement automatic deletion of local users
+in response to <code class="docutils literal notranslate"><span class="pre">users.deleted</span></code> webhook events. KCWorks records (deposits,
+drafts, communities, comments) created by a user on KCWorks belong to that user
+even after the user has left the originating Commons instance, and we do not
+want a remote deletion to silently orphan or remove them. If a Commons instance
+does send a <code class="docutils literal notranslate"><span class="pre">users.deleted</span></code> event for a user, KCWorks will accept the payload
+(the event passes payload validation) but the dispatcher will log a warning and
+take no further action on the local user account.</p>
+<p>User account removal in KCWorks should instead be handled by an operator-driven
+flow that explicitly decides what to do with each user’s items (transfer
+ownership, mark as community-owned, archive, anonymise, etc.) before deleting
+the local account.</p>
 </section>
 <section id="event-timing">
 <h4>Event timing<a class="headerlink" href="#event-timing" title="Link to this heading">¶</a></h4>
-<p>There may be some delay between KC Works’ receiving an update signal and the updating of the corresponding entity’s metadata in KC Works. The actual updates are handled by background workers and in some cases there may be a slight delay before a worker is free. Usually this will only be a fraction of a second, but if intensive background tasks (like indexing) are ongoing it could be several minutes. The update also depends on a successful callback request from KC Works to the Commons instance’s endpoint for serving user or group metadata. If that request fails, the metadata update can fail even though the webhook signal itself was received and acknowledged successfully. KCWorks applies bounded exponential-backoff retries (5 attempts, 30s -&gt; 600s) followed by a long-delay reschedule (default 1 hour) when the Commons-side metadata endpoint is unreachable, and reports each transition via the <a class="reference internal" href="#status-callback"><span class="xref myst">status callback</span></a>.</p>
+<p>There may be some delay between KC Works’ receiving an update signal and the
+updating of the corresponding entity’s metadata in KC Works. The actual updates
+are handled by background workers and in some cases there may be a slight delay
+before a worker is free. Usually this will only be a fraction of a second, but
+if intensive background tasks (like indexing) are ongoing it could be several
+minutes. The update also depends on a successful callback request from KC Works
+to the Commons instance’s endpoint for serving user or group metadata. If that
+request fails, the metadata update can fail even though the webhook signal
+itself was received and acknowledged successfully. KCWorks applies bounded
+exponential-backoff retries (5 attempts, 30s -&gt; 600s) followed by a long-delay
+reschedule (default 1 hour) when the Commons-side metadata endpoint is
+unreachable, and reports each transition via the
+<a class="reference internal" href="#status-callback"><span class="xref myst">status callback</span></a>.</p>
 </section>
 <section id="status-callback">
 <h4>Status callback<a class="headerlink" href="#status-callback" title="Link to this heading">¶</a></h4>
-<p>For each <code class="docutils literal notranslate"><span class="pre">users</span></code> event KCWorks accepts (whether <code class="docutils literal notranslate"><span class="pre">created</span></code>, <code class="docutils literal notranslate"><span class="pre">updated</span></code>, or an <code class="docutils literal notranslate"><span class="pre">updated</span></code>-converted-to-<code class="docutils literal notranslate"><span class="pre">created</span></code>), KCWorks fires a best-effort callback to the Commons-side <code class="docutils literal notranslate"><span class="pre">/api/v1/members/{member_name}/works/status</span></code> endpoint once the work item has been resolved. This lets the Commons side correlate each webhook it sent with KCWorks’ eventual outcome.</p>
-<p>The callback URL uses the <strong>resolved KC member name</strong> (Commons username) for <code class="docutils literal notranslate"><span class="pre">member_name</span></code>, looked up locally from the <code class="docutils literal notranslate"><span class="pre">sub</span></code> via <code class="docutils literal notranslate"><span class="pre">UserIdentity</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">User.user_profile[&quot;identifier_kc_username&quot;]</span></code>. If no local member name can be resolved (typically only on the very first failed attempt to provision a brand-new user), the URL falls back to the literal slug <code class="docutils literal notranslate"><span class="pre">unknown</span></code> and the body still carries the raw <code class="docutils literal notranslate"><span class="pre">sub</span></code> so a Profiles operator can correlate manually.</p>
-<p>The callback request uses the static bearer token configured via <code class="docutils literal notranslate"><span class="pre">COMMONS_PROFILES_API_TOKEN</span></code> and sends a JSON body of the form:</p>
+<p>For each <code class="docutils literal notranslate"><span class="pre">users</span></code> event KCWorks accepts (whether <code class="docutils literal notranslate"><span class="pre">created</span></code>, <code class="docutils literal notranslate"><span class="pre">updated</span></code>, or an
+<code class="docutils literal notranslate"><span class="pre">updated</span></code>-converted-to-<code class="docutils literal notranslate"><span class="pre">created</span></code>), KCWorks fires a best-effort callback to the
+Commons-side <code class="docutils literal notranslate"><span class="pre">/api/v1/members/{member_name}/works/status</span></code> endpoint once the work
+item has been resolved. This lets the Commons side correlate each webhook it
+sent with KCWorks’ eventual outcome.</p>
+<p>The callback URL uses the <strong>resolved KC member name</strong> (Commons username) for
+<code class="docutils literal notranslate"><span class="pre">member_name</span></code>, looked up locally from the <code class="docutils literal notranslate"><span class="pre">sub</span></code> via <code class="docutils literal notranslate"><span class="pre">UserIdentity</span></code> -&gt;
+<code class="docutils literal notranslate"><span class="pre">User.user_profile[&quot;identifier_kc_username&quot;]</span></code>. If no local member name can be
+resolved (typically only on the very first failed attempt to provision a
+brand-new user), the URL falls back to the literal slug <code class="docutils literal notranslate"><span class="pre">unknown</span></code> and the body
+still carries the raw <code class="docutils literal notranslate"><span class="pre">sub</span></code> so a Profiles operator can correlate manually.</p>
+<p>The callback request uses the static bearer token configured via
+<code class="docutils literal notranslate"><span class="pre">COMMONS_PROFILES_API_TOKEN</span></code> and sends a JSON body of the form:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"username"</span><span class="p">:</span><span class="w"> </span><span class="s2">"myusername"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"sub"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auth0|abc123"</span><span class="p">,</span>
@@ -2694,7 +3081,8 @@ automatically purged entirely from the database. There is also no API mechanism 
 </section>
 <section id="success-responses">
 <h4>Success responses<a class="headerlink" href="#success-responses" title="Link to this heading">¶</a></h4>
-<p>If a signal is received successfully, the response will have a status of <code class="docutils literal notranslate"><span class="pre">202</span></code> and carry a JSON response object shaped like this:</p>
+<p>If a signal is received successfully, the response will have a status of <code class="docutils literal notranslate"><span class="pre">202</span></code>
+and carry a JSON response object shaped like this:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Webhook notification accepted"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">202</span><span class="p">,</span>
@@ -2708,11 +3096,21 @@ automatically purged entirely from the database. There is also no API mechanism 
 <span class="p">}</span>
 </pre></div>
 </div>
-<p>The <code class="docutils literal notranslate"><span class="pre">updates</span></code> object echoes the <code class="docutils literal notranslate"><span class="pre">updates</span></code> object provided in the <code class="docutils literal notranslate"><span class="pre">POST</span></code> request. A <code class="docutils literal notranslate"><span class="pre">202</span></code> response only confirms that the notification was accepted and queued; the actual outcome of each per-user resolution is reported asynchronously via the <a class="reference internal" href="#status-callback"><span class="xref myst">status callback</span></a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">updates</span></code> object echoes the <code class="docutils literal notranslate"><span class="pre">updates</span></code> object provided in the <code class="docutils literal notranslate"><span class="pre">POST</span></code> request.
+A <code class="docutils literal notranslate"><span class="pre">202</span></code> response only confirms that the notification was accepted and queued;
+the actual outcome of each per-user resolution is reported asynchronously via
+the <a class="reference internal" href="#status-callback"><span class="xref myst">status callback</span></a>.</p>
 </section>
 <section id="error-responses">
 <h4>Error responses<a class="headerlink" href="#error-responses" title="Link to this heading">¶</a></h4>
-<p>If multiple update signals are received in one <code class="docutils literal notranslate"><span class="pre">POST</span></code> request, it is possible that only some of the updates can be processed. The request might, for example, provide <code class="docutils literal notranslate"><span class="pre">updated</span></code> event signals for a number of entities, some of whose ids do not exist in KC Works. In this case the response code will be <code class="docutils literal notranslate"><span class="pre">207</span> <span class="pre">Multi-Status</span></code> and the response payload will be a JSON object (documented in the source). Note that for <code class="docutils literal notranslate"><span class="pre">users</span></code> events, an <code class="docutils literal notranslate"><span class="pre">updated</span></code> signal for an unknown sub is <strong>not</strong> an error – it is silently converted to <code class="docutils literal notranslate"><span class="pre">created</span></code> and provisioning proceeds (a warning is logged on the KCWorks side).</p>
+<p>If multiple update signals are received in one <code class="docutils literal notranslate"><span class="pre">POST</span></code> request, it is possible
+that only some of the updates can be processed. The request might, for example,
+provide <code class="docutils literal notranslate"><span class="pre">updated</span></code> event signals for a number of entities, some of whose ids do
+not exist in KC Works. In this case the response code will be <code class="docutils literal notranslate"><span class="pre">207</span> <span class="pre">Multi-Status</span></code>
+and the response payload will be a JSON object (documented in the source). Note
+that for <code class="docutils literal notranslate"><span class="pre">users</span></code> events, an <code class="docutils literal notranslate"><span class="pre">updated</span></code> signal for an unknown sub is <strong>not</strong> an
+error – it is silently converted to <code class="docutils literal notranslate"><span class="pre">created</span></code> and provisioning proceeds (a
+warning is logged on the KCWorks side).</p>
 </section>
 </section>
 </section>
@@ -2725,14 +3123,23 @@ automatically purged entirely from the database. There is also no API mechanism 
 <p class="admonition-title">Warning</p>
 <p>This API endpoint is intended for internal use only. It is not intended to be used by clients outside of the Knowledge Commons system.</p>
 </div>
-<p>The endpoint <code class="docutils literal notranslate"><span class="pre">/api/webhooks/users/logout</span></code> allows the central Knowledge Commons identity/service layer to signal that a user has logged out on another application in the network. KCWorks will then invalidate all of that user’s KCWorks sessions so they are logged out of KCWorks as well (single sign-out style behavior).</p>
+<p>The endpoint <code class="docutils literal notranslate"><span class="pre">/api/webhooks/users/logout</span></code> allows the central Knowledge Commons
+identity/service layer to signal that a user has logged out on another
+application in the network. KCWorks will then invalidate all of that user’s
+KCWorks sessions so they are logged out of KCWorks as well (single sign-out
+style behavior).</p>
 <section id="authentication-and-authorization">
 <h3>Authentication and authorization<a class="headerlink" href="#authentication-and-authorization" title="Link to this heading">¶</a></h3>
-<p>The endpoint is protected by a static Bearer token. Requests must include this token in the <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header (e.g. <code class="docutils literal notranslate"><span class="pre">Authorization:</span> <span class="pre">Bearer</span> <span class="pre">&lt;token&gt;</span></code>). The token is configured per deployment via the <code class="docutils literal notranslate"><span class="pre">COMMONS_PROFILES_API_TOKEN</span></code> environment variable and must match exactly; it is not an OAuth or user-identity token.</p>
+<p>The endpoint is protected by a static Bearer token. Requests must include this
+token in the <code class="docutils literal notranslate"><span class="pre">Authorization</span></code> header (e.g. <code class="docutils literal notranslate"><span class="pre">Authorization:</span> <span class="pre">Bearer</span> <span class="pre">&lt;token&gt;</span></code>). The
+token is configured per deployment via the <code class="docutils literal notranslate"><span class="pre">COMMONS_PROFILES_API_TOKEN</span></code>
+environment variable and must match exactly; it is not an OAuth or user-identity
+token.</p>
 </section>
 <section id="id37">
 <h3>GET requests<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h3>
-<p>A <code class="docutils literal notranslate"><span class="pre">GET</span></code> request can be used to check that the endpoint is available. The response has status <code class="docutils literal notranslate"><span class="pre">200</span></code> and a JSON body:</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">GET</span></code> request can be used to check that the endpoint is available. The
+response has status <code class="docutils literal notranslate"><span class="pre">200</span></code> and a JSON body:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"message"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Webhook receiver is active"</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"status"</span><span class="p">:</span><span class="w"> </span><span class="mi">200</span>
@@ -2742,7 +3149,8 @@ automatically purged entirely from the database. There is also no API mechanism 
 </section>
 <section id="id38">
 <h3>POST requests<a class="headerlink" href="#id38" title="Link to this heading">¶</a></h3>
-<p>A <code class="docutils literal notranslate"><span class="pre">POST</span></code> request triggers logout for a single user. The user is identified by the <strong>KC username</strong> (Commons username), passed as a query parameter.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">POST</span></code> request triggers logout for a single user. The user is identified by
+the <strong>KC username</strong> (Commons username), passed as a query parameter.</p>
 <p><strong>Query parameters</strong></p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -2802,7 +3210,8 @@ automatically purged entirely from the database. There is also no API mechanism 
 <h4>Other error responses<a class="headerlink" href="#other-error-responses" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li><p><strong>400 Bad Request</strong>: The <code class="docutils literal notranslate"><span class="pre">username</span></code> query parameter is missing.</p></li>
-<li><p><strong>401 Unauthorized</strong>: The Bearer token is missing or does not match the configured static token (<code class="docutils literal notranslate"><span class="pre">COMMONS_PROFILES_API_TOKEN</span></code>).</p></li>
+<li><p><strong>401 Unauthorized</strong>: The Bearer token is missing or does not match the
+configured static token (<code class="docutils literal notranslate"><span class="pre">COMMONS_PROFILES_API_TOKEN</span></code>).</p></li>
 </ul>
 <p>####Validation Checklist Before Ingest</p>
 <ul class="simple">
@@ -2810,9 +3219,11 @@ automatically purged entirely from the database. There is also no API mechanism 
 <li><p>Dates must be in EDTF format as YYYY or YYYY-MM-DD (can be ranges)</p></li>
 <li><p>Names split into first name and last name</p></li>
 <li><p>Language codes are ISO 639-2 (e.g., eng)</p></li>
-<li><p>Identifiers are valid URLs or DOIs (URLs including https:// but DOIs without any doi: prefix)</p></li>
+<li><p>Identifiers are valid URLs or DOIs (URLs including https:// but DOIs without
+any doi: prefix)</p></li>
 <li><p>Creators include structured names</p></li>
-<li><p>No duplicate identifiers (only one identifier per scheme is allowed in a given metadata field’s list)</p></li>
+<li><p>No duplicate identifiers (only one identifier per scheme is allowed in a given
+metadata field’s list)</p></li>
 <li><p>JSON validates against KCWorks schema</p></li>
 </ul>
 </section>
@@ -2826,25 +3237,44 @@ automatically purged entirely from the database. There is also no API mechanism 
 <p>The file upload process involves three separate API calls:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/records/{id}/draft/files</span></code> to start the upload process</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/records/{id}/draft/files/{filename}/content</span></code> to upload the file’s content</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/records/{id}/draft/files/{filename}/commit</span></code> to finalize the upload and attach the file to the draft record</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/records/{id}/draft/files/{filename}/content</span></code> to upload the
+file’s content</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/api/records/{id}/draft/files/{filename}/commit</span></code> to finalize the
+upload and attach the file to the draft record</p></li>
 </ul>
 </aside>
 <aside class="footnote brackets" id="published-work-read" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id2">2</a><span class="fn-bracket">]</span></span>
-<p>Note that each version of a published work has its own <code class="docutils literal notranslate"><span class="pre">id</span></code>. The <code class="docutils literal notranslate"><span class="pre">read</span></code> operation retrieves the specific version whose <code class="docutils literal notranslate"><span class="pre">id</span></code> is provided.</p>
+<p>Note that each version of a published work has its own <code class="docutils literal notranslate"><span class="pre">id</span></code>. The <code class="docutils literal notranslate"><span class="pre">read</span></code>
+operation retrieves the specific version whose <code class="docutils literal notranslate"><span class="pre">id</span></code> is provided.</p>
 </aside>
 <aside class="footnote brackets" id="published-work-update" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
-<p>Published works cannot be updated directly. Rather, the update API call creates a new draft of the published work. The original version of the published work is not yet modified and remains discoverable via the search API. This draft may then be published, in which case it replaces the original published work. Note that this kind of update can only be made to the metadata of the published work, not to the files associated with it. In order to update the files associated with a published work, the client must create a new version of the work.</p>
+<p>Published works cannot be updated directly. Rather, the update API call
+creates a new draft of the published work. The original version of the
+published work is not yet modified and remains discoverable via the search
+API. This draft may then be published, in which case it replaces the
+original published work. Note that this kind of update can only be made to
+the metadata of the published work, not to the files associated with it. In
+order to update the files associated with a published work, the client must
+create a new version of the work.</p>
 </aside>
 <aside class="footnote brackets" id="attach-files-from-previous-version" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">4</a><span class="fn-bracket">]</span></span>
-<p>The <code class="docutils literal notranslate"><span class="pre">files-import</span></code> operation attaches files from a previous version of a work to <em>the current draft</em> of that work. If the work already has multiple versions, clients must specify the <code class="docutils literal notranslate"><span class="pre">id</span></code> of the version whose files are to be attached.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">files-import</span></code> operation attaches files from a previous version of a
+work to <em>the current draft</em> of that work. If the work already has multiple
+versions, clients must specify the <code class="docutils literal notranslate"><span class="pre">id</span></code> of the version whose files are to be
+attached.</p>
 </aside>
 <aside class="footnote brackets" id="groups" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">5</a><span class="fn-bracket">]</span></span>
-<p>Note that the <code class="docutils literal notranslate"><span class="pre">groups</span></code> managed by the <code class="docutils literal notranslate"><span class="pre">groups</span></code> API endpoint are not the same as KCWorks social groups or InvenioRDM collections. These are instead sets of users sharing a set of system permissions. (Under the hood these are wrappers around the invenio-accounts <code class="docutils literal notranslate"><span class="pre">Role</span></code> class.) This might include the “administration” group who are assigned certain admin permissions. It might also include a group who are all assigned “curator” permissions for a collection, etc.</p>
+<p>Note that the <code class="docutils literal notranslate"><span class="pre">groups</span></code> managed by the <code class="docutils literal notranslate"><span class="pre">groups</span></code> API endpoint are not the same
+as KCWorks social groups or InvenioRDM collections. These are instead sets
+of users sharing a set of system permissions. (Under the hood these are
+wrappers around the invenio-accounts <code class="docutils literal notranslate"><span class="pre">Role</span></code> class.) This might include the
+“administration” group who are assigned certain admin permissions. It might
+also include a group who are all assigned “curator” permissions for a
+collection, etc.</p>
 </aside>
 </aside>
 
@@ -2926,6 +3356,10 @@ automatically purged entirely from the database. There is also no API mechanism 
 <li><a class="reference internal" href="#example-import-request">Example import request</a><ul>
 <li><a class="reference internal" href="#metadata-json-object">Metadata JSON object</a></li>
 <li><a class="reference internal" href="#id6">Request</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#overriding-specific-metadata-fields">Overriding specific metadata fields</a><ul>
+<li><a class="reference internal" href="#overriding-the-record-created-date">Overriding the record “created” date</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#using-the-kcworks-api-importer-script">Using the KCWorks API Importer Script</a><ul>
