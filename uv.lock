@@ -3401,6 +3401,7 @@ dependencies = [
     { name = "celery" },
     { name = "click" },
     { name = "deepdiff" },
+    { name = "idutils" },
     { name = "invenio-app-rdm" },
     { name = "invenio-communities" },
     { name = "invenio-group-collections-kcworks" },
@@ -3421,6 +3422,7 @@ requires-dist = [
     { name = "click" },
     { name = "coverage", marker = "extra == 'tests'" },
     { name = "deepdiff", specifier = ">=9.1" },
+    { name = "idutils" },
     { name = "invenio-app-rdm", specifier = "<14" },
     { name = "invenio-communities" },
     { name = "invenio-group-collections-kcworks", editable = "site/kcworks/dependencies/invenio-group-collections-kcworks" },
@@ -4122,7 +4124,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "kcworks"
-version = "1.9.3"
+version = "1.10.1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },

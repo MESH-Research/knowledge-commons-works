@@ -54,7 +54,10 @@ MODULAR_DEPOSIT_FORM_ICON_MODIFICATIONS = {
         "metadata.sizes": "hourglass half",
         "metadata.title": "video",
     },
-    "dataset": {"metadata.title": "table", "custom_fields.code:repository": "database"},
+    "dataset": {
+        "metadata.title": "table",
+        "custom_fields.code:codeRepository": "database",
+    },
     "image": {"metadata.title": "picture"},
     "image-chart": {"metadata.title": "chart bar"},
     "image-diagram": {"metadata.title": "sitemap"},
@@ -218,7 +221,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
         "metadata.sizes": _("Dataset size"),
         "metadata.title": _("Dataset title"),
         "custom_fields.kcr:publication_url": _("Project URL"),
-        "custom_fields.code:repository": _("Data storage repository"),
+        "custom_fields.code:codeRepository": _("Data storage repository"),
     },
     "image": {
         "metadata.title": _("Image title"),
@@ -387,7 +390,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
         "custom_fields.imprint:imprint.pages": _("Total report pages"),
     },
     "textDocument-review": {
-        "metadata.Title": _("Review title"),
+        "metadata.title": _("Review title"),
         "custom_fields.journal:journal.title": _("Journal/periodical title"),
         "custom_fields.journal:journal.pages": _("Review pages"),
         "metadata.identifiers": _("Review URL and other identifiers"),
@@ -443,7 +446,7 @@ MODULAR_DEPOSIT_FORM_PLACEHOLDER_MODIFICATIONS = {
     "audiovisual-podcastEpisode": {"metadata.sizes": _("e.g. 30 min")},
     "audiovisual-videoRecording": {"metadata.sizes": _("e.g. 30 min")},
     "dataset": {
-        "custom_fields.code:repository": "e.g., https://datadryad.org/dataset/doi:10.5061/dryad.9xw2r"
+        "custom_fields.code:codeRepository": "e.g., https://datadryad.org/dataset/doi:10.5061/dryad.9xw2r"
     },
     "image": {
         "metadata.sizes": _("e.g. 32 cm, 1.5 GB (press 'enter' to add)"),
