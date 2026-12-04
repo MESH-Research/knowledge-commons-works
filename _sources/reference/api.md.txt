@@ -240,7 +240,7 @@ must include parts with following names:
 | `strict_validation`    | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the import request should be rejected if any validation errors are encountered. If this value is "false", the imported work will be created in KCWorks even if some of the provided metadata does not conform to the KCWorks metadata schema, provided these are not required fields. If this value is "true", the import request will be rejected if any validation errors are encountered. (Default: "true")                                                              |
 | `all_or_none`          | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the entire import request should be aborted if any of the works fail (validation, upload, or other errors). If "false", earlier successes are kept and the response lists both created works and failures (`207` when mixed). If "true" (default), the batch stops on the first failure and the importer attempts to roll back earlier successes in **this request only**. See the warning below: rollback of successful edits to pre-existing works is **not** guaranteed. |
 | `notify_record_owners` | no       | `text/plain`               | A string representation of a boolean (either "true" or "false") indicating whether the owners of the work should be notified by email of the work's creation. (Default: `"false"`)                                                                                                                                                                                                                                                                                                                                                                             |
-| `id_scheme`            | no       | `text/plain`               | Identifier scheme used to match existing works for idempotent re-import (looked up in each work's `metadata.identifiers`). Default: `import-recid`. The scheme must already be defined in KCWorks (`RDM_RECORDS_IDENTIFIERS_SCHEMES`), or arranged with the KCWorks team for addition before import. Built-in import-oriented schemes include `import-recid` and `neh-recid`.                                                                                                                                                                                  |
+| `id_scheme`            | no       | `text/plain`               | Identifier scheme used to match existing works for idempotent re-import (looked up in each work's `metadata.identifiers`). Default: `import-recid`. The scheme must already be defined in KCWorks (`RDM_RECORDS_IDENTIFIERS_SCHEMES`), or arranged with the KCWorks team for addition before import. Built-in import-oriented schemes include `import-recid`.                                                                                                                                                                                                  |
 | `alternate_id_scheme`  | no       | `text/plain`               | Optional secondary identifier scheme checked after `id_scheme` when looking up existing works. Same constraint as `id_scheme`. (Default: empty / unused)                                                                                                                                                                                                                                                                                                                                                                                                       |
 | `no_updates`           | no       | `text/plain`               | When `"true"`, refuse to change an existing matched work if its **metadata** differs from the import payload (soft skip; file handling is not reached in that case). When `"false"` (default), differing metadata is applied to the existing draft/record, and files are reconciled as described below under {ref}`api:import-existing-record-files`. Matching uses DOI / `id_scheme` so identical re-imports do not create duplicates.                                                                                                                        |
 
@@ -392,7 +392,7 @@ To use a different scheme for deduplication, set the request form field
 the same scheme in each work's `metadata.identifiers`. The scheme must already
 be defined in KCWorks (`RDM_RECORDS_IDENTIFIERS_SCHEMES`), or arranged with the
 KCWorks team for addition before import. Built-in import-oriented schemes
-include `import-recid` and `neh-recid`. DOI values in `pids.doi` are also used
+include `import-recid`. DOI values in `pids.doi` are also used
 for matching when present.
 
 (import-existing-record-files)=
@@ -526,6 +526,8 @@ programming language and tools being used.
 
 ### Overriding specific metadata fields
 
+(api-override-created)=
+
 #### Overriding the record "created" date
 
 Normally, when KCWorks creates a new work record, it places an ISO 8601
@@ -576,6 +578,25 @@ If month and day are provided, the order must be year-month-day.
 
 If no "created" datestamp is included, the import API simply leaves the
 automatic timestamp on the imported record.
+
+(api-usage-stats)=
+
+#### Usage statistics
+
+Records imported from a legacy system can carry usage counts from that system.
+These counts can be turned into synthetic view and download events, so that an
+imported record shows its earlier usage. The streamlined import API does not
+create these events yet. A future update is planned to add API access, so the
+events can be created during the import.
+
+Until then, the importer's `stats` command creates the events. It reads the
+import file, or the records already in the database when `--from-db` is given.
+By default, it reads the counts from `custom_fields.hclegacy:total_views` and
+`custom_fields.hclegacy:total_downloads`. It spreads the events between the
+record's publication date (the default `--date-field`,
+`metadata.publication_date`) and the present. Start dates earlier than
+2019-01-01 are set to 2019-01-01. After the events are created, run the
+importer's `aggregations` command to turn them into record statistics.
 
 ### Using the KCWorks API Importer Script
 
@@ -748,7 +769,7 @@ collections:
     files:
       - ./history/a.pdf
       - ./history/b.pdf
-    id_scheme: neh-recid
+    id_scheme: import-recid
     notify_record_owners: true
 ```
 
@@ -770,7 +791,7 @@ Equivalent JSON:
       "parent_slug": "my-university",
       "metadata": "./history/metadata.json",
       "files": ["./history/a.pdf", "./history/b.pdf"],
-      "id_scheme": "neh-recid",
+      "id_scheme": "import-recid",
       "notify_record_owners": true
     }
   ]

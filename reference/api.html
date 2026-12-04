@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="API credentials and CLI authentication" href="api_credentials.html"><link rel="prev" title="Metadata Schema, Vocabularies, and Identifiers" href="metadata.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>API - Knowledge Commons Works 1.10.0 documentation</title>
+        <title>API - Knowledge Commons Works 1.10.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.0 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -724,7 +724,7 @@ must include parts with following names:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id_scheme</span></code></p></td>
 <td><p>no</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">text/plain</span></code></p></td>
-<td><p>Identifier scheme used to match existing works for idempotent re-import (looked up in each work’s <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code>). Default: <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>. The scheme must already be defined in KCWorks (<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the KCWorks team for addition before import. Built-in import-oriented schemes include <code class="docutils literal notranslate"><span class="pre">import-recid</span></code> and <code class="docutils literal notranslate"><span class="pre">neh-recid</span></code>.</p></td>
+<td><p>Identifier scheme used to match existing works for idempotent re-import (looked up in each work’s <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code>). Default: <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>. The scheme must already be defined in KCWorks (<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the KCWorks team for addition before import. Built-in import-oriented schemes include <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">alternate_id_scheme</span></code></p></td>
 <td><p>no</p></td>
@@ -904,7 +904,7 @@ checking for duplicate imports.</p>
 the same scheme in each work’s <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code>. The scheme must already
 be defined in KCWorks (<code class="docutils literal notranslate"><span class="pre">RDM_RECORDS_IDENTIFIERS_SCHEMES</span></code>), or arranged with the
 KCWorks team for addition before import. Built-in import-oriented schemes
-include <code class="docutils literal notranslate"><span class="pre">import-recid</span></code> and <code class="docutils literal notranslate"><span class="pre">neh-recid</span></code>. DOI values in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> are also used
+include <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>. DOI values in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> are also used
 for matching when present.</p>
 </section>
 <section id="import-existing-record-files">
@@ -1033,8 +1033,8 @@ programming language and tools being used.</p>
 </section>
 <section id="overriding-specific-metadata-fields">
 <h3>Overriding specific metadata fields<a class="headerlink" href="#overriding-specific-metadata-fields" title="Link to this heading">¶</a></h3>
-<section id="overriding-the-record-created-date">
-<h4>Overriding the record “created” date<a class="headerlink" href="#overriding-the-record-created-date" title="Link to this heading">¶</a></h4>
+<section id="api-override-created">
+<span id="overriding-the-record-created-date"></span><h4>Overriding the record “created” date<a class="headerlink" href="#api-override-created" title="Link to this heading">¶</a></h4>
 <p>Normally, when KCWorks creates a new work record, it places an ISO 8601
 timestamp with the current date and time (UTC timezone) in the record’s
 “created” field. This can cause problems with things like statistics generation.
@@ -1078,6 +1078,22 @@ to provide more basic dates like these:</p>
 <p>If month and day are provided, the order must be year-month-day.</p>
 <p>If no “created” datestamp is included, the import API simply leaves the
 automatic timestamp on the imported record.</p>
+</section>
+<section id="api-usage-stats">
+<span id="usage-statistics"></span><h4>Usage statistics<a class="headerlink" href="#api-usage-stats" title="Link to this heading">¶</a></h4>
+<p>Records imported from a legacy system can carry usage counts from that system.
+These counts can be turned into synthetic view and download events, so that an
+imported record shows its earlier usage. The streamlined import API does not
+create these events yet. A future update is planned to add API access, so the
+events can be created during the import.</p>
+<p>Until then, the importer’s <code class="docutils literal notranslate"><span class="pre">stats</span></code> command creates the events. It reads the
+import file, or the records already in the database when <code class="docutils literal notranslate"><span class="pre">--from-db</span></code> is given.
+By default, it reads the counts from <code class="docutils literal notranslate"><span class="pre">custom_fields.hclegacy:total_views</span></code> and
+<code class="docutils literal notranslate"><span class="pre">custom_fields.hclegacy:total_downloads</span></code>. It spreads the events between the
+record’s publication date (the default <code class="docutils literal notranslate"><span class="pre">--date-field</span></code>,
+<code class="docutils literal notranslate"><span class="pre">metadata.publication_date</span></code>) and the present. Start dates earlier than
+2019-01-01 are set to 2019-01-01. After the events are created, run the
+importer’s <code class="docutils literal notranslate"><span class="pre">aggregations</span></code> command to turn them into record statistics.</p>
 </section>
 </section>
 <section id="using-the-kcworks-api-importer-script">
@@ -1263,7 +1279,7 @@ wrapper is for when you want one command driven by a manifest.</p>
 <span class="w">    </span><span class="nt">files</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./history/a.pdf</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./history/b.pdf</span>
-<span class="w">    </span><span class="nt">id_scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">neh-recid</span>
+<span class="w">    </span><span class="nt">id_scheme</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">import-recid</span>
 <span class="w">    </span><span class="nt">notify_record_owners</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </pre></div>
 </div>
@@ -1283,7 +1299,7 @@ wrapper is for when you want one command driven by a manifest.</p>
 <span class="w">      </span><span class="nt">"parent_slug"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-university"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"metadata"</span><span class="p">:</span><span class="w"> </span><span class="s2">"./history/metadata.json"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"./history/a.pdf"</span><span class="p">,</span><span class="w"> </span><span class="s2">"./history/b.pdf"</span><span class="p">],</span>
-<span class="w">      </span><span class="nt">"id_scheme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"neh-recid"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"id_scheme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"import-recid"</span><span class="p">,</span>
 <span class="w">      </span><span class="nt">"notify_record_owners"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">]</span>
@@ -3359,7 +3375,8 @@ collection, etc.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#overriding-specific-metadata-fields">Overriding specific metadata fields</a><ul>
-<li><a class="reference internal" href="#overriding-the-record-created-date">Overriding the record “created” date</a></li>
+<li><a class="reference internal" href="#api-override-created">Overriding the record “created” date</a></li>
+<li><a class="reference internal" href="#api-usage-stats">Usage statistics</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#using-the-kcworks-api-importer-script">Using the KCWorks API Importer Script</a><ul>
@@ -3503,7 +3520,7 @@ collection, etc.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1d24b1d9"></script>
+</div><script src="../_static/documentation_options.js?v=b95c35c0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

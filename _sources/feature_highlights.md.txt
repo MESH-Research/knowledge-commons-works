@@ -46,8 +46,7 @@
 - Every work is also assigned an **OAI** identifier for use in the OAI-PMH protocol
 - For other entities
     - **ORCID** for individuals
-    - **ROR** for institutions and organizations
-    - **OFR** for funders
+    - **ROR** for institutions, organizations, and funders
     - **iso639** for languages
 
 ### Standard **protocols** supported

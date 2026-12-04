@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="In-depth Installation Instructions (NEEDS UPDATING)" href="in_depth.html"><link rel="prev" title="CLI Commands" href="reference/cli_commands.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Customizations to InvenioRDM - Knowledge Commons Works 1.10.0 documentation</title>
+        <title>Customizations to InvenioRDM - Knowledge Commons Works 1.10.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Knowledge Commons Works 1.10.0 documentation</div></a>
+      <a href="index.html"><div class="brand">Knowledge Commons Works 1.10.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.0 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -551,6 +551,8 @@ Operator docs:
 <section id="metadata-subjects">
 <h4>metadata.subjects<a class="headerlink" href="#metadata-subjects" title="Link to this heading">¶</a></h4>
 <p>Note that KCWorks employs the FAST controlled vocabulary (https://www.oclc.org/research/areas/data-science/fast.html) for the <code class="docutils literal notranslate"><span class="pre">subjects</span></code> field, complemented by the Homosaurus vocabulary (https://homosaurus.org/).</p>
+<p>See the <a class="reference internal" href="reference/metadata.html#vocab-fast"><span class="std std-ref">FAST</span></a> and <a class="reference internal" href="reference/metadata.html#vocab-homosaurus"><span class="std std-ref">Homosaurus</span></a>
+vocabulary descriptions in the metadata reference.</p>
 <p>The FAST vocabulary is divided into a number of sub-vocabularies called “facets”, allowing more efficient searching and less ambiguity in the subject headings. FAST subjects in the <code class="docutils literal notranslate"><span class="pre">metadata.subjects</span></code> array must include the complete WorldCat url for the subject heading, the standard human-readable label, and a <code class="docutils literal notranslate"><span class="pre">scheme</span></code> including “FAST” followed by a hyphen and the FAST facet name in lowercase: i.e., one of</p>
 <ul class="simple">
 <li><p>“FAST-topical”</p></li>
@@ -684,19 +686,19 @@ Operator docs:
 <section id="kcr-degree">
 <h4>kcr:degree<a class="headerlink" href="#kcr-degree" title="Link to this heading">¶</a></h4>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
-<p>This field stores the educational degree (e.g., PhD, DPhil, MA, etc.) associated with the KCWorks record. It is intended primarily for use with theses and dissertations.</p>
-<p>Example:</p>
-<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"kcr:degree"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PhD"</span>
-<span class="p">}</span>
-</pre></div>
-</div>
+<p><strong>Deprecated.</strong> This field stored the educational degree (e.g., PhD, DPhil, MA,
+etc.) for theses and dissertations. It is not part of the current deposit form.
+For new data, use <code class="docutils literal notranslate"><span class="pre">thesis:thesis.type</span></code>.</p>
+<p>Existing values still appear as the thesis type on the record detail page when
+<code class="docutils literal notranslate"><span class="pre">thesis:thesis.type</span></code> is empty, and they are still searchable through the
+<code class="docutils literal notranslate"><span class="pre">degree</span></code> alias.</p>
 </section>
 <section id="kcr-discipline">
 <h4>kcr:discipline<a class="headerlink" href="#kcr-discipline" title="Link to this heading">¶</a></h4>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
 <p>This field stores the academic discipline associated with the KCWorks record. It is intended primarily for use with theses, dissertations, and other educational artifacts. It is not intended as a general-purpose field for describing the subject matter of the KCWorks record. For that, you should use the <code class="docutils literal notranslate"><span class="pre">metadata.subjects</span></code> and <code class="docutils literal notranslate"><span class="pre">kcr:user_defined_tags</span></code> fields.</p>
-<p>This field is intended to complement the <code class="docutils literal notranslate"><span class="pre">thesis:university</span></code> and <code class="docutils literal notranslate"><span class="pre">kcr:institution_department</span></code> fields.</p>
+<p>This field is intended to complement the <code class="docutils literal notranslate"><span class="pre">thesis:thesis.university</span></code> and
+<code class="docutils literal notranslate"><span class="pre">kcr:institution_department</span></code> fields.</p>
 <p>This field is not constrained by any controlled vocabulary.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
@@ -720,6 +722,10 @@ Operator docs:
 <h4>kcr:meeting_organization<a class="headerlink" href="#kcr-meeting-organization" title="Link to this heading">¶</a></h4>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
 <p>This field stores the name of the organization associated with the meeting or conference associated with the KCWorks record. It is intended primarily for use with conference papers, presentations, proceedings, etc.</p>
+<p>This field is separate from <code class="docutils literal notranslate"><span class="pre">kcr:sponsoring_institution</span></code>, which may name the
+institution hosting the event, and from <code class="docutils literal notranslate"><span class="pre">thesis:thesis.university</span></code>, which
+applies only to theses. See the <code class="docutils literal notranslate"><span class="pre">kcr:sponsoring_institution</span></code> section for the
+distinction.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"kcr:meeting_organization"</span><span class="p">:</span><span class="w"> </span><span class="s2">"American Association of Art Historians"</span>
@@ -754,7 +760,23 @@ Operator docs:
 <h4>kcr:sponsoring_institution<a class="headerlink" href="#kcr-sponsoring-institution" title="Link to this heading">¶</a></h4>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
 <p>This field stores the name of the institution that sponsored the KCWorks record. One intended use is for unpublished materials such white papers that were sponsored or commissioned by an institution. The field may also be used for the institution hosting a conference or workshop associated with the KCWorks record (as distinct from the organization that sponsored the event).</p>
-<p>Note that this field is not intended for the degree-granting institution associated with a thesis or dissertation. That institution’s title should be stored in the <code class="docutils literal notranslate"><span class="pre">thesis:university</span></code> field.</p>
+<p>Note that this field is not intended for the degree-granting institution
+associated with a thesis or dissertation. That institution’s title should be
+stored in the <code class="docutils literal notranslate"><span class="pre">thesis:thesis.university</span></code> field.</p>
+<p><strong>Relation to other organization fields:</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">thesis:thesis.university</span></code> is the degree-granting institution for a thesis or
+dissertation. Use it for that institution, not this field.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kcr:meeting_organization</span></code> names the organization that convenes or sponsors a
+meeting or conference. This field may name the institution hosting the event,
+as described above.</p></li>
+<li><p>On thesis deposit forms, this field is labeled “Research centre or lab.” A
+thesis can therefore have both a university (<code class="docutils literal notranslate"><span class="pre">thesis:thesis.university</span></code>) and a
+research centre or lab (this field).</p></li>
+<li><p>The label differs by context. Project records show “Sponsoring institution” on
+the detail page, and course records show “Institution.” Thesis record detail
+pages do not display this field.</p></li>
+</ul>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"kcr:sponsoring_institution"</span><span class="p">:</span><span class="w"> </span><span class="s2">"University of Toronto"</span>
@@ -787,7 +809,9 @@ Operator docs:
 <section id="kcr-institution-department">
 <h4>kcr:institution_department<a class="headerlink" href="#kcr-institution-department" title="Link to this heading">¶</a></h4>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
-<p>This field stores the institutional department in which a thesis, dissertation, or other educational artifact was produced. It is intended to complement the <code class="docutils literal notranslate"><span class="pre">thesis:university</span></code> field, which stores the degree-granting institution.</p>
+<p>This field stores the institutional department in which a thesis, dissertation,
+or other educational artifact was produced. It is intended to complement the
+<code class="docutils literal notranslate"><span class="pre">thesis:thesis.university</span></code> field, which stores the degree-granting institution.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"kcr:institution_department"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Art History"</span>
@@ -797,14 +821,18 @@ Operator docs:
 </section>
 <section id="kcr-book-series">
 <h4>kcr:book_series<a class="headerlink" href="#kcr-book-series" title="Link to this heading">¶</a></h4>
-<p>Type: <code class="docutils literal notranslate"><span class="pre">Object[string,</span> <span class="pre">string]</span></code></p>
-<p>This field stores the title of a series that contains the KCWorks record, along with the optional volume number of the work within the series.</p>
+<p>Type: <code class="docutils literal notranslate"><span class="pre">Array[Object[string,</span> <span class="pre">string]]</span></code></p>
+<p>This field stores the series that contain the KCWorks record, along with the
+optional volume number of the work within each series. Each entry has the keys
+<code class="docutils literal notranslate"><span class="pre">series_title</span></code> and <code class="docutils literal notranslate"><span class="pre">series_volume</span></code>.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-<span class="w">    </span><span class="nt">"kcr:book_series"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="nt">"series_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The Complete Works of Jane Austen"</span><span class="p">,</span>
-<span class="w">        </span><span class="nt">"series_volume"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Volume 1"</span>
-<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nt">"kcr:book_series"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"series_title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The Complete Works of Jane Austen"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"series_volume"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Volume 1"</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -886,7 +914,10 @@ Operator docs:
 <section id="custom-fields-hclegacy-file-location">
 <h4>custom_fields.hclegacy:file_location<a class="headerlink" href="#custom-fields-hclegacy-file-location" title="Link to this heading">¶</a></h4>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
-<p>This field is used to store the relative path the the file for a legacy CORE record. It was not used during migration and is only preserved for historical purposes. It should not be used for new data.</p>
+<p>This field is used to store the complete file path to the deposited file on the
+original Humanities Commons server for a legacy CORE record. It was not used
+during migration and is only preserved for historical purposes. It should not be
+used for new data.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"hclegacy:file_location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/file.pdf"</span>
@@ -1203,7 +1234,7 @@ Operator docs:
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=1d24b1d9"></script>
+</div><script src="_static/documentation_options.js?v=b95c35c0"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

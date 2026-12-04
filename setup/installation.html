@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Developing KCWorks" href="../developing/index.html"><link rel="prev" title="Configuration of KCWorks" href="configuration.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Installation - Knowledge Commons Works 1.10.0 documentation</title>
+        <title>Installation - Knowledge Commons Works 1.10.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.0 documentation</div></a>
+      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.1 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.0 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.1 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -376,11 +376,12 @@ required on a fresh install (see flag reference below). The script accepts two
 optional flags, which can be combined freely (e.g. <code class="docutils literal notranslate"><span class="pre">-fd</span></code>):</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">-f</span></code> — also load fixtures. Runs <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm</span> <span class="pre">fixtures</span></code> and
-<code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm-records</span> <span class="pre">fixtures</span></code> (the bundled subject/resource-type
-vocabularies, in Celery eager mode), then seeds the externally-sourced
-funder, affiliation, and award vocabularies (see step 5 below). Required on
-a fresh install. If omitted, the script still initializes services but loads
-no vocabulary data.</p></li>
+<code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm-records</span> <span class="pre">fixtures</span></code> (the vocabularies declared in
+<code class="docutils literal notranslate"><span class="pre">app_data/vocabularies.yaml</span></code>, then the defaults bundled with
+<code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code>, in Celery eager mode), then loads the full
+externally-sourced funder, affiliation, and award datasets (see step 5
+below). Required on a fresh install. If omitted, the script still
+initializes services but loads no vocabulary data.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-d</span></code> — destructive reset <em>before</em> anything else:
 <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">db</span> <span class="pre">destroy</span> <span class="pre">--yes-i-know</span></code>,
 <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">index</span> <span class="pre">destroy</span> <span class="pre">--force</span> <span class="pre">--yes-i-know</span></code>, and
@@ -400,10 +401,13 @@ no feedback. Don’t despair! It is working.</p>
 </section>
 <section id="externally-sourced-vocabularies-funders-affiliations-awards-automatic-seed-and-refresh">
 <h3>5. Externally-sourced vocabularies (funders, affiliations, awards) — automatic seed and refresh<a class="headerlink" href="#externally-sourced-vocabularies-funders-affiliations-awards-automatic-seed-and-refresh" title="Link to this heading">¶</a></h3>
-<p>Three vocabularies are not populated by <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm-records</span> <span class="pre">fixtures</span></code> (which
-only loads entries declared in <code class="docutils literal notranslate"><span class="pre">app_data/vocabularies.yaml</span></code>, and we deliberately
-omit them all). Each is sourced from a live external dataset and refreshed on a
-schedule by <code class="docutils literal notranslate"><span class="pre">invenio-jobs</span></code>:</p>
+<p><code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm-records</span> <span class="pre">fixtures</span></code> loads the vocabularies declared in
+<code class="docutils literal notranslate"><span class="pre">app_data/vocabularies.yaml</span></code> first, then the default vocabularies bundled with
+<code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code>. KCWorks does not declare funders, affiliations, or awards
+in <code class="docutils literal notranslate"><span class="pre">app_data/vocabularies.yaml</span></code>, but the bundled defaults do. So the fixtures
+load only a small sample of each (21 funders and 17 affiliations), and the
+bundled awards file is empty. The full datasets come from live external sources
+and are refreshed on a schedule by <code class="docutils literal notranslate"><span class="pre">invenio-jobs</span></code>:</p>
 <ul class="simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">funders</span></code></strong> — from the ROR data dump on Zenodo, via the upstream
 <code class="docutils literal notranslate"><span class="pre">invenio-vocabularies/contrib/funders/datastreams.py</span></code> <code class="docutils literal notranslate"><span class="pre">DATASTREAM_CONFIG</span></code>
@@ -415,6 +419,9 @@ contrib config. The job task id is <code class="docutils literal notranslate"><s
 projects (subjects, participating organizations, program codes). The two job
 task ids are <code class="docutils literal notranslate"><span class="pre">import_awards_openaire</span></code> and <code class="docutils literal notranslate"><span class="pre">update_awards_cordis</span></code>.</p></li>
 </ul>
+<p>See the <a class="reference internal" href="../reference/metadata.html#vocab-funders"><span class="std std-ref">funders</span></a>, <a class="reference internal" href="../reference/metadata.html#vocab-awards"><span class="std std-ref">awards</span></a>, and
+<a class="reference internal" href="../reference/metadata.html#vocab-affiliations"><span class="std std-ref">affiliations</span></a> vocabulary descriptions for how these
+vocabularies are used in record metadata.</p>
 <p>If you ran <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">./scripts/setup-services.sh</span> <span class="pre">-f</span></code> in step 4 (see step 4 for the
 full flag reference), <strong>all initial seeds and the recurring refresh schedules
 are already in place</strong> — there is nothing extra to do here. Specifically, the
@@ -1189,7 +1196,7 @@ and must have the “owner” role for the Knowledge Commons community.)</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=1d24b1d9"></script>
+</div><script src="../_static/documentation_options.js?v=b95c35c0"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

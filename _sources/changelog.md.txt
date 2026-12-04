@@ -3,6 +3,12 @@
 
 # Changes
 
+## 1.10.1 (2026-12-04)
+
+- **Documentation**: Major overhaul of documentation on metadata schema,
+  identifiers and vocabularies. Includes cleanup and removal of deprecated id
+  schemes.
+
 ## 1.10.0 (2026-12-03)
 
 - **User avatar images**: Adds display of user avatar images drawn from KC
