@@ -97,6 +97,7 @@ from kcworks.services.records.service import (
     KCWorksRecordsServiceConfig,
 )
 from kcworks.services.users.patch_avatar_etag import patch_avatar_etag
+from kcworks.services.users.patch_avatar_redirect import patch_users_avatar_redirect
 from kcworks.templates.template_filters import (
     community_breadcrumb_items,
     community_dashboard_request_url,
@@ -224,6 +225,7 @@ class KCWorks:
 
         patch_community_access_restriction_check()
         patch_avatar_etag()
+        patch_users_avatar_redirect()
         patch_community_logo_signed_url()
         allow_inline_pdf_mimetype()
 

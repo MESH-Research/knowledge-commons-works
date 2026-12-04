@@ -6,9 +6,29 @@
 
 """Configuration variables related to users and accounts."""
 
+import os
+
 from marshmallow import Schema, fields
 
 # isort: split
+
+# Hosts that may serve user avatar images synced from Profiles. The avatar
+# endpoint only redirects to `https` URLs on these hosts, and the CSP
+# `img-src` directive allows them (see `kcworks.config.serving`). Override with
+# a comma-separated `KCWORKS_AVATAR_HOSTS` (e.g. for a staging bucket).
+USERS_AVATAR_REMOTE_HOSTS = [
+    host.strip()
+    for host in os.getenv(
+        "KCWORKS_AVATAR_HOSTS",
+        "www.gravatar.com,kcommons-newprofiles.s3.amazonaws.com",
+    ).split(",")
+    if host.strip()
+]
+
+# Seconds that browsers and shared caches may reuse the avatar redirect before
+# asking KCWorks again. Kept short enough that a changed Profiles image
+# propagates reasonably quickly.
+USERS_AVATAR_REDIRECT_MAX_AGE = 60 * 60
 
 # DEPRECATED
 # These sub-schemas are deprecated for now because the profile
@@ -51,6 +71,7 @@ class CustomUserProfileSchema(Schema):
     identifier_orcid = fields.String()
     identifier_kc_username = fields.String()
     identifier_other = fields.String()
+    avatar_url = fields.String()
     unread_notifications = fields.String()
 
 

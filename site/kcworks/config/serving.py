@@ -12,6 +12,7 @@ from flask.helpers import get_debug_flag
 
 from kcworks.config.search import SEARCH_DOMAIN
 from kcworks.config.site_urls import KC_WORDPRESS_DOMAIN
+from kcworks.config.users import USERS_AVATAR_REMOTE_HOSTS
 
 # Define the value of the cache control header `max-age` returned by the
 # server when serving public files. Files will be cached by the browser
@@ -98,6 +99,7 @@ APP_DEFAULT_SECURE_HEADERS = {
             f"*.{KC_WORDPRESS_DOMAIN}",
             *TRUSTED_HOSTS,
             *CSP_S3_BUCKET_SRC,
+            *USERS_AVATAR_REMOTE_HOSTS,  # avatar redirects to Profiles images
         ],
         "script-src": [
             "'self'",
