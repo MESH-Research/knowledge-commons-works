@@ -3,6 +3,20 @@
 
 # Changes
 
+## 1.10.0 (2026-12-03)
+
+- **User avatar images**: Adds display of user avatar images drawn from KC
+  Profiles. This includes:
+  - update to user profile schema to add an avatar_url field;
+  - updates to invenio-remote-user-data-kcworks package to ingest the avatar
+    URLs along with regular user data updates from KC Profiles;
+  - override of the default invenio-app-rdm user avatar api endpoint to (a)
+    redirect to the Profiles avatar URL if one is available, otherwise (b) fall
+    back to the InvenioRDM generated SVG image;
+  - modifications to the user dashboard header template to display avatars
+    properly;
+  - automated tests of the new components and functionality.
+
 ## 1.9.3 (2026-12-03)
 
 - **Record importer bug fixes**
