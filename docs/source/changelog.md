@@ -3,6 +3,31 @@
 
 # Changes
 
+## 1.10.2 (2026-12-07)
+
+- Detail page — audiovisual family support & preview improvements
+  - Audiovisual resource types: New "audiovisual" display family for which
+    sidebar and details tab show Duration instead of Sizes; deposit form labels
+    metadata.sizes as "Duration" for these types.
+  - Discipline details panel: New non-thesis "Discipline details" accordion
+    panel showing Discipline + Department (kcr:institution_department). Thesis
+    keeps these under Thesis/Dissertation details.
+  - File preview: Auto-size iframe height for image previews (jpg, jpeg, png,
+    gif, webp) by measuring the loaded content. Expand iframe on audio preview
+    errors so Video.js error messages are readable.
+  - Creatibutors: Email identifier links no longer include "profile" in their
+    aria-label/title.
+  - Publishing details: Improved duration/sizes detection — added abbreviation
+    support (mins, sec, hrs, etc.) and case-insensitive matching. Fixed
+    truthiness guards on .filter() → .some() for identifiers.
+  - Roles: Added curator to creator/contributor roles (73 total).
+  - CSS: Added .preview-media-error override for flac iframe; added pt-0 to
+    details list; added webp to image iframe styles.
+- Creator/contributor roles: add new curator role to creatibutor role
+  vocabularies
+- Security policy: Update media-src and frame-src in CSP to support previews.
+- SSO: exclude detail page previewer requests from SSO checks.
+
 ## 1.10.1 (2026-12-04)
 
 - **Documentation**: Major overhaul of documentation on metadata schema,
