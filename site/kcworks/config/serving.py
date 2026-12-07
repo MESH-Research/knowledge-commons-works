@@ -11,7 +11,7 @@ import os
 from flask.helpers import get_debug_flag
 
 from kcworks.config.search import SEARCH_DOMAIN
-from kcworks.config.site_urls import KC_WORDPRESS_DOMAIN
+from kcworks.config.site_urls import KC_PROFILES_DOMAIN, KC_WORDPRESS_DOMAIN
 from kcworks.config.users import USERS_AVATAR_REMOTE_HOSTS
 
 # Define the value of the cache control header `max-age` returned by the
@@ -118,6 +118,13 @@ APP_DEFAULT_SECURE_HEADERS = {
         ],
         "font-src": ["'self'", "data:", "fonts.gstatic.com"],  # for fonts
         "frame-src": [
+            "'self'",
+            "blob:",
+            KC_PROFILES_DOMAIN,
+            *CSP_S3_BUCKET_SRC,
+        ],
+        # Audio/video previewers (Video.js) fetch signed S3 object URLs.
+        "media-src": [
             "'self'",
             "blob:",
             *CSP_S3_BUCKET_SRC,
