@@ -50,18 +50,13 @@ RDM_RECORDS_IDENTIFIERS_SCHEMES.update({
         "validator": is_doi,
         "datacite": "DOI",
     },
-    "alternate-doi:": {
+    "alternate-doi": {
         "label": _("Alternate DOI"),
         "validator": is_doi,
         "datacite": "Other",
     },
     "import-recid": {
         "label": _("Import record ID"),
-        "validator": always_valid,
-        "datacite": "Other",
-    },
-    "neh-recid": {
-        "label": _("NEH record ID"),
         "validator": always_valid,
         "datacite": "Other",
     },

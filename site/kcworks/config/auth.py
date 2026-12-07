@@ -134,6 +134,7 @@ SSO_SILENT_LOGIN_SKIP_PATHS = (
 )
 
 # User-Agent substrings that skip silent SSO on `/records/`.
+# Record `/preview/` paths always skip silent SSO in code (iframe embedding).
 SSO_SILENT_LOGIN_SKIP_USER_AGENTS = ("Googlebot", "Googlebot-IA")
 
 KC_REMOTE_IDPS = ["cilogon"]

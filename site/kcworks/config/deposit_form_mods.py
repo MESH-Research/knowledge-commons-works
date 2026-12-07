@@ -54,7 +54,10 @@ MODULAR_DEPOSIT_FORM_ICON_MODIFICATIONS = {
         "metadata.sizes": "hourglass half",
         "metadata.title": "video",
     },
-    "dataset": {"metadata.title": "table", "custom_fields.code:repository": "database"},
+    "dataset": {
+        "metadata.title": "table",
+        "custom_fields.code:codeRepository": "database",
+    },
     "image": {"metadata.title": "picture"},
     "image-chart": {"metadata.title": "chart bar"},
     "image-diagram": {"metadata.title": "sitemap"},
@@ -137,6 +140,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual": {
         "metadata.identifiers": _("Media URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Work title"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
         "custom_fields.imprint:imprint.place": _("Production location"),
@@ -146,6 +150,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-audioRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Recording title"),
         "custom_fields.imprint:imprint.place": _("Production location"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
@@ -155,6 +160,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-documentary": {
         "metadata.identifiers": _("Documentary URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Documentary title"),
         "custom_fields.kcr:publication_url": _("Project, program or series URL"),
         "custom_fields.kcr:media": _("Equipment, technologies used, etc."),
@@ -164,6 +170,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-interviewRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Interview title"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
         "custom_fields.imprint:imprint.place": _("Recording location"),
@@ -173,6 +180,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-musicalRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Recording title"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
         "custom_fields.kcr:media": _("Media, equipment, instruments, etc."),
@@ -181,6 +189,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-other": {
         "metadata.identifiers": _("Media URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Media title"),
         "custom_fields.kcr:publication_url": _("Project or  series URL"),
         "custom_fields.imprint:imprint.place": _("Production location"),
@@ -190,6 +199,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-performance": {
         "metadata.identifiers": _("Performance URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Performance title"),
         "custom_fields.imprint:imprint.place": _("Performance location"),
         "custom_fields.kcr:publication_url": _("Project or program URL"),
@@ -199,6 +209,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-podcastEpisode": {
         "metadata.identifiers": _("Episode URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Podcast episode title"),
         "custom_fields.imprint:imprint.place": _("Production location"),
         "custom_fields.kcr:publication_url": _("Podcast series URL"),
@@ -208,6 +219,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-videoRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Recording Title"),
         "custom_fields.imprint:imprint.place": _("Production location"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
@@ -218,7 +230,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
         "metadata.sizes": _("Dataset size"),
         "metadata.title": _("Dataset title"),
         "custom_fields.kcr:publication_url": _("Project URL"),
-        "custom_fields.code:repository": _("Data storage repository"),
+        "custom_fields.code:codeRepository": _("Data storage repository"),
     },
     "image": {
         "metadata.title": _("Image title"),
@@ -255,15 +267,24 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "instructionalResource-lessonPlan": {"metadata.title": _("Lesson plan title")},
     "instructionalResource-other": {"metadata.title": _("Resource title")},
     "instructionalResource-syllabus": {"metadata.title": _("Syllabus title")},
-    "presentation": {"metadata.title": _("Presentation title")},
+    "presentation": {
+        "metadata.title": _("Presentation title"),
+        "metadata.sizes": _("Duration"),
+    },
     "presentation-conferencePaper": {"metadata.title": _("Paper title")},
     "presentation-conferencePoster": {"metadata.title": _("Poster title")},
-    "presentation-presentationText": {"metadata.title": _("Presentation title")},
+    "presentation-presentationText": {
+        "metadata.title": _("Presentation title"),
+        "metadata.sizes": _("Duration"),
+    },
     "presentation-slides": {
         "metadata.title": _("Presentation title"),
         "metadata.sizes": _("Slide counts"),
     },
-    "presentation-other": {"metadata.title": _("Presentation title")},
+    "presentation-other": {
+        "metadata.title": _("Presentation title"),
+        "metadata.sizes": _("Duration"),
+    },
     "software": {
         "metadata.title": _("Software name"),
         "custom_fields.kcr:publication_url": _("Project URL"),
@@ -387,7 +408,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
         "custom_fields.imprint:imprint.pages": _("Total report pages"),
     },
     "textDocument-review": {
-        "metadata.Title": _("Review title"),
+        "metadata.title": _("Review title"),
         "custom_fields.journal:journal.title": _("Journal/periodical title"),
         "custom_fields.journal:journal.pages": _("Review pages"),
         "metadata.identifiers": _("Review URL and other identifiers"),
@@ -443,7 +464,7 @@ MODULAR_DEPOSIT_FORM_PLACEHOLDER_MODIFICATIONS = {
     "audiovisual-podcastEpisode": {"metadata.sizes": _("e.g. 30 min")},
     "audiovisual-videoRecording": {"metadata.sizes": _("e.g. 30 min")},
     "dataset": {
-        "custom_fields.code:repository": "e.g., https://datadryad.org/dataset/doi:10.5061/dryad.9xw2r"
+        "custom_fields.code:codeRepository": "e.g., https://datadryad.org/dataset/doi:10.5061/dryad.9xw2r"
     },
     "image": {
         "metadata.sizes": _("e.g. 32 cm, 1.5 GB (press 'enter' to add)"),

@@ -265,8 +265,8 @@ RECORD_SEARCH_FIELD_ALIASES = {
     "programming_language": "custom_fields.code:programmingLanguage",
     "development_status": "custom_fields.code:developmentStatus.id",
     # --- KCWorks custom fields ---
-    "note": "custom_fields.kcr:notes.note_text",
-    "notes": "custom_fields.kcr:notes.note_text",
+    "note": "custom_fields.kcr:notes",
+    "notes": "custom_fields.kcr:notes",
     "chapter": "custom_fields.kcr:chapter_label",
     "course": "custom_fields.kcr:course_title",
     "project": "custom_fields.kcr:project_title",

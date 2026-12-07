@@ -15,24 +15,24 @@
   - Add "My Works" to the menu with link to search for works by the current user
 #}
 {% set my_works_url = current_user | user_works_search_url %}
+{% set user_full_name = (current_userprofile.full_name | default('', true) ) or (current_user.username | default('', true)) or (current_userprofile.email | default('', true)) or _("Anonymous user") %}
 <div class="ui container fluid page-subheader-outer shadowless with-submenu ml-0-mobile mr-0-mobile mb-0 rel-pt-2"
      id="dashboard-user-header-container">
   <div class="ui container relaxed grid page-subheader dashboard-user-header mr-0-mobile ml-0-mobile">
     <div class="row justify-space-between align-items-center pb-0">
-      <div class="column sixteen wide mobile two wide tablet two wide computer">
-        <div class="ui image dashboard-header-avatar">
-          <img src="{{ user_avatar }}" alt="" />
-        </div>
-      </div>
-      <div class="ui column sixteen wide mobile fourteen wide tablet fourteen wide computer">
+      <div class="ui column sixteen wide">
         <div class="ui items unstackable m-0">
           <div class="item">
+            <div class="ui circular image tiny mb-15 computer tablet only">
+              <img src="{{ user_avatar }}" alt="avatar image of {{ user_full_name }}" />
+            </div>
             <div class="middle aligned content">
-              <h1 class="ui medium header" aria-label="{{ _("My dashboard") }}">
-                {{ (current_userprofile.full_name | default('', true) ) or (current_user.username | default('', true)) or (current_userprofile.email | default('', true)) or _("Anonymous user") }}
-              </h1>
+              <div class="ui circular image tiny mb-15 mobile only">
+                <img src="{{ user_avatar }}" alt="avatar image of {{ user_full_name }}" />
+              </div>
+              <h1 class="ui medium header" aria-label="{{ _("My dashboard") }}">{{ user_full_name }}</h1>
               {% if current_userprofile.affiliations | default('', true) %}
-                <div class="meta">{{ current_userprofile.affiliations }}</div>
+                <div class="meta mt-0">{{ current_userprofile.affiliations }}</div>
               {% endif %}
             </div>
           </div>
@@ -56,10 +56,10 @@
       {# </div> #}
       <div class="column sixteen wide pl-0 pt-15">
         <div class="ui container secondary pointing menu pl-0 pr-0 theme-primary">
-          {# FIXME: This is a temporary fix to replace 'Communities' with 'Collections' and 'Uploads' with 'Works' in the dashboard menu #}
+          {# FIXME: This is a temporary fix to replace labels in the dashboard menu #}
           {% for item in current_menu.submenu('dashboard').children %}
             <a class="item {{ 'active' if active_dashboard_menu_item == item.name }} {{ 'disabled' if not item.url }}"
-               href="{{ item.url | replace('communities', 'collections') }}">{{ item.text | replace('Communities', 'My Collections') | replace('Uploads', 'My Uploads') | replace('Requests', 'My Requests') }}</a>
+               href="{{ item.url }}">{{ item.text | replace('Uploads', 'My Uploads') | replace('Requests', 'My Requests') }}</a>
           {% endfor %}
           <a class="item" href="{{ my_works_url }}">{% trans %}My Works{% endtrans %}</a>
         </div>
