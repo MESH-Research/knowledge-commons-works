@@ -783,6 +783,7 @@ The complete list of creator/contributor roles is:
 - consultant
 - contactperson
 - correspondent
+- curator
 - datacollector
 - datacurator
 - datamanager
@@ -1498,7 +1499,7 @@ required. Contributors are optional.
 role's `id` (e.g., `{ "id": "author" }`), taken from the
 [creator/contributor roles](#vocab-roles) vocabulary. KCWorks uses a custom
 role list, much longer than InvenioRDM's default, and supports `role` on
-creators as well as on contributors. The same 72 role ids are available for
+creators as well as on contributors. The same 73 role ids are available for
 both. A `role` is optional for creators and required for contributors. For
 example, the editor of a volume can be a creator with the role `editor`, while
 the authors of its individual chapters are listed as contributors.
@@ -2376,7 +2377,7 @@ most important per-type labels.
 | `kcr:volumes.volume` | Volume | "Current volume" (notes) |
 | `kcr:edition` | Edition | "Edition" (editorials, magazine articles, newspaper articles) |
 | `metadata.publisher` | Publisher | "Production company/publisher" (audiovisual); "Producer/publisher" (software) |
-| `metadata.sizes` | (not listed) | "Dataset size" (datasets); "Slide counts" (slides); "e.g. 30 min" placeholder (audiovisual) |
+| `metadata.sizes` | Dimensions | "Duration" (audiovisual types and most presentations); "Dataset size" (datasets); "Slide counts" (slides); audiovisual placeholder "e.g. 30 min" |
 
 The `metadata.title` field and the `metadata.identifiers` field are also
 relabeled for most resource types (for example, "Dataset title" and "Recording

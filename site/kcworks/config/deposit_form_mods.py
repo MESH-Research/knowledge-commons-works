@@ -140,6 +140,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual": {
         "metadata.identifiers": _("Media URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Work title"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
         "custom_fields.imprint:imprint.place": _("Production location"),
@@ -149,6 +150,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-audioRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Recording title"),
         "custom_fields.imprint:imprint.place": _("Production location"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
@@ -158,6 +160,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-documentary": {
         "metadata.identifiers": _("Documentary URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Documentary title"),
         "custom_fields.kcr:publication_url": _("Project, program or series URL"),
         "custom_fields.kcr:media": _("Equipment, technologies used, etc."),
@@ -167,6 +170,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-interviewRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Interview title"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
         "custom_fields.imprint:imprint.place": _("Recording location"),
@@ -176,6 +180,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-musicalRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Recording title"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
         "custom_fields.kcr:media": _("Media, equipment, instruments, etc."),
@@ -184,6 +189,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-other": {
         "metadata.identifiers": _("Media URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Media title"),
         "custom_fields.kcr:publication_url": _("Project or  series URL"),
         "custom_fields.imprint:imprint.place": _("Production location"),
@@ -193,6 +199,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-performance": {
         "metadata.identifiers": _("Performance URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Performance title"),
         "custom_fields.imprint:imprint.place": _("Performance location"),
         "custom_fields.kcr:publication_url": _("Project or program URL"),
@@ -202,6 +209,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-podcastEpisode": {
         "metadata.identifiers": _("Episode URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Podcast episode title"),
         "custom_fields.imprint:imprint.place": _("Production location"),
         "custom_fields.kcr:publication_url": _("Podcast series URL"),
@@ -211,6 +219,7 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "audiovisual-videoRecording": {
         "metadata.identifiers": _("Recording URL and other identifiers"),
         "metadata.publisher": _("Production company/publisher"),
+        "metadata.sizes": _("Duration"),
         "metadata.title": _("Recording Title"),
         "custom_fields.imprint:imprint.place": _("Production location"),
         "custom_fields.kcr:publication_url": _("Project or series URL"),
@@ -258,15 +267,24 @@ MODULAR_DEPOSIT_FORM_LABEL_MODIFICATIONS = {
     "instructionalResource-lessonPlan": {"metadata.title": _("Lesson plan title")},
     "instructionalResource-other": {"metadata.title": _("Resource title")},
     "instructionalResource-syllabus": {"metadata.title": _("Syllabus title")},
-    "presentation": {"metadata.title": _("Presentation title")},
+    "presentation": {
+        "metadata.title": _("Presentation title"),
+        "metadata.sizes": _("Duration"),
+    },
     "presentation-conferencePaper": {"metadata.title": _("Paper title")},
     "presentation-conferencePoster": {"metadata.title": _("Poster title")},
-    "presentation-presentationText": {"metadata.title": _("Presentation title")},
+    "presentation-presentationText": {
+        "metadata.title": _("Presentation title"),
+        "metadata.sizes": _("Duration"),
+    },
     "presentation-slides": {
         "metadata.title": _("Presentation title"),
         "metadata.sizes": _("Slide counts"),
     },
-    "presentation-other": {"metadata.title": _("Presentation title")},
+    "presentation-other": {
+        "metadata.title": _("Presentation title"),
+        "metadata.sizes": _("Duration"),
+    },
     "software": {
         "metadata.title": _("Software name"),
         "custom_fields.kcr:publication_url": _("Project URL"),
