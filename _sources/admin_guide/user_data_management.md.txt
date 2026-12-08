@@ -323,8 +323,15 @@ invenio user-data users update user@example.org --by-email
 ```
 
 You can update several users in one invocation by listing multiple ids. ID
-ranges are also accepted (for example `100-110`). The command prints a per-user
-result and a summary when it finishes.
+ranges are also accepted for local user ids (for example `100-110`). The
+command prints a per-user result and a summary when it finishes.
+
+`--by-username` takes a KC username. KCWorks refreshes the local account for
+that username from Profiles. If no KCWorks account exists yet, the command
+creates one from the Profiles record, including for members who have not linked
+an OAuth login. If Profiles has no such member, that username is reported as
+not found. Numeric user ids and `--by-email` still require an existing local
+account.
 
 CLI reference:
 [`invenio user-data users update`](../reference/cli_commands.md#invenio-user-data-users-update).

@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Customizations to InvenioRDM" href="../customizations.html"><link rel="prev" title="Outgoing Signals" href="outgoing_signals.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>CLI Commands - Knowledge Commons Works 1.10.2 documentation</title>
+        <title>CLI Commands - Knowledge Commons Works 1.10.3 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.2 documentation</div></a>
+      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.3 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.2 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.3 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -862,17 +862,17 @@ are preserved by regular community updates and by backfill unless
 <p>See <a class="reference internal" href="../admin_guide/user_data_management.html"><span class="std std-doc">User Data Management</span></a> for operational workflows.</p>
 <section id="invenio-user-data-users-update">
 <h4><code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">user-data</span> <span class="pre">users</span> <span class="pre">update</span></code><a class="headerlink" href="#invenio-user-data-users-update" title="Link to this heading">¶</a></h4>
-<p>Re-pulls user (or group) metadata from the remote KC user data service for one or more identities.</p>
+<p>Re-pulls user (or group) metadata from the remote KC user data service for one or more identities. With <code class="docutils literal notranslate"><span class="pre">--by-username</span></code>, also creates a KCWorks account when the KC member does not have one yet.</p>
 <p>Arguments:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">IDS</span></code> (optional): one or more user ids, remote usernames, email addresses, or id ranges such as <code class="docutils literal notranslate"><span class="pre">1-10</span></code>. When omitted, all users are updated.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">IDS</span></code> (optional): one or more local user ids, KC usernames, email addresses, or local-id ranges such as <code class="docutils literal notranslate"><span class="pre">1-10</span></code>. When omitted, all local users are updated. Ranges are not expanded when <code class="docutils literal notranslate"><span class="pre">--by-username</span></code> is set.</p></li>
 </ul>
 <p>Named options:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--groups</span></code> / <code class="docutils literal notranslate"><span class="pre">-g</span></code>: update groups rather than users (group update is not yet implemented).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--source</span></code> / <code class="docutils literal notranslate"><span class="pre">-s</span></code>: remote source name (default: <code class="docutils literal notranslate"><span class="pre">knowledgeCommons</span></code>). Should match the OAuth/SAML IDP in <code class="docutils literal notranslate"><span class="pre">UserIdentity.method</span></code>.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--by-email</span></code> / <code class="docutils literal notranslate"><span class="pre">-e</span></code>: treat each ID as an email address.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--by-username</span></code> / <code class="docutils literal notranslate"><span class="pre">-n</span></code>: treat each ID as a remote-side username.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--by-email</span></code> / <code class="docutils literal notranslate"><span class="pre">-e</span></code>: treat each ID as an email address. Requires an existing local account.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--by-username</span></code> / <code class="docutils literal notranslate"><span class="pre">-n</span></code>: treat each ID as a KC username. Refreshes the matching KCWorks account from Profiles, or creates one when none exists. Does not send a Profiles status callback.</p></li>
 </ul>
 <p>Examples:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>invenio<span class="w"> </span>user-data<span class="w"> </span>users<span class="w"> </span>update<span class="w"> </span><span class="m">12345</span>
@@ -969,7 +969,7 @@ username. Calls <code class="docutils literal notranslate"><span class="pre">rew
 <h4><code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">user-data</span> <span class="pre">names</span></code><a class="headerlink" href="#invenio-user-data-names" title="Link to this heading">¶</a></h4>
 <p>Names vocabulary maintenance commands:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">sync-now</span></code>: re-sync Names entries from current local profile data (per-user ids, or <code class="docutils literal notranslate"><span class="pre">--all</span></code> for bulk backfill; accepts the same <code class="docutils literal notranslate"><span class="pre">--by-email</span></code> / <code class="docutils literal notranslate"><span class="pre">--by-username</span></code> / <code class="docutils literal notranslate"><span class="pre">--source</span></code> flags as <code class="docutils literal notranslate"><span class="pre">users</span> <span class="pre">update</span></code>; <code class="docutils literal notranslate"><span class="pre">--missing-only</span></code>, <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>, and <code class="docutils literal notranslate"><span class="pre">--limit</span></code> apply with <code class="docutils literal notranslate"><span class="pre">--all</span></code>; supports <code class="docutils literal notranslate"><span class="pre">--background</span></code>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">sync-now</span></code>: re-sync Names entries from current local profile data (per-user ids, or <code class="docutils literal notranslate"><span class="pre">--all</span></code> for bulk backfill; accepts <code class="docutils literal notranslate"><span class="pre">--by-email</span></code>, <code class="docutils literal notranslate"><span class="pre">--by-username</span></code>, and <code class="docutils literal notranslate"><span class="pre">--source</span></code>; does not create KCWorks accounts; <code class="docutils literal notranslate"><span class="pre">--missing-only</span></code>, <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>, and <code class="docutils literal notranslate"><span class="pre">--limit</span></code> apply with <code class="docutils literal notranslate"><span class="pre">--all</span></code>; supports <code class="docutils literal notranslate"><span class="pre">--background</span></code>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">backfill-cited-from-records</span></code>: bulk backfill Names entries from published record metadata</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">show</span></code>: inspect a Names record by pid or ORCID</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">merge-orcid-duplicates</span></code>: auto-merge duplicate Names entries that share an ORCID</p></li>
@@ -1103,7 +1103,7 @@ invenio<span class="w"> </span>user-data<span class="w"> </span>names<span class
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8ea4bfaa"></script>
+</div><script src="../_static/documentation_options.js?v=2adc3bb3"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
