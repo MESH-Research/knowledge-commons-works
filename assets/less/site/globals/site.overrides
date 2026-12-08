@@ -865,6 +865,11 @@ html.cover-page {
             &.webm {
               aspect-ratio: 16/9;
               border: none;
+              // FilePreview adds .preview-media-error when Video.js fails to load.
+              &.preview-media-error {
+                aspect-ratio: auto;
+                max-height: none;
+              }
             }
             &.mp3,
             &.wav,
@@ -977,6 +982,11 @@ html.cover-page {
             &.webm {
               aspect-ratio: 16/9;
               border: none;
+              // FilePreview adds .preview-media-error when Video.js fails to load.
+              &.preview-media-error {
+                aspect-ratio: auto;
+                max-height: none;
+              }
             }
             &.mp3,
             &.wav,
