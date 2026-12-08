@@ -3395,7 +3395,7 @@ provides-extras = ["dev", "tests"]
 
 [[package]]
 name = "invenio-remote-user-data-kcworks"
-version = "1.3.1"
+version = "1.3.2"
 source = { editable = "site/kcworks/dependencies/invenio-remote-user-data-kcworks" }
 dependencies = [
     { name = "celery" },
@@ -4124,7 +4124,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "kcworks"
-version = "1.10.2"
+version = "1.10.3"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
