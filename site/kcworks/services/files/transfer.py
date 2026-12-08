@@ -20,15 +20,31 @@ _LOGO_FILENAME_BY_MIMETYPE = {
     "image/jpeg": "logo.jpg",
 }
 
+# Types safe to serve inline (non-scriptable), matching files-rest's audio/*
+# whitelist class. Without these, sanitize_mimetype rewrites to octet-stream
+# and forces attachment — which breaks Safari video preview over S3.
+_INLINE_PREVIEW_MIMETYPES = (
+    "application/pdf",
+    "video/mp4",
+    "video/webm",
+)
 
-def allow_inline_pdf_mimetype() -> None:
-    """Add `application/pdf` to the inline-safe types in invenio-files-rest.
+
+def allow_inline_preview_mimetypes() -> None:
+    """Add PDF and preview video types to the files-rest inline whitelist.
 
     `sanitize_mimetype` rewrites any type outside `MIMETYPE_WHITELIST` to
     `application/octet-stream` (and forces attachment) unless the send is
-    trusted. This affects local and S3 responses alike. Idempotent.
+    trusted. That becomes S3 `ResponseContentType=application/octet-stream`,
+    which Safari rejects for `<video>` even when codecs are H.264/AAC.
+    Idempotent.
     """
-    MIMETYPE_WHITELIST.add("application/pdf")
+    MIMETYPE_WHITELIST.update(_INLINE_PREVIEW_MIMETYPES)
+
+
+def allow_inline_pdf_mimetype() -> None:
+    """Alias for `allow_inline_preview_mimetypes` (historical name)."""
+    allow_inline_preview_mimetypes()
 
 
 class KCWorksLocalTransfer(LocalTransfer):
