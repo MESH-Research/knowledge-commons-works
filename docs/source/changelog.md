@@ -5,21 +5,33 @@
 
 ## 1.10.2 (2026-12-07)
 
-- Detail page — audiovisual family support & preview improvements
-  - Audiovisual resource types: New "audiovisual" display family for which
-    sidebar and details tab show Duration instead of Sizes; deposit form labels
-    metadata.sizes as "Duration" for these types.
+- Detail page
+  - Resource type families:
+    - New "audiovisual" display family for which sidebar and details tab show
+      Duration instead of Sizes;
+    - deposit form labels metadata.sizes as "Duration" for these types.
   - Discipline details panel: New non-thesis "Discipline details" accordion
     panel showing Discipline + Department (kcr:institution_department). Thesis
     keeps these under Thesis/Dissertation details.
-  - File preview: Auto-size iframe height for image previews (jpg, jpeg, png,
-    gif, webp) by measuring the loaded content. Expand iframe on audio preview
-    errors so Video.js error messages are readable.
-  - Creatibutors: Email identifier links no longer include "profile" in their
-    aria-label/title.
-  - Publishing details: Improved duration/sizes detection — added abbreviation
-    support (mins, sec, hrs, etc.) and case-insensitive matching. Fixed
-    truthiness guards on .filter() → .some() for identifiers.
+  - File Preview:
+    - Auto-size iframe height for image previews by measuring the loaded image
+      content. Expand iframe on audio preview errors so Video.js error messages
+      are readable.
+    - Video preview: on Video.js failure, replace stock error with short
+      message + Download
+  - Creatibutors:
+    - Email identifier links no longer include "profile" in their
+      aria-label/title.
+    - Cleaned up styles/layout of byline items.
+  - Publishing details:
+    - New "Department" panel (kcr:institution_department) for non-thesis
+      records.
+    - Improved duration/sizes detection.
+    - Fixed truthiness guards on .filter() → .some() for identifiers.
+    - Render kcr:book_series (title/volume) in publication details
+  - Sidebar details: Show attached heading and update its layout
+  - Sidebarr subjects: Show section when only kcr:user_defined_tags (no schemed
+    subjects)
   - Roles: Added curator to creator/contributor roles (73 total).
   - CSS: Added .preview-media-error override for flac iframe; added pt-0 to
     details list; added webp to image iframe styles.

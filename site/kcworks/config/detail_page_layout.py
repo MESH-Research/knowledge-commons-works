@@ -67,6 +67,14 @@ DETAIL_DISPLAY_TYPE_FAMILIES: dict[str, list[str]] = {
         "audiovisual-podcastEpisode",
         "audiovisual-videoRecording",
     ],
+    "presentation": [
+        "presentation",
+        "presentation-conferencePaper",
+        "presentation-conferencePoster",
+        "presentation-presentationText",
+        "presentation-slides",
+        "presentation-other",
+    ],
 }
 
 DETAIL_DISPLAY_DEFAULT_FAMILY = "default"
@@ -225,13 +233,30 @@ _SIDEBAR_DETAILS_AUDIOVISUAL = [
     "DOI",
 ]
 
+# Presentations / conference papers: event metadata, no thesis department row.
+_SIDEBAR_DETAILS_PRESENTATION = [
+    "Published in",
+    "In proceedings",
+    "Conference",
+    "Conference organization",
+    "Publisher",
+    "Publication date",
+    "Languages",
+    "Formats",
+    "Sizes",
+    "Duration",
+    "DOI",
+]
+
 # Dense fallback matching the pre-family sidebar inventory.
+# Non-thesis department uses "Department" (details-tab label); thesis keeps
+# "Awarding department" in _SIDEBAR_DETAILS_THESIS.
 _SIDEBAR_DETAILS_DEFAULT = [
     "Published in",
     "In proceedings",
     "Awarding university",
     "Thesis type",
-    "Awarding department",
+    "Department",
     "Conference",
     "Conference organization",
     "Publisher",
@@ -252,6 +277,7 @@ _SIDEBAR_DETAILS_BY_FAMILY: dict[str, list[str]] = {
     "thesis": _SIDEBAR_DETAILS_THESIS,
     "instructional": _SIDEBAR_DETAILS_INSTRUCTIONAL,
     "audiovisual": _SIDEBAR_DETAILS_AUDIOVISUAL,
+    "presentation": _SIDEBAR_DETAILS_PRESENTATION,
     "default": _SIDEBAR_DETAILS_DEFAULT,
 }
 
@@ -550,7 +576,7 @@ MODULAR_DETAIL_PAGE_SIDEBAR_SECTIONS_RIGHT = _normalize_subsections(
             "section": _("Details"),
             "component_name": "SidebarDetailsSection",
             "subsections": _SIDEBAR_DETAILS_BY_FAMILY,
-            "show_heading": False,
+            "show_heading": True,
             "show": "computer large screen widescreen only",
         },
         {

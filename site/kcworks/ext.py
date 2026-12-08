@@ -66,7 +66,7 @@ from kcworks.services.communities.permissions import KCWorksCommunityPermissionP
 
 # Bisect: disabled with the finalize calls below.
 # from kcworks.services.health.jobs import log_if_scheduler_heartbeat_job_missing
-from kcworks.services.files.transfer import allow_inline_pdf_mimetype
+from kcworks.services.files.transfer import allow_inline_preview_mimetypes
 from kcworks.services.jobs.wrap_runscheduler_job_context import (
     wrap_runscheduler_for_job_context,
 )
@@ -227,7 +227,7 @@ class KCWorks:
         patch_avatar_etag()
         patch_users_avatar_redirect()
         patch_community_logo_signed_url()
-        allow_inline_pdf_mimetype()
+        allow_inline_preview_mimetypes()
 
         existing_rdm_record_components = app.config.get(
             "RDM_RECORDS_SERVICE_COMPONENTS", [*DefaultRecordsComponents]

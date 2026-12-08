@@ -31,6 +31,9 @@ def test_detail_display_family_for_known_types():
         == "instructional"
     )
     assert detail_display_family_for("audiovisual-podcastEpisode") == "audiovisual"
+    assert (
+        detail_display_family_for("presentation-conferencePaper") == "presentation"
+    )
 
 
 def test_detail_display_family_for_unknown_and_missing():
@@ -70,6 +73,7 @@ def test_phase_b_family_sidebar_rules():
     thesis = _SIDEBAR_DETAILS_BY_FAMILY["thesis"]
     instructional = _SIDEBAR_DETAILS_BY_FAMILY["instructional"]
     audiovisual = _SIDEBAR_DETAILS_BY_FAMILY["audiovisual"]
+    presentation = _SIDEBAR_DETAILS_BY_FAMILY["presentation"]
     default = _SIDEBAR_DETAILS_BY_FAMILY["default"]
 
     # journal: Published in; imprint Place/ISBN not in sidebar
@@ -103,6 +107,8 @@ def test_phase_b_family_sidebar_rules():
     assert "Place" not in thesis
     assert "ISBN" not in thesis
     assert "Awarding university" in thesis
+    assert "Awarding department" in thesis
+    assert "Department" not in thesis
 
     # instructional: combined Course; optional Published in; Place/ISBN allowed
     assert instructional[0] == "Course"
@@ -118,12 +124,19 @@ def test_phase_b_family_sidebar_rules():
     assert "Place" not in audiovisual
     assert "ISBN" not in audiovisual
 
+    # presentation / conference paper: event rows, no department
+    assert "Conference" in presentation
+    assert "Department" not in presentation
+    assert "Awarding department" not in presentation
+
     # default: dense fallback lists container slots (values stay empty for
-    # unknown types); ISBN allowed, Place omitted
+    # unknown types); ISBN allowed, Place omitted; non-thesis Department label
     assert "Published in" in default
     assert "In proceedings" in default
     assert "ISBN" in default
     assert "Place" not in default
+    assert "Department" in default
+    assert "Awarding department" not in default
 
 
 def test_sidebar_instructional_order():
