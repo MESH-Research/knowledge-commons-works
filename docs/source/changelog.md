@@ -3,6 +3,12 @@
 
 # Changes
 
+## 1.10.3 (2026-12-08)
+
+- **User data CLI**:
+  - Add KC username-based sync/create to update command
+  - Filter out deleted records from display name backfill command
+
 ## 1.10.2 (2026-12-07)
 
 - Detail page
