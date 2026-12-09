@@ -1,5 +1,9 @@
+{# Shared community theme tokens. Stats dashboard Less consumes --community-*
+   via var(--community-*, <KCWorks fallback>). Scoped on #stats-dashboard so
+   lookups remain reliable even if header markup changes. #}
 .invenio-page-body:has(#community-detail-header),
-.invenio-page-body:has(#detail-main-content #communities .row.default-community) {
+.invenio-page-body:has(#detail-main-content #communities .row.default-community),
+#stats-dashboard {
 --primaryFaintTransparency: rgb(from {{ theme.primaryColor }} r g b / 0.15);
 --primaryMidTransparency: rgb(from {{ theme.primaryColor }} r g b / 0.5);
 --bgMidDarkTransparency: rgb(from {{ theme.mainHeaderBackgroundColor }} r g b / 0.55);
@@ -10,7 +14,30 @@
 --neutralLight: #f5f5f5;
 --neutralMidLight: #d2d2d2;
 --neutralText: #606060;
+--community-primary: {{ theme.primaryColor or "#276f86" }};
+{# primary/secondary *TextColor are the darkened readable text variants in KCWorks #}
+--community-primary-text: {{ theme.primaryTextColor or "#1d4136" }};
+--community-secondary: {{ theme.secondaryColor or "#1c4036" }};
+--community-secondary-text: {{ theme.secondaryTextColor or theme.primaryTextColor or "#1d4136" }};
+--community-accent: {{ theme.tertiaryColor or theme.secondaryColor or "#669999" }};
+--community-accent-text: {{ theme.tertiaryTextColor or theme.secondaryTextColor or theme.primaryTextColor or "#1d4136" }};
+--community-header-bg: {{ theme.mainHeaderBackgroundColor or theme.primaryColor or "#276f86" }};
+--community-bg: rgb(from {{ theme.primaryColor or "#276f86" }} r g b / 0.08);
+--community-border: rgb(from {{ theme.primaryColor or "#276f86" }} r g b / 0.35);
+--community-text: #1b1c1d;
+--community-text-accent: {{ theme.primaryTextColor or theme.secondaryTextColor or "#1d4136" }};
 }
+
+{# Stats dashboard: themed headings use darker text colors, not base brand fills.
+   Overrides the page-wide h2 {{ theme.primaryColor }} rule for #stats-dashboard. #}
+{%- if theme.primaryTextColor or theme.secondaryTextColor %}
+#stats-dashboard h1,
+#stats-dashboard h2,
+#stats-dashboard .ui.header:not(.sub),
+#stats-dashboard .top.attached.header {
+  color: {{ theme.primaryTextColor or theme.secondaryTextColor }} !important;
+}
+{%- endif %}
 {# ------------------------------------------------------------------------ #}
 {# Page header area #}
 {# ------------------------------------------------------------------------ #}
@@ -18,39 +45,66 @@
 {# Header container #}
 {# ------------------------------------------------------------------------ #}
 {%- if theme.mainHeaderBackgroundColor %}
+  {% set header_bottom = theme.get("mainHeaderBottomStyle") or "masked" %}
+  {% set angled_mask = 'url("data:image/svg+xml;utf8, <svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 10\' preserveAspectRatio=\'none\'> <path d=\'M 0 0 L 100 0 L 100 10 C 66 10 33 8 0 8 Z\' fill=\'%23000\' /> </svg>") 0 0 / 100% 100% no-repeat' %}
   .invenio-page-body:has(#community-detail-header) .ui.container.page-subheader-outer {
   background-color: none;
   position: relative;
   min-height: calc(8rem + 2rem);
   padding-top: 0;
   background: none;
+  overflow: visible;
   }
   .page-subheader-outer > * {
   position: relative;
   z-index: 1;
   }
   {# ------------------------------------------------------------------------ #}
-  {# Header background gradients #}
+  {# Header background fill + bottom edge style (masked / gradient / border) #}
   {# ------------------------------------------------------------------------ #}
   #community-detail-header.page-subheader-outer::after {
   content: "";
   position: absolute;
-  bottom: -7rem !important;
   inset: 0;
   z-index: 0;
-  mask: url("data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'> <path d='M 0 0 L 100 0 L 100 10 C 66 10 33 8 0 8 Z' fill='%23000' /> </svg>") 0 0 / 100% 100% no-repeat;
-  -webkit-mask: url("data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'> <path d='M 0 0 L 100 0 L 100 10 C 66 10 33 8 0 8 Z' fill='%23000' /> </svg>") 0 0 / 100% 100% no-repeat;
+  {%- if header_bottom == "gradient" %}
+  bottom: -4rem !important;
+  {%- elif header_bottom == "solidWhiteBorder" %}
+  {# Extend mid-way under `.community-header-menus` so the white edge sits under tabs. #}
+  bottom: -2.25rem !important;
+  border-bottom: 3px solid #ffffff;
+  {%- else %}
+  bottom: -7rem !important;
+  mask: {{ angled_mask }};
+  -webkit-mask: {{ angled_mask }};
+  {%- endif %}
   {%- if theme.get("mainHeaderUseGradient") %}
-  background-image: radial-gradient(
-    ellipse at 100% 80%,
-    {%- if theme.get("mainHeaderUseLogo") %}var(--bgFaintTransparency){%- else %}var(--bgDarkShade){%- endif %},
-    {{ theme.mainHeaderBackgroundColor }} 80%
-  );
+  background-image:
+    {%- if header_bottom == "gradient" %}
+    linear-gradient(to bottom, transparent, #ffffff),
+    {%- endif %}
+    radial-gradient(
+      ellipse at 100% 80%,
+      {%- if theme.get("mainHeaderUseLogo") %}var(--bgFaintTransparency){%- else %}var(--bgDarkShade){%- endif %},
+      {{ theme.mainHeaderBackgroundColor }} 80%
+    );
+  {%- if header_bottom == "gradient" %}
+  background-size: 100% 4rem, 100% auto;
+  background-position: bottom, 0 0;
+  {%- else %}
   background-size: 100% auto;
+  {%- endif %}
   background-repeat: no-repeat;
   {%- else %}
   background-color: {{ theme.mainHeaderBackgroundColor }};
+  {%- if header_bottom == "gradient" %}
+  background-image: linear-gradient(to bottom, transparent, #ffffff);
+  background-size: 100% 4rem;
+  background-position: bottom;
+  background-repeat: no-repeat;
+  {%- else %}
   background-image: none;
+  {%- endif %}
   {%- endif %}
   }
   {# ------------------------------------------------------------------------ #}
@@ -60,11 +114,19 @@
   #community-detail-header.page-subheader-outer::before {
   content: "";
   position: absolute;
-  bottom: -7rem !important;
   inset: 0;
   z-index: 0;
-  mask: url("data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'> <path d='M 0 0 L 100 0 L 100 10 C 66 10 33 8 0 8 Z' fill='%23000' /> </svg>") 0 0 / 100% 100% no-repeat;
-  -webkit-mask: url("data:image/svg+xml;utf8, <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'> <path d='M 0 0 L 100 0 L 100 10 C 66 10 33 8 0 8 Z' fill='%23000' /> </svg>") 0 0 / 100% 100% no-repeat;
+  {%- if header_bottom == "gradient" %}
+  bottom: -4rem !important;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 4rem), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 4rem), transparent 100%);
+  {%- elif header_bottom == "solidWhiteBorder" %}
+  bottom: -2.25rem !important;
+  {%- else %}
+  bottom: -7rem !important;
+  mask: {{ angled_mask }};
+  -webkit-mask: {{ angled_mask }};
+  {%- endif %}
   background-image: url("{{ request.view_args.pid_value | community_logo_url }}");
   background-size: 240px auto;
   background-position: right 2rem center;
