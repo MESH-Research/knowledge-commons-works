@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="API" href="api.html"><link rel="prev" title="Reference" href="index.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>Metadata Schema, Vocabularies, and Identifiers - Knowledge Commons Works 1.10.3 documentation</title>
+        <title>Metadata Schema, Vocabularies, and Identifiers - Knowledge Commons Works 1.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.3 documentation</div></a>
+      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.11.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.3 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.11.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -288,13 +288,15 @@
         <article role="main" id="furo-main-content">
           <section id="metadata-schema-vocabularies-and-identifiers">
 <span id="id1"></span><h1>Metadata Schema, Vocabularies, and Identifiers<a class="headerlink" href="#metadata-schema-vocabularies-and-identifiers" title="Link to this heading">¶</a></h1>
-<p>The metadata schema for KCWorks records is based on the core InvenioRDM adaptation
-of the DataCite metadata, defined in the <code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> package and documented
-<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/">here</a>. InvenioRDM also includes a
-number of optional metadata fields which have been enabled in KCWorks,
-documented
-<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields">here</a>. KCWorks
-also adds some additional fields beyond these core and optional InvenioRDM fields.</p>
+<p>The metadata schema for KCWorks records is based on the core InvenioRDM
+adaptation of the DataCite metadata, defined in the <code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code>
+package and documented
+<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/">here</a>. InvenioRDM also
+includes a number of optional metadata fields which have been enabled in
+KCWorks, documented
+<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields">here</a>.
+KCWorks also adds some additional fields beyond these core and optional
+InvenioRDM fields.</p>
 <p>This section complements the InvenioRDM metadata documentation by providing:</p>
 <ol class="arabic simple">
 <li><p>A full example of a KCWorks record metadata object</p></li>
@@ -587,8 +589,8 @@ additional fields. Some properties are also filled out with additional details
 </section>
 <section id="controlled-vocabularies">
 <span id="id2"></span><h2>Controlled Vocabularies<a class="headerlink" href="#controlled-vocabularies" title="Link to this heading">¶</a></h2>
-<p>This section describes the controlled vocabularies used for record metadata.
-The <a class="reference internal" href="#vocab-resource-types">resource type</a> and
+<p>This section describes the controlled vocabularies used for record metadata. The
+<a class="reference internal" href="#vocab-resource-types">resource type</a> and
 <a class="reference internal" href="#vocab-roles">creator/contributor role</a> vocabularies are documented in their
 own sections following below. Vocabulary files that live in this repository are
 linked on the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch on GitHub. Vocabulary files that come from KCWorks’
@@ -630,8 +632,8 @@ description, icon, tags, URL, SPDX scheme, and OSI approval status.</p>
 <section id="vocab-title-types">
 <span id="title-types"></span><h3>Title types<a class="headerlink" href="#vocab-title-types" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">type</span></code> of each entry in <code class="docutils literal notranslate"><span class="pre">metadata.additional_titles</span></code> is a title type id,
-sent as an object (e.g., <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;id&quot;:</span> <span class="pre">&quot;subtitle&quot;</span> <span class="pre">}</span></code>). KCWorks uses its own
-five-term vocabulary:</p>
+sent as an object (e.g., <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;id&quot;:</span> <span class="pre">&quot;subtitle&quot;</span> <span class="pre">}</span></code>). KCWorks uses its own five-term
+vocabulary:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -681,22 +683,25 @@ seven-term vocabulary:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">abstract</span></code></p></td>
 <td><p>Abstract</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">methods</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">acknowledgements</span></code></p></td>
+<td><p>Acknowledgements</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">methods</span></code></p></td>
 <td><p>Methods</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">primary-stripped</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">primary-stripped</span></code></p></td>
 <td><p>Primary description, html stripped</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">series-information</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">series-information</span></code></p></td>
 <td><p>Series information</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">table-of-contents</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">table-of-contents</span></code></p></td>
 <td><p>Table of contents</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">technical-info</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">technical-info</span></code></p></td>
 <td><p>Technical info</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">other</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">other</span></code></p></td>
 <td><p>Other</p></td>
 </tr>
 </tbody>
@@ -1252,16 +1257,17 @@ musical works.</p>
 </ul>
 <p>Note that where InvenioRDM provides distinct custom vocabularies for creators
 and contributors, KCWorks employs a single creator/contributor vocabulary. This
-is in keeping with our handling of the <a class="reference internal" href="#metadata-creators-metadata-contributors"><code class="docutils literal notranslate"><span class="pre">creators</span></code> and <code class="docutils literal notranslate"><span class="pre">contributors</span></code>
-fields</a>, discussed below.</p>
+is in keeping with our handling of the
+<a class="reference internal" href="#metadata-creators-metadata-contributors"><code class="docutils literal notranslate"><span class="pre">creators</span></code> and <code class="docutils literal notranslate"><span class="pre">contributors</span></code> fields</a>,
+discussed below.</p>
 </section>
 <section id="identifier-schemes">
 <span id="id3"></span><h2>Identifier Schemes<a class="headerlink" href="#identifier-schemes" title="Link to this heading">¶</a></h2>
 <p>Several fields allow specifying one or more <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> for the person,
-organization, or entity being described. Each identifier is an object with a <code class="docutils literal notranslate"><span class="pre">scheme</span></code>
-(the lowercase scheme id listed below) and an <code class="docutils literal notranslate"><span class="pre">identifier</span></code> value, and the value
-is checked against the format of its scheme when the record is saved. The
-schemes accepted differ from field to field:</p>
+organization, or entity being described. Each identifier is an object with a
+<code class="docutils literal notranslate"><span class="pre">scheme</span></code> (the lowercase scheme id listed below) and an <code class="docutils literal notranslate"><span class="pre">identifier</span></code> value, and
+the value is checked against the format of its scheme when the record is saved.
+The schemes accepted differ from field to field:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1399,14 +1405,16 @@ rejected with the message “Invalid <em>scheme</em> identifier.”</p>
 <p>For the remaining schemes KCWorks accepts any value and stores it as sent:
 <code class="docutils literal notranslate"><span class="pre">kc_username</span></code>, <code class="docutils literal notranslate"><span class="pre">import_user_id</span></code>, <code class="docutils literal notranslate"><span class="pre">hclegacy-pid</span></code>, <code class="docutils literal notranslate"><span class="pre">hclegacy-record-id</span></code>,
 <code class="docutils literal notranslate"><span class="pre">import-recid</span></code>, <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">crossreffunderid</span></code>, <code class="docutils literal notranslate"><span class="pre">igsn</span></code>, <code class="docutils literal notranslate"><span class="pre">upc</span></code>, <code class="docutils literal notranslate"><span class="pre">w3id</span></code>, and <code class="docutils literal notranslate"><span class="pre">other</span></code>.</p>
-<p>Identifiers on vocabulary entries, such as the <code class="docutils literal notranslate"><span class="pre">id</span></code> of an affiliation or funder, are bare ROR ids. See the <a class="reference internal" href="#vocab-affiliations">affiliations</a> and <a class="reference internal" href="#vocab-funders">funders</a> vocabularies.</p>
+<p>Identifiers on vocabulary entries, such as the <code class="docutils literal notranslate"><span class="pre">id</span></code> of an affiliation or funder,
+are bare ROR ids. See the <a class="reference internal" href="#vocab-affiliations">affiliations</a> and
+<a class="reference internal" href="#vocab-funders">funders</a> vocabularies.</p>
 </section>
 <section id="identifier-schemes-works">
 <span id="works"></span><h3>Works<a class="headerlink" href="#identifier-schemes-works" title="Link to this heading">¶</a></h3>
 <p>These schemes are accepted for identifiers in <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code>,
 <code class="docutils literal notranslate"><span class="pre">metadata.related_identifiers</span></code>, <code class="docutils literal notranslate"><span class="pre">metadata.references</span></code>, and the <code class="docutils literal notranslate"><span class="pre">identifiers</span></code>
-sub-field of <code class="docutils literal notranslate"><span class="pre">meeting:meeting</span></code>. See
-<a class="reference internal" href="#identifier-forms">Accepted forms</a> for how each value may be written.</p>
+sub-field of <code class="docutils literal notranslate"><span class="pre">meeting:meeting</span></code>. See <a class="reference internal" href="#identifier-forms">Accepted forms</a> for how
+each value may be written.</p>
 <p>InvenioRDM’s default schemes:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -1488,8 +1496,8 @@ sub-field of <code class="docutils literal notranslate"><span class="pre">meetin
 </tbody>
 </table>
 </div>
-<p>Schemes added by KCWorks (see the <a class="reference external" href="https://github.com/MESH-Research/knowledge-commons-works/blob/main/site/kcworks/config/vocabularies.py">settings file</a>).
-Existing records may still carry the deprecated schemes, and they remain valid.</p>
+<p>Schemes added by KCWorks (see the <a class="reference external" href="https://github.com/MESH-Research/knowledge-commons-works/blob/main/site/kcworks/config/vocabularies.py">settings file</a>). Existing
+records may still carry the deprecated schemes, and they remain valid.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1532,7 +1540,7 @@ property of the record (<code class="docutils literal notranslate"><span class="
 <code class="docutils literal notranslate"><span class="pre">parent.pids.doi</span></code> property of the <code class="docutils literal notranslate"><span class="pre">parent</span></code> object.</p>
 <section id="kcworks-minted-dois">
 <h5>KCWorks-minted DOIs<a class="headerlink" href="#kcworks-minted-dois" title="Link to this heading">¶</a></h5>
-<p>KCWorks managed DOIs are minted by DataCite (https://datacite.org/).  If no
+<p>KCWorks managed DOIs are minted by DataCite (https://datacite.org/). If no
 external DOI is provided at record creation, a version DOI will be freshly
 minted with DataCite. For each new version created in KCWorks, an additional
 version DOI will be created unless an external one is provided with the new
@@ -1572,19 +1580,19 @@ primary identifier (in <code class="docutils literal notranslate"><span class="p
 <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> property of the metadata record using the scheme <code class="docutils literal notranslate"><span class="pre">alternate-doi</span></code>.
 In both cases, these externally minted DOIs are <strong>not</strong> maintained automatically
 by KCWorks. A DOI can be written bare, with a <code class="docutils literal notranslate"><span class="pre">doi:</span></code> prefix, or as a <code class="docutils literal notranslate"><span class="pre">doi.org</span></code>
-URL, and a DOI in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> or in an identifier with the scheme <code class="docutils literal notranslate"><span class="pre">doi</span></code> is
-stored in its bare form. An <code class="docutils literal notranslate"><span class="pre">alternate-doi</span></code> is stored exactly as sent, so
-give it as a bare DOI (see <a class="reference internal" href="#identifier-forms">Accepted forms</a>).</p>
-<p>KCWorks does not register or update these DOIs, or their metadata, with
-DataCite or any other registrar. This includes the landing page URL. When
-the KCWorks record changes, the person who uploaded the work must update the
-DOI’s record at its registrar by hand.</p>
+URL, and a DOI in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> or in an identifier with the scheme <code class="docutils literal notranslate"><span class="pre">doi</span></code> is stored
+in its bare form. An <code class="docutils literal notranslate"><span class="pre">alternate-doi</span></code> is stored exactly as sent, so give it as a
+bare DOI (see <a class="reference internal" href="#identifier-forms">Accepted forms</a>).</p>
+<p>KCWorks does not register or update these DOIs, or their metadata, with DataCite
+or any other registrar. This includes the landing page URL. When the KCWorks
+record changes, the person who uploaded the work must update the DOI’s record at
+its registrar by hand.</p>
 <p>A <code class="docutils literal notranslate"><span class="pre">datacite-doi</span></code> is a DataCite DOI recorded on a work that is not its primary
-identifier. The DataCite export leaves out identifiers that map to the DOI
-type, because DataCite accepts only the work’s own DOI in that position. An
-<code class="docutils literal notranslate"><span class="pre">alternate-doi</span></code> is included in the DataCite record as an alternate
-identifier of type <code class="docutils literal notranslate"><span class="pre">Other</span></code>, so use that scheme if the DOI should appear in
-the DataCite record.</p>
+identifier. The DataCite export leaves out identifiers that map to the DOI type,
+because DataCite accepts only the work’s own DOI in that position. An
+<code class="docutils literal notranslate"><span class="pre">alternate-doi</span></code> is included in the DataCite record as an alternate identifier of
+type <code class="docutils literal notranslate"><span class="pre">Other</span></code>, so use that scheme if the DOI should appear in the DataCite
+record.</p>
 </section>
 </section>
 <section id="oai-secondary-identifier">
@@ -1719,9 +1727,9 @@ of the submitter of the KCWorks record is stored in the
 either for organizational creators/contributors or in the <code class="docutils literal notranslate"><span class="pre">affiliations</span></code> array
 of a personal creator/contributor. These fields <em>may</em> identify an organization
 using its id in Research Organization Registry (https://ror.org/) using the
-scheme <code class="docutils literal notranslate"><span class="pre">ror</span></code>, although free text names are also supported. Affiliations can
-also be selected from the <a class="reference internal" href="#vocab-affiliations">affiliations vocabulary</a>, which
-is loaded from ROR.</p>
+scheme <code class="docutils literal notranslate"><span class="pre">ror</span></code>, although free text names are also supported. Affiliations can also
+be selected from the <a class="reference internal" href="#vocab-affiliations">affiliations vocabulary</a>, which is
+loaded from ROR.</p>
 </section>
 <section id="grid-deprecated">
 <h4>Grid (deprecated)<a class="headerlink" href="#grid-deprecated" title="Link to this heading">¶</a></h4>
@@ -1798,10 +1806,10 @@ ROR. Use ROR ids to identify funders (see the
 </section>
 <section id="core-inveniordm-fields">
 <span id="id5"></span><h2>Core InvenioRDM Fields<a class="headerlink" href="#core-inveniordm-fields" title="Link to this heading">¶</a></h2>
-<p>This section lists the fields of the core InvenioRDM record schema. For each field
-we provide direct links to their sections in the
-<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/">upstream InvenioRDM metadata reference</a>, along with links to any
-KCWorks-specific documentation if we extend or modify a field’s stock behaviour.</p>
+<p>This section lists the fields of the core InvenioRDM record schema. For each
+field we provide direct links to their sections in the <a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/">upstream InvenioRDM
+metadata reference</a>, along with links to any KCWorks-specific
+documentation if we extend or modify a field’s stock behaviour.</p>
 <section id="top-level-fields">
 <h3>Top-level fields<a class="headerlink" href="#top-level-fields" title="Link to this heading">¶</a></h3>
 <section id="client-supplied-fields">
@@ -1884,12 +1892,12 @@ KCWorks-specific documentation if we extend or modify a field’s stock behaviou
 </table>
 </div>
 <p id="record-id">The <code class="docutils literal notranslate"><span class="pre">id</span></code> field is a system field assigned by KCWorks. Any <code class="docutils literal notranslate"><span class="pre">id</span></code> you send is
-ignored. It is an arbitrary string that does not follow any external
-identifier scheme. Each version of a work has its own record <code class="docutils literal notranslate"><span class="pre">id</span></code>. The same
-<code class="docutils literal notranslate"><span class="pre">id</span></code> is kept across that version’s drafts and its published record until a
-new version is created. A new version is assigned a fresh <code class="docutils literal notranslate"><span class="pre">id</span></code>. The <code class="docutils literal notranslate"><span class="pre">parent.id</span></code>
-is shared by all versions of the work. It is reserved with the first draft and
-registered at first publication.</p>
+ignored. It is an arbitrary string that does not follow any external identifier
+scheme. Each version of a work has its own record <code class="docutils literal notranslate"><span class="pre">id</span></code>. The same <code class="docutils literal notranslate"><span class="pre">id</span></code> is kept
+across that version’s drafts and its published record until a new version is
+created. A new version is assigned a fresh <code class="docutils literal notranslate"><span class="pre">id</span></code>. The <code class="docutils literal notranslate"><span class="pre">parent.id</span></code> is shared by
+all versions of the work. It is reserved with the first draft and registered at
+first publication.</p>
 </section>
 <section id="parent-object">
 <span id="the-parent-object"></span><h4>The <code class="docutils literal notranslate"><span class="pre">parent</span></code> object<a class="headerlink" href="#parent-object" title="Link to this heading">¶</a></h4>
@@ -1911,7 +1919,9 @@ registered at first publication.</p>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">review</span></code> is accepted when a draft is created and opens a review request, such as a community submission. Responses include it only for users with curate permission.</p>
+<p><code class="docutils literal notranslate"><span class="pre">review</span></code> is accepted when a draft is created and opens a review request, such as
+a community submission. Responses include it only for users with curate
+permission.</p>
 <p>Server-supplied properties:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -2054,9 +2064,8 @@ record.</p>
 </section>
 <section id="optional-field-sets">
 <h3>Optional field sets<a class="headerlink" href="#optional-field-sets" title="Link to this heading">¶</a></h3>
-<p>InvenioRDM also provides
-<a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields">optional field sets</a> that are enabled in KCWorks as custom
-fields.</p>
+<p>InvenioRDM also provides <a class="reference external" href="https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields">optional field sets</a> that are
+enabled in KCWorks as custom fields.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -2106,8 +2115,9 @@ than 380 characters.”</p>
 <p>Put subtitles, translated titles, and alternative titles in <code class="docutils literal notranslate"><span class="pre">additional_titles</span></code>
 rather than joining them to the primary title. Each entry has a <code class="docutils literal notranslate"><span class="pre">title</span></code>, a
 <code class="docutils literal notranslate"><span class="pre">type</span></code> (see <a class="reference internal" href="#vocab-title-types">Title types</a>), and optionally a <code class="docutils literal notranslate"><span class="pre">lang</span></code> (see
-<a class="reference internal" href="#metadata-languages">metadata.languages</a>). KCWorks does not create <code class="docutils literal notranslate"><span class="pre">primary-</span> <span class="pre">stripped</span></code> copies automatically. Staff or import tools add them by hand, and
-depositors should not add them.</p>
+<a class="reference internal" href="#metadata-languages">metadata.languages</a>). KCWorks does not create
+<code class="docutils literal notranslate"><span class="pre">primary-</span> <span class="pre">stripped</span></code> copies automatically. Staff or import tools add them by
+hand, and depositors should not add them.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Reading the Archive"</span><span class="p">,</span>
@@ -2197,8 +2207,8 @@ headings can be searched <a class="reference external" href="https://homosaurus.
 </section>
 <section id="metadata-creators-metadata-contributors">
 <span id="id9"></span><h3>metadata.creators/metadata.contributors<a class="headerlink" href="#metadata-creators-metadata-contributors" title="Link to this heading">¶</a></h3>
-<p><strong>Creators versus contributors.</strong> Creators are the people and organizations
-that should be credited for the work, and they come first in its citation.
+<p><strong>Creators versus contributors.</strong> Creators are the people and organizations that
+should be credited for the work, and they come first in its citation.
 Contributors are others who helped produce the work. Depending on the citation
 style or export format, contributors appear later in a citation or are left out
 of it. (The formatted citations built from the record’s CSL data list only
@@ -2210,12 +2220,12 @@ under the title, list creators in order of prominence. At least one creator is
 required. Contributors are optional.</p>
 <p><strong>Roles.</strong> The <code class="docutils literal notranslate"><span class="pre">role</span></code> of each creator or contributor is an object with the
 role’s <code class="docutils literal notranslate"><span class="pre">id</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">{</span> <span class="pre">&quot;id&quot;:</span> <span class="pre">&quot;author&quot;</span> <span class="pre">}</span></code>), taken from the
-<a class="reference internal" href="#vocab-roles">creator/contributor roles</a> vocabulary. KCWorks uses a custom
-role list, much longer than InvenioRDM’s default, and supports <code class="docutils literal notranslate"><span class="pre">role</span></code> on
-creators as well as on contributors. The same 73 role ids are available for
-both. A <code class="docutils literal notranslate"><span class="pre">role</span></code> is optional for creators and required for contributors. For
-example, the editor of a volume can be a creator with the role <code class="docutils literal notranslate"><span class="pre">editor</span></code>, while
-the authors of its individual chapters are listed as contributors.</p>
+<a class="reference internal" href="#vocab-roles">creator/contributor roles</a> vocabulary. KCWorks uses a custom role
+list, much longer than InvenioRDM’s default, and supports <code class="docutils literal notranslate"><span class="pre">role</span></code> on creators as
+well as on contributors. The same 73 role ids are available for both. A <code class="docutils literal notranslate"><span class="pre">role</span></code>
+is optional for creators and required for contributors. For example, the editor
+of a volume can be a creator with the role <code class="docutils literal notranslate"><span class="pre">editor</span></code>, while the authors of its
+individual chapters are listed as contributors.</p>
 <p>The two role lists differ in only one respect. The <code class="docutils literal notranslate"><span class="pre">author</span></code> role is mapped to
 DataCite’s “Author” for creators and to “Other” for contributors, because
 DataCite has no “Author” contributor type.</p>
@@ -2281,8 +2291,7 @@ specific dates such as the dates a work was submitted to or accepted by a
 journal in <code class="docutils literal notranslate"><span class="pre">dates</span></code>, with the type <code class="docutils literal notranslate"><span class="pre">submitted</span></code> or <code class="docutils literal notranslate"><span class="pre">accepted</span></code>.</p>
 <p>Dates use <a class="reference external" href="https://www.loc.gov/standards/datetime/">EDTF</a> Level 0. A value can
 be a date at year, month, or day precision (<code class="docutils literal notranslate"><span class="pre">2024</span></code>, <code class="docutils literal notranslate"><span class="pre">2024-05</span></code>, <code class="docutils literal notranslate"><span class="pre">2024-05-01</span></code>) or
-an interval (<code class="docutils literal notranslate"><span class="pre">2023/2024</span></code>, <code class="docutils literal notranslate"><span class="pre">2023-09-01/2024-05</span></code>). Times of day are not
-supported.</p>
+an interval (<code class="docutils literal notranslate"><span class="pre">2023/2024</span></code>, <code class="docutils literal notranslate"><span class="pre">2023-09-01/2024-05</span></code>). Times of day are not supported.</p>
 <p>For a thesis or dissertation, the submission and defense dates have their own
 fields, <code class="docutils literal notranslate"><span class="pre">date_submitted</span></code> and <code class="docutils literal notranslate"><span class="pre">date_defended</span></code> (see
 <a class="reference internal" href="#custom-field-thesis">thesis:thesis</a>). The <code class="docutils literal notranslate"><span class="pre">copyrighted</span></code> date type records the
@@ -2331,13 +2340,13 @@ The same three-letter codes are used for the <code class="docutils literal notra
 <li><p><code class="docutils literal notranslate"><span class="pre">rights</span></code> is a list of license and permission statements that say how the work
 may be reused. An entry is either a license chosen from the
 <a class="reference internal" href="#vocab-licenses">licenses vocabulary</a> or a free-text statement. It does not
-control who can access the record’s files. That is set by the record’s
-access settings.</p></li>
+control who can access the record’s files. That is set by the record’s access
+settings.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">copyright</span></code> is a single free-text statement of who owns the work, typically
-with the copyright symbol, a year, and the rights holder (e.g.,
-“© 2025 Jane Doe”). In the deposit form it is the “Copyright” box in the
-“Rights and Permissions” section. Omit the field instead of sending an empty
-string, because an empty value is rejected.</p></li>
+with the copyright symbol, a year, and the rights holder (e.g., “© 2025 Jane
+Doe”). In the deposit form it is the “Copyright” box in the “Rights and
+Permissions” section. Omit the field instead of sending an empty string,
+because an empty value is rejected.</p></li>
 </ul>
 <p>For a <code class="docutils literal notranslate"><span class="pre">rights</span></code> entry, send <strong>either</strong> a license <code class="docutils literal notranslate"><span class="pre">id</span></code> <strong>or</strong> free text, never
 both. See <a class="reference internal" href="#metadata-vocabulary-backed-fields">Vocabulary-backed fields</a> for the
@@ -2356,8 +2365,8 @@ subfields each form takes.</p>
 or update a record you send only the subfields that identify the vocabulary
 entry (usually just the <code class="docutils literal notranslate"><span class="pre">id</span></code>). The server looks up the rest of the entry and
 fills it in when the record is read, so the labels and other details in an API
-response or on the detail page come from the vocabulary. You do not need to
-send them.</p>
+response or on the detail page come from the vocabulary. You do not need to send
+them.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -2469,14 +2478,13 @@ work. See <a class="reference internal" href="#metadata-resource-type">metadata.
 <a class="reference internal" href="#vocab-resource-types">Resource types</a>.</p>
 <p><strong>Should someone be a creator or a contributor?</strong> Creators are credited first in
 the citation and appear under the title on the KCWorks record detail page.
-Contributors appear later in a citation or are left out of it (depending on
-role and citation style), but they are displayed on the detail page’s
-“Contributors” tab. See
+Contributors appear later in a citation or are left out of it (depending on role
+and citation style), but they are displayed on the detail page’s “Contributors”
+tab. See
 <a class="reference internal" href="#metadata-creators-metadata-contributors">metadata.creators/metadata.contributors</a>.</p>
 <p><strong>Can a creator have a role?</strong> Yes. KCWorks supports <code class="docutils literal notranslate"><span class="pre">role</span></code> on creators as well
-as on contributors, using the same
-<a class="reference internal" href="#vocab-roles">role vocabulary</a>. The role is optional for creators and required
-for contributors.</p>
+as on contributors, using the same <a class="reference internal" href="#vocab-roles">role vocabulary</a>. The role is
+optional for creators and required for contributors.</p>
 <p><strong>Can the same person be listed as creator <em>and</em> contributor?</strong> Yes! Someone can
 be listed in both the <code class="docutils literal notranslate"><span class="pre">creators</span></code> and the <code class="docutils literal notranslate"><span class="pre">contributors</span></code> section if they played
 more than one role. A person can also be listed twice in the same section with
@@ -2500,21 +2508,22 @@ the “Digital Object Identifier” section that you already have a DOI and ente
 it. Through the API, set <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code> with <code class="docutils literal notranslate"><span class="pre">&quot;provider&quot;:</span> <span class="pre">&quot;external&quot;</span></code>. Two things
 follow. KCWorks does not maintain the metadata of an externally minted DOI, so
 if the record’s URL or metadata changes, update the DOI’s record at its
-registrar by hand. No concept DOI (the DOI for all versions of the work) is minted for the record.
-A DOI with KCWorks’s own DataCite prefix is rejected, because those DOIs can
-only be minted by KCWorks. See <a class="reference internal" href="#identifier-scheme-doi">DOI</a>.</p>
+registrar by hand. No concept DOI (the DOI for all versions of the work) is
+minted for the record. A DOI with KCWorks’s own DataCite prefix is rejected,
+because those DOIs can only be minted by KCWorks. See
+<a class="reference internal" href="#identifier-scheme-doi">DOI</a>.</p>
 <p><strong>What if the work has more than one DOI?</strong> A record has only one primary DOI,
 in <code class="docutils literal notranslate"><span class="pre">pids.doi</span></code>. Put any additional DOIs for the same work in <code class="docutils literal notranslate"><span class="pre">identifiers</span></code> with
 the scheme <code class="docutils literal notranslate"><span class="pre">alternate-doi</span></code>, written as a bare DOI. In the deposit form this is
 the “URLs and Other Identifiers” section. KCWorks does not register or update
-these DOIs with their registrar, so update their records there by hand when
-the record’s URL or metadata changes. A DataCite DOI for another copy of the
-work uses the scheme <code class="docutils literal notranslate"><span class="pre">datacite-doi</span></code> instead, which KCWorks leaves out of the
-DataCite record (see <a class="reference internal" href="#identifier-scheme-doi">DOI</a>). A DOI that belongs to a
-different work, such as the published version of a preprint or a
-dataset your work draws on, goes in <code class="docutils literal notranslate"><span class="pre">related_identifiers</span></code> with the scheme <code class="docutils literal notranslate"><span class="pre">doi</span></code>
-and a <a class="reference internal" href="#vocab-relation-types">relation type</a> such as <code class="docutils literal notranslate"><span class="pre">isversionof</span></code>,
-<code class="docutils literal notranslate"><span class="pre">isidenticalto</span></code>, or <code class="docutils literal notranslate"><span class="pre">cites</span></code>.</p>
+these DOIs with their registrar, so update their records there by hand when the
+record’s URL or metadata changes. A DataCite DOI for another copy of the work
+uses the scheme <code class="docutils literal notranslate"><span class="pre">datacite-doi</span></code> instead, which KCWorks leaves out of the DataCite
+record (see <a class="reference internal" href="#identifier-scheme-doi">DOI</a>). A DOI that belongs to a different
+work, such as the published version of a preprint or a dataset your work draws
+on, goes in <code class="docutils literal notranslate"><span class="pre">related_identifiers</span></code> with the scheme <code class="docutils literal notranslate"><span class="pre">doi</span></code> and a
+<a class="reference internal" href="#vocab-relation-types">relation type</a> such as <code class="docutils literal notranslate"><span class="pre">isversionof</span></code>, <code class="docutils literal notranslate"><span class="pre">isidenticalto</span></code>,
+or <code class="docutils literal notranslate"><span class="pre">cites</span></code>.</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"identifiers"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"scheme"</span><span class="p">:</span><span class="w"> </span><span class="s2">"alternate-doi"</span><span class="p">,</span><span class="w"> </span><span class="nt">"identifier"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10.1234/example.5678"</span><span class="w"> </span><span class="p">}</span>
@@ -2543,8 +2552,8 @@ permission statements about reuse. See
 <p><strong>Why is my <code class="docutils literal notranslate"><span class="pre">rights</span></code> entry rejected?</strong> An entry must have either a license <code class="docutils literal notranslate"><span class="pre">id</span></code>
 or free-text values, not both. If you send an <code class="docutils literal notranslate"><span class="pre">id</span></code>, send nothing else in that
 entry. See <a class="reference internal" href="#metadata-vocabulary-backed-fields">Vocabulary-backed fields</a>.</p>
-<p><strong>Which subfields do I send for a vocabulary field?</strong> Usually only the <code class="docutils literal notranslate"><span class="pre">id</span></code>.
-The server fills in the labels and other details. See
+<p><strong>Which subfields do I send for a vocabulary field?</strong> Usually only the <code class="docutils literal notranslate"><span class="pre">id</span></code>. The
+server fills in the labels and other details. See
 <a class="reference internal" href="#metadata-vocabulary-backed-fields">Vocabulary-backed fields</a>.</p>
 </section>
 <section id="upstream-custom-fields-enabled-in-kcworks">
@@ -2587,9 +2596,9 @@ for search. <code class="docutils literal notranslate"><span class="pre">thesis:
 <span id="imprint-imprint"></span><h3>imprint:imprint<a class="headerlink" href="#custom-field-imprint" title="Link to this heading">¶</a></h3>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">Object</span></code></p>
 <p>Used for books, reports, and conference proceedings. Sub-fields: <code class="docutils literal notranslate"><span class="pre">title</span></code>,
-<code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">isbn</span></code> (validated as an <a class="reference internal" href="#identifier-scheme-isbn">ISBN</a>), <code class="docutils literal notranslate"><span class="pre">pages</span></code>,
-and <code class="docutils literal notranslate"><span class="pre">edition</span></code>. For editorials
-and magazine and newspaper articles, the form uses <code class="docutils literal notranslate"><span class="pre">kcr:edition</span></code> instead (see
+<code class="docutils literal notranslate"><span class="pre">place</span></code>, <code class="docutils literal notranslate"><span class="pre">isbn</span></code> (validated as an <a class="reference internal" href="#identifier-scheme-isbn">ISBN</a>), <code class="docutils literal notranslate"><span class="pre">pages</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">edition</span></code>. For editorials and magazine and newspaper articles, the form uses
+<code class="docutils literal notranslate"><span class="pre">kcr:edition</span></code> instead (see
 <a class="reference internal" href="#field-use-by-resource-type">Field use by resource type</a>).</p>
 </section>
 <section id="custom-field-meeting">
@@ -2606,14 +2615,13 @@ with specific dates, such as artistic shows with narrow dates. Sub-fields:
 <p>Type: <code class="docutils literal notranslate"><span class="pre">Object</span></code></p>
 <p>Used for journal articles and other items published in a periodical. Sub-fields:
 <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">issue</span></code>, <code class="docutils literal notranslate"><span class="pre">volume</span></code>, <code class="docutils literal notranslate"><span class="pre">pages</span></code>, and <code class="docutils literal notranslate"><span class="pre">issn</span></code> (validated as an
-<a class="reference internal" href="#identifier-scheme-issn">ISSN</a>). The
-<code class="docutils literal notranslate"><span class="pre">journal:journal.title</span></code> field is required for <code class="docutils literal notranslate"><span class="pre">textDocument-journalArticle</span></code>.</p>
+<a class="reference internal" href="#identifier-scheme-issn">ISSN</a>). The <code class="docutils literal notranslate"><span class="pre">journal:journal.title</span></code> field is required
+for <code class="docutils literal notranslate"><span class="pre">textDocument-journalArticle</span></code>.</p>
 </section>
 <section id="code-fields">
 <span id="code-software"></span><h3>code:* (software)<a class="headerlink" href="#code-fields" title="Link to this heading">¶</a></h3>
-<p>The programming language and development status fields are backed by
-controlled vocabularies and are sent as objects with an <code class="docutils literal notranslate"><span class="pre">id</span></code>, not as plain
-strings:</p>
+<p>The programming language and development status fields are backed by controlled
+vocabularies and are sent as objects with an <code class="docutils literal notranslate"><span class="pre">id</span></code>, not as plain strings:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">code:codeRepository</span></code>: a single repository URL (validated as a URL).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">code:programmingLanguage</span></code>: a list of programming language vocabulary ids,
@@ -2803,14 +2811,14 @@ article was published, or the main URL for the book in which the chapter was
 published, etc.</p>
 <p>The field can also be used flexibly for the main URL of a web site for an event
 or a project (such as an artistic project), and for the home page URL of a web
-publication, such as a blog. It is distinct from the URL of the work’s content on
-a specific page of such a site or web publication. That page URL should be
+publication, such as a blog. It is distinct from the URL of the work’s content
+on a specific page of such a site or web publication. That page URL should be
 entered as a <code class="docutils literal notranslate"><span class="pre">metadata.identifiers</span></code> entry with the <code class="docutils literal notranslate"><span class="pre">url</span></code> scheme. See
 <a class="reference internal" href="#identifier-schemes-works">Identifier schemes</a>.</p>
 <p>This string must be a valid URL.</p>
 <p>The label of this field in the deposit form changes by resource type (for
-example, “Project URL” for datasets). See <a class="reference internal" href="#field-use-by-resource-type">Field use by resource
-type</a>.</p>
+example, “Project URL” for datasets). See
+<a class="reference internal" href="#field-use-by-resource-type">Field use by resource type</a>.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"kcr:publication_url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://www.example.com/publication/123456"</span>
@@ -3107,9 +3115,9 @@ purposes. It should not be used for new data.</p>
 <h3>custom_fields.hclegacy:file_location<a class="headerlink" href="#custom-fields-hclegacy-file-location" title="Link to this heading">¶</a></h3>
 <p>Type: <code class="docutils literal notranslate"><span class="pre">string</span></code></p>
 <p>This field is used to store the complete file path to the deposited file on the
-original Humanities Commons server for a legacy CORE
-record. It was not used during migration and is only preserved for historical
-purposes. It should not be used for new data.</p>
+original Humanities Commons server for a legacy CORE record. It was not used
+during migration and is only preserved for historical purposes. It should not be
+used for new data.</p>
 <p>Example:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">  </span><span class="nt">"hclegacy:file_location"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/file.pdf"</span>
@@ -3490,7 +3498,7 @@ historical purposes. It should not be used for new data.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=2adc3bb3"></script>
+</div><script src="../_static/documentation_options.js?v=6cf1fb80"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

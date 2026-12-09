@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Organization Management" href="organization_management.html"><link rel="prev" title="Hard-delete records (API and CLI)" href="record_hard_delete.html">
 
     <!-- Generated with Sphinx 9.1.1 and Furo 2025.12.19 -->
-        <title>User Data Management - Knowledge Commons Works 1.10.3 documentation</title>
+        <title>User Data Management - Knowledge Commons Works 1.11.0 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.10.3 documentation</div></a>
+      <a href="../index.html"><div class="brand">Knowledge Commons Works 1.11.0 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,7 +183,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Knowledge Commons Works 1.10.3 documentation</span>
+  <span class="sidebar-brand-text">Knowledge Commons Works 1.11.0 documentation</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -664,6 +664,22 @@ creates one from the Profiles record, including for members who have not linked
 an OAuth login. If Profiles has no such member, that username is reported as
 not found. Numeric user ids and <code class="docutils literal notranslate"><span class="pre">--by-email</span></code> still require an existing local
 account.</p>
+<p>With no ids, the command walks every local account that has a remote
+<code class="docutils literal notranslate"><span class="pre">UserIdentity</span></code> and re-pulls from Profiles. Sync attempts are paced with
+<code class="docutils literal notranslate"><span class="pre">--rate-per-second</span></code> (default <code class="docutils literal notranslate"><span class="pre">2</span></code>, same idea as
+<code class="docutils literal notranslate"><span class="pre">users</span> <span class="pre">ingest-profiles-dump</span></code>; use <code class="docutils literal notranslate"><span class="pre">0</span></code> for no delay). <code class="docutils literal notranslate"><span class="pre">--limit</span></code> caps how many
+Profiles sync attempts run.</p>
+<p>To refresh only when a single profile field needs work:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># Full sync for each user, but only write when avatar_url differs</span>
+invenio<span class="w"> </span>user-data<span class="w"> </span>users<span class="w"> </span>update<span class="w"> </span>--only-field<span class="w"> </span>avatar_url<span class="w"> </span>--rate-per-second<span class="w"> </span><span class="m">2</span>
+
+<span class="c1"># Same, but skip the Profiles fetch when local avatar_url is already set</span>
+invenio<span class="w"> </span>user-data<span class="w"> </span>users<span class="w"> </span>update<span class="w"> </span>--only-field<span class="w"> </span>avatar_url<span class="w"> </span>--only-if-empty<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--rate-per-second<span class="w"> </span><span class="m">2</span><span class="w"> </span>--limit<span class="w"> </span><span class="m">100</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--only-if-empty</span></code> requires <code class="docutils literal notranslate"><span class="pre">--only-field</span></code>. When the gated field differs, KCWorks
+still applies the normal full profile + group sync (not a single-key write).</p>
 <p>CLI reference:
 <a class="reference internal" href="../reference/cli_commands.html#invenio-user-data-users-update"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">user-data</span> <span class="pre">users</span> <span class="pre">update</span></code></span></a>.</p>
 </section>
@@ -1209,7 +1225,7 @@ seen, processed, skipped, and errors.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=2adc3bb3"></script>
+</div><script src="../_static/documentation_options.js?v=6cf1fb80"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
