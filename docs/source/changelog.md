@@ -5,9 +5,15 @@
 
 ## 1.10.3 (2026-12-08)
 
+- **Contributor links**: Update creator/contributor links on detail page and in
+  search result items to use aliases that trigger a best-effort lookup of a KC
+  user as the basis of the search.
 - **User data CLI**:
   - Add KC username-based sync/create to update command
   - Filter out deleted records from display name backfill command
+- **Upload file limits**:
+  - Add operator documentation for file upload limits.
+  - Update file limit config variables to use new variable names.
 
 ## 1.10.2 (2026-12-07)
 
