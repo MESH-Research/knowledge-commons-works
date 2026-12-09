@@ -9,13 +9,13 @@ import _get from "lodash/get";
 import _truncate from "lodash/truncate";
 import React, { Component } from "react";
 // import Overridable from "react-overridable";
-import { SearchItemCreators } from "@js/invenio_app_rdm/utils";
 import PropTypes from "prop-types";
 import { Item, Grid, Icon, Label } from "semantic-ui-react";
 // import { buildUID } from "react-searchkit";
 import { CompactStats } from "./records_list_item_components/CompactStats";
 // import { DisplayVerifiedCommunity } from "./records_list_item_components/DisplayVerifiedCommunity";
 import { DisplayPartOfCommunities } from "./records_list_item_components/DisplayPartOfCommunities";
+import { SearchItemCreators } from "./records_list_item_components/SearchItemCreators";
 
 class RecordsResultsListItem extends Component {
   render() {

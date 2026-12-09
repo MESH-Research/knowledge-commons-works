@@ -46,14 +46,20 @@ MAX_CONTENT_LENGTH = (1024 * 1024) * 100  # 100 MB
 # Bulk import (/api/import) raises this per-request via RequestMultipartParser
 # to RECORD_IMPORTER_MAX_CONTENT_LENGTH (default 500 GB); nginx /api/import
 # is 500G. Do not raise the global MAX_CONTENT_LENGTH for all of /api.
-# For deposit file uploads
-FILES_REST_DEFAULT_MAX_FILE_SIZE = (10**10) * 50  # 500 GB
 
-# Deposit form file quota
-FILES_REST_DEFAULT_QUOTA_SIZE = (10**10) * 50  # 500 GB
+# Deposit file uploads: preferred Invenio RDM config keys
+RDM_FILES_DEFAULT_MAX_FILE_SIZE = (10**10) * 50  # 500 GB
+RDM_FILES_DEFAULT_QUOTA_SIZE = (10**10) * 50  # 500 GB
+
+# TODO: Remove these FILES_REST_DEFAULT_* aliases once nothing relies on the
+# legacy invenio-files-rest names (RDM already prefers RDM_FILES_DEFAULT_*).
+FILES_REST_DEFAULT_MAX_FILE_SIZE = RDM_FILES_DEFAULT_MAX_FILE_SIZE
+FILES_REST_DEFAULT_QUOTA_SIZE = RDM_FILES_DEFAULT_QUOTA_SIZE
+
+# Deposit form file quota (keep maxStorage aligned with RDM_FILES_DEFAULT_QUOTA_SIZE)
 APP_RDM_DEPOSIT_FORM_QUOTA = {
     "maxFiles": 100,
-    "maxStorage": (10**10) * 50,  # 500 GB
+    "maxStorage": RDM_FILES_DEFAULT_QUOTA_SIZE,
 }
 
 WEBPACKEXT_STORAGE_CLS = "kcworks.assets.webpack_storage:FlatLinkStorage"

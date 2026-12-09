@@ -7,16 +7,10 @@
 // Invenio App RDM is free software; you can redistribute it and/or modify it
 // under the terms of the MIT License; see LICENSE file for more details.
 
-import {
-  SearchAppFacets,
-  SearchAppResultsPane,
-  InvenioSearchPagination,
-} from "@js/invenio_search_ui/components";
-import { i18next } from "@translations/kcworks/i18next";
+import { InvenioSearchPagination } from "@js/invenio_search_ui/components";
 import React from "react";
-import { ResultsList, SearchBar, Sort, buildUID } from "react-searchkit";
-import { GridResponsiveSidebarColumn } from "react-invenio-forms";
-import { Grid, Button } from "semantic-ui-react";
+import { ResultsList, buildUID } from "react-searchkit";
+import { Grid } from "semantic-ui-react";
 import PropTypes from "prop-types";
 import Overridable from "react-overridable";
 
@@ -63,98 +57,4 @@ DashboardResultView.propTypes = {
 
 DashboardResultView.defaultProps = {
   appName: "",
-};
-
-export const DashboardSearchLayoutHOC = ({ searchBarPlaceholder = "", appName = undefined }) => {
-  const DashboardUploadsSearchLayout = (props) => {
-    const [sidebarVisible, setSidebarVisible] = React.useState(false);
-    const { config } = props;
-
-    return (
-      <Grid>
-        <Overridable
-          id={buildUID("SearchLayout.searchHeader", "", appName)}
-          sortOptions={config.sortOptions}
-          appName={appName}
-        >
-          <>
-            {/* Mobile/tablet search header */}
-            <Grid.Row className="mobile tablet only">
-              <Grid.Column mobile={2} tablet={1} verticalAlign="middle">
-                <Button
-                  basic
-                  icon="sliders"
-                  onClick={() => setSidebarVisible(true)}
-                  aria-label={i18next.t("Filter results")}
-                />
-              </Grid.Column>
-              <Grid.Column mobile={14} tablet={10} verticalAlign="middle" floated="right">
-                <SearchBar placeholder={searchBarPlaceholder} />
-              </Grid.Column>
-            </Grid.Row>
-
-            <Grid.Row className="mobile tablet only">
-              <Grid.Column width={16} textAlign="right">
-                {config.sortOptions && (
-                  <Sort
-                    values={config.sortOptions}
-                    label={(cmp) => (
-                      <>
-                        {/* FIXME: Work out layout placement
-                        <label className="mr-10">{i18next.t("Sort by")}</label> */}
-                        {cmp}
-                      </>
-                    )}
-                  />
-                )}
-              </Grid.Column>
-            </Grid.Row>
-            {/* End mobile/tablet search header */}
-
-            {/* Desktop search header */}
-            <Grid.Row className="computer large screen only">
-              <Grid.Column width={8} floated="right">
-                <SearchBar placeholder={searchBarPlaceholder} />
-              </Grid.Column>
-
-              <Grid.Column width={4} textAlign="right">
-                {config.sortOptions && (
-                  <Sort
-                    values={config.sortOptions}
-                    label={(cmp) => (
-                      <>
-                        {/* FIXME: Work out layout placement
-                        <label className="mr-10">{i18next.t("Sort by")}</label> */}
-                        {cmp}
-                      </>
-                    )}
-                  />
-                )}
-              </Grid.Column>
-            </Grid.Row>
-            {/* End desktop search header */}
-          </>
-        </Overridable>
-
-        <Grid.Row>
-          <GridResponsiveSidebarColumn
-            width={4}
-            open={sidebarVisible}
-            onHideClick={() => setSidebarVisible(false)}
-          >
-            <SearchAppFacets aggs={config.aggs} appName={appName} />
-          </GridResponsiveSidebarColumn>
-          <Grid.Column mobile={16} tablet={16} computer={12}>
-            <SearchAppResultsPane layoutOptions={config.layoutOptions} appName={appName} />
-          </Grid.Column>
-        </Grid.Row>
-      </Grid>
-    );
-  };
-
-  DashboardUploadsSearchLayout.propTypes = {
-    config: PropTypes.object.isRequired,
-  };
-
-  return DashboardUploadsSearchLayout;
 };

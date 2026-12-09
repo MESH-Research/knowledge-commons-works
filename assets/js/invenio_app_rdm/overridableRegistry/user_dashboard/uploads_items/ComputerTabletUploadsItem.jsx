@@ -19,9 +19,9 @@ import PropTypes from "prop-types";
 import _truncate from "lodash/truncate";
 import _get from "lodash/get";
 import { Button, Grid, Icon, Item, Label } from "semantic-ui-react";
-import { SearchItemCreators } from "@js/invenio_app_rdm/utils";
 import { CompactStats } from "../../search/records_list_item_components/CompactStats";
 import { DisplayPartOfCommunities } from "../../search/records_list_item_components/DisplayPartOfCommunities";
+import { SearchItemCreators } from "../../search/records_list_item_components/SearchItemCreators";
 
 i18next.options.interpolation.escapeValue = false;
 

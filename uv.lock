@@ -2911,7 +2911,7 @@ tests = [
 
 [[package]]
 name = "invenio-modular-detail-page"
-version = "0.5.1"
+version = "0.5.2"
 source = { editable = "site/kcworks/dependencies/invenio-modular-detail-page" }
 dependencies = [
     { name = "invenio-app-rdm" },
@@ -3567,7 +3567,7 @@ wheels = [
 
 [[package]]
 name = "invenio-stats-dashboard"
-version = "0.8.0"
+version = "0.9.0"
 source = { editable = "site/kcworks/dependencies/invenio-stats-dashboard" }
 dependencies = [
     { name = "arrow" },
@@ -4124,7 +4124,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "kcworks"
-version = "1.10.3"
+version = "1.11.0"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },
