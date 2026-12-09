@@ -3,6 +3,20 @@
 
 # Changes
 
+## 1.11.0 (2026-12-09)
+
+- **Updates to collection UI**
+  - **Stats dashboards**: Let community dashboard colours respond to community
+    themes.
+  - **New header styles**: Add styles and config controls for alternate detail
+    page header styles.
+  - Also includes some refactoring of community theme css template to use custom
+    variables.
+- **Other changes**
+  - **CLI**: Add single-field updates to user-data CLI.
+  - **Detail page**: Hide publisher in details when unknown or unspecified
+  - **Chore**: remove vestigial override components
+
 ## 1.10.3 (2026-12-08)
 
 - **Contributor links**: Update creator/contributor links on detail page and in

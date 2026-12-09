@@ -9,7 +9,7 @@
 project = "Knowledge Commons Works"
 copyright = "2026, Mesh Research"
 author = "Mesh Research"
-release = "1.10.3"
+release = "1.11.0"
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration

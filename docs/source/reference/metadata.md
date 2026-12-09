@@ -2,13 +2,15 @@
 
 # Metadata Schema, Vocabularies, and Identifiers
 
-The metadata schema for KCWorks records is based on the core InvenioRDM adaptation 
-of the DataCite metadata, defined in the `invenio-rdm-records` package and documented
-[here](https://inveniordm.docs.cern.ch/reference/metadata/). InvenioRDM also includes a
-number of optional metadata fields which have been enabled in KCWorks,
-documented
-[here](https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields). KCWorks
-also adds some additional fields beyond these core and optional InvenioRDM fields.
+The metadata schema for KCWorks records is based on the core InvenioRDM
+adaptation of the DataCite metadata, defined in the `invenio-rdm-records`
+package and documented
+[here](https://inveniordm.docs.cern.ch/reference/metadata/). InvenioRDM also
+includes a number of optional metadata fields which have been enabled in
+KCWorks, documented
+[here](https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields).
+KCWorks also adds some additional fields beyond these core and optional
+InvenioRDM fields.
 
 This section complements the InvenioRDM metadata documentation by providing:
 
@@ -306,8 +308,8 @@ additional fields. Some properties are also filled out with additional details
 
 ## Controlled Vocabularies
 
-This section describes the controlled vocabularies used for record metadata.
-The [resource type](#vocab-resource-types) and
+This section describes the controlled vocabularies used for record metadata. The
+[resource type](#vocab-resource-types) and
 [creator/contributor role](#vocab-roles) vocabularies are documented in their
 own sections following below. Vocabulary files that live in this repository are
 linked on the `main` branch on GitHub. Vocabulary files that come from KCWorks'
@@ -361,16 +363,16 @@ Source file: [licenses.csv][licenses-file]
 ### Title types
 
 The `type` of each entry in `metadata.additional_titles` is a title type id,
-sent as an object (e.g., `{ "id": "subtitle" }`). KCWorks uses its own
-five-term vocabulary:
+sent as an object (e.g., `{ "id": "subtitle" }`). KCWorks uses its own five-term
+vocabulary:
 
-| id                  | Label                         |
-| ------------------- | ----------------------------- |
-| `alternative-title` | Alternative title             |
-| `primary-stripped`  | Primary title, html stripped  |
-| `subtitle`          | Subtitle                      |
-| `translated-title`  | Translated title              |
-| `other`             | Other                         |
+| id                  | Label                        |
+| ------------------- | ---------------------------- |
+| `alternative-title` | Alternative title            |
+| `primary-stripped`  | Primary title, html stripped |
+| `subtitle`          | Subtitle                     |
+| `translated-title`  | Translated title             |
+| `other`             | Other                        |
 
 The `primary-stripped` type marks an alternate copy of the primary title
 (`metadata.title`) with HTML and other markup stripped, to facilitate machine
@@ -391,6 +393,7 @@ seven-term vocabulary:
 | id                   | Label                              |
 | -------------------- | ---------------------------------- |
 | `abstract`           | Abstract                           |
+| `acknowledgements`   | Acknowledgements                   |
 | `methods`            | Methods                            |
 | `primary-stripped`   | Primary description, html stripped |
 | `series-information` | Series information                 |
@@ -441,40 +444,40 @@ DataCite's [relationType][datacite-relation-type] list:
 
 | id                    | Label                  | DataCite relation type |
 | --------------------- | ---------------------- | ---------------------- |
-| `iscitedby`          | Is cited by            | IsCitedBy              |
-| `cites`              | Cites                  | Cites                  |
-| `issupplementto`     | Is supplement to       | IsSupplementTo         |
-| `issupplementedby`   | Is supplemented by     | IsSupplementedBy       |
-| `iscontinuedby`      | Is continued by        | IsContinuedBy          |
-| `continues`          | Continues              | Continues              |
-| `isdescribedby`      | Is described by        | IsDescribedBy          |
-| `describes`          | Describes              | Describes              |
-| `hasmetadata`        | Has metadata           | HasMetadata            |
-| `ismetadatafor`      | Is metadata for        | IsMetadataFor          |
-| `hasversion`         | Has version            | HasVersion             |
-| `isversionof`        | Is version of          | IsVersionOf            |
-| `isnewversionof`     | Is new version of      | IsNewVersionOf         |
+| `iscitedby`           | Is cited by            | IsCitedBy              |
+| `cites`               | Cites                  | Cites                  |
+| `issupplementto`      | Is supplement to       | IsSupplementTo         |
+| `issupplementedby`    | Is supplemented by     | IsSupplementedBy       |
+| `iscontinuedby`       | Is continued by        | IsContinuedBy          |
+| `continues`           | Continues              | Continues              |
+| `isdescribedby`       | Is described by        | IsDescribedBy          |
+| `describes`           | Describes              | Describes              |
+| `hasmetadata`         | Has metadata           | HasMetadata            |
+| `ismetadatafor`       | Is metadata for        | IsMetadataFor          |
+| `hasversion`          | Has version            | HasVersion             |
+| `isversionof`         | Is version of          | IsVersionOf            |
+| `isnewversionof`      | Is new version of      | IsNewVersionOf         |
 | `ispreviousversionof` | Is previous version of | IsPreviousVersionOf    |
-| `ispartof`           | Is part of             | IsPartOf               |
-| `haspart`            | Has part               | HasPart                |
-| `ispublishedin`      | Is published in        | IsPublishedIn          |
-| `isreferencedby`     | Is referenced by       | IsReferencedBy         |
-| `references`         | References             | References             |
-| `isdocumentedby`     | Is documented by       | IsDocumentedBy         |
-| `documents`          | Documents              | Documents              |
-| `iscompiledby`       | Is compiled by         | IsCompiledBy           |
-| `compiles`           | Compiles               | Compiles               |
-| `isvariantformof`    | Is variant form of     | IsVariantFormOf        |
-| `isoriginalformof`   | Is original form of    | IsOriginalFormOf       |
-| `isidenticalto`      | Is identical to        | IsIdenticalTo          |
-| `isreviewedby`       | Is reviewed by         | IsReviewedBy           |
-| `reviews`            | Reviews                | Reviews                |
-| `isderivedfrom`      | Is derived from        | IsDerivedFrom          |
-| `issourceof`         | Is source of           | IsSourceOf             |
-| `isrequiredby`       | Is required by         | IsRequiredBy           |
-| `requires`           | Requires               | Requires               |
-| `isobsoletedby`      | Is obsoleted by        | IsObsoletedBy          |
-| `obsoletes`          | Obsoletes              | Obsoletes              |
+| `ispartof`            | Is part of             | IsPartOf               |
+| `haspart`             | Has part               | HasPart                |
+| `ispublishedin`       | Is published in        | IsPublishedIn          |
+| `isreferencedby`      | Is referenced by       | IsReferencedBy         |
+| `references`          | References             | References             |
+| `isdocumentedby`      | Is documented by       | IsDocumentedBy         |
+| `documents`           | Documents              | Documents              |
+| `iscompiledby`        | Is compiled by         | IsCompiledBy           |
+| `compiles`            | Compiles               | Compiles               |
+| `isvariantformof`     | Is variant form of     | IsVariantFormOf        |
+| `isoriginalformof`    | Is original form of    | IsOriginalFormOf       |
+| `isidenticalto`       | Is identical to        | IsIdenticalTo          |
+| `isreviewedby`        | Is reviewed by         | IsReviewedBy           |
+| `reviews`             | Reviews                | Reviews                |
+| `isderivedfrom`       | Is derived from        | IsDerivedFrom          |
+| `issourceof`          | Is source of           | IsSourceOf             |
+| `isrequiredby`        | Is required by         | IsRequiredBy           |
+| `requires`            | Requires               | Requires               |
+| `isobsoletedby`       | Is obsoleted by        | IsObsoletedBy          |
+| `obsoletes`           | Obsoletes              | Obsoletes              |
 
 Source file: [relation_types.yaml][relation-types-file]
 
@@ -556,7 +559,7 @@ by underscores (e.g., `python`, `c++`, `kaitai_struct`). Look an id up in the
 source file rather than guessing it. The deposit form's autocomplete queries the
 vocabulary at `/api/vocabularies/code:programmingLanguages`.
 
-See also the [code:* fields](#code-fields).
+See also the [code:\* fields](#code-fields).
 
 Source file: [programming_languages.yaml][programming-languages-file]
 
@@ -592,24 +595,39 @@ The `custom_fields["code:developmentStatus"]` field takes a single id from the
   at that location should be considered authoritative. This status should be
   accompanied by a new URL.
 
-See also the [code:* fields](#code-fields).
+See also the [code:\* fields](#code-fields).
 
 Source file: [development_status.yaml][development-status-file]
 
-[datacite-date-type]: https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/dateType/
-[datacite-relation-type]: https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/relationType/
-[languages-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/languages.yaml
-[licenses-file]: https://github.com/MESH-Research/knowledge-commons-works/blob/main/app_data/vocabularies/licenses.csv
-[title-types-file]: https://github.com/MESH-Research/knowledge-commons-works/blob/main/app_data/vocabularies/title_types.yaml
-[description-types-file]: https://github.com/MESH-Research/knowledge-commons-works/blob/main/app_data/vocabularies/description_types.yaml
-[date-types-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/date_types.yaml
-[relation-types-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/relation_types.yaml
-[funders-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/funders.yaml
-[awards-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/awards.yaml
-[vocab-config-file]: https://github.com/MESH-Research/knowledge-commons-works/blob/main/site/kcworks/config/vocabularies.py
-[affiliations-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/affiliations_ror.yaml
-[programming-languages-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/contrib/codemeta/programming_languages.yaml
-[development-status-file]: https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/contrib/codemeta/development_status.yaml
+[datacite-date-type]:
+  https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/dateType/
+[datacite-relation-type]:
+  https://datacite-metadata-schema.readthedocs.io/en/4.5/appendices/appendix-1/relationType/
+[languages-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/languages.yaml
+[licenses-file]:
+  https://github.com/MESH-Research/knowledge-commons-works/blob/main/app_data/vocabularies/licenses.csv
+[title-types-file]:
+  https://github.com/MESH-Research/knowledge-commons-works/blob/main/app_data/vocabularies/title_types.yaml
+[description-types-file]:
+  https://github.com/MESH-Research/knowledge-commons-works/blob/main/app_data/vocabularies/description_types.yaml
+[date-types-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/date_types.yaml
+[relation-types-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/relation_types.yaml
+[funders-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/funders.yaml
+[awards-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/awards.yaml
+[vocab-config-file]:
+  https://github.com/MESH-Research/knowledge-commons-works/blob/main/site/kcworks/config/vocabularies.py
+[affiliations-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/affiliations_ror.yaml
+[programming-languages-file]:
+  https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/contrib/codemeta/programming_languages.yaml
+
+[development-status-file]:
+https://github.com/MESH-Research/invenio-rdm-records/blob/local-working/invenio_rdm_records/fixtures/data/vocabularies/contrib/codemeta/development_status.yaml
 
 (vocab-resource-types)=
 
@@ -835,26 +853,27 @@ The complete list of creator/contributor roles is:
 
 Note that where InvenioRDM provides distinct custom vocabularies for creators
 and contributors, KCWorks employs a single creator/contributor vocabulary. This
-is in keeping with our handling of the [`creators` and `contributors`
-fields](#metadata-creators-metadata-contributors), discussed below.
+is in keeping with our handling of the
+[`creators` and `contributors` fields](#metadata-creators-metadata-contributors),
+discussed below.
 
 (identifier-schemes)=
 
 ## Identifier Schemes
 
-Several fields allow specifying one or more `identifiers` for the person, 
-organization, or entity being described. Each identifier is an object with a `scheme`
-(the lowercase scheme id listed below) and an `identifier` value, and the value
-is checked against the format of its scheme when the record is saved. The
-schemes accepted differ from field to field:
+Several fields allow specifying one or more `identifiers` for the person,
+organization, or entity being described. Each identifier is an object with a
+`scheme` (the lowercase scheme id listed below) and an `identifier` value, and
+the value is checked against the format of its scheme when the record is saved.
+The schemes accepted differ from field to field:
 
-| Field                                                                                                | Supported schemes                                                                            |
-| ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `pids`                                                                                               | [Works schemes](#identifier-schemes-works) (DOI and OAI only)                                             |
-| `metadata.identifiers`, `metadata.related_identifiers`, `metadata.references[].identifiers`          | [Works schemes](#identifier-schemes-works)                                                           |
-| `meeting:meeting.identifiers`                                                                        | [Works schemes](#identifier-schemes-works)                                                           |
-| `metadata.creators[].person_or_org.identifiers`, `metadata.contributors[].person_or_org.identifiers` | [Person and organization schemes](#identifier-schemes-people)                                       |
-| `metadata.locations[].identifiers`                                                                   | [Places](#identifier-schemes-places)                                                         |
+| Field                                                                                                | Supported schemes                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pids`                                                                                               | [Works schemes](#identifier-schemes-works) (DOI and OAI only)                                              |
+| `metadata.identifiers`, `metadata.related_identifiers`, `metadata.references[].identifiers`          | [Works schemes](#identifier-schemes-works)                                                                 |
+| `meeting:meeting.identifiers`                                                                        | [Works schemes](#identifier-schemes-works)                                                                 |
+| `metadata.creators[].person_or_org.identifiers`, `metadata.contributors[].person_or_org.identifiers` | [Person and organization schemes](#identifier-schemes-people)                                              |
+| `metadata.locations[].identifiers`                                                                   | [Places](#identifier-schemes-places)                                                                       |
 | Identifiers of vocabulary entries (affiliations, funders, awards)                                    | [Organization schemes](#identifier-schemes-organizations) and [Funder schemes](#identifier-scheme-funders) |
 
 ```{important}
@@ -875,7 +894,7 @@ An identifier value is validated against the format of its scheme and then
 normalized before it is stored. Most schemes accept the bare identifier, which
 is the recommended form. Some also accept a prefixed or URL form and convert it
 to the stored form shown below. A value that does not match its scheme is
-rejected with the message "Invalid *scheme* identifier."
+rejected with the message "Invalid _scheme_ identifier."
 
 | Scheme                          | Accepted forms                                                                                                                                            | Stored as                |
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------ |
@@ -903,7 +922,9 @@ For the remaining schemes KCWorks accepts any value and stores it as sent:
 `kc_username`, `import_user_id`, `hclegacy-pid`, `hclegacy-record-id`,
 `import-recid`, `grid`, `crossreffunderid`, `igsn`, `upc`, `w3id`, and `other`.
 
-Identifiers on vocabulary entries, such as the `id` of an affiliation or funder, are bare ROR ids. See the [affiliations](#vocab-affiliations) and [funders](#vocab-funders) vocabularies.
+Identifiers on vocabulary entries, such as the `id` of an affiliation or funder,
+are bare ROR ids. See the [affiliations](#vocab-affiliations) and
+[funders](#vocab-funders) vocabularies.
 
 (identifier-schemes-works)=
 
@@ -911,8 +932,8 @@ Identifiers on vocabulary entries, such as the `id` of an affiliation or funder,
 
 These schemes are accepted for identifiers in `metadata.identifiers`,
 `metadata.related_identifiers`, `metadata.references`, and the `identifiers`
-sub-field of `meeting:meeting`. See
-[Accepted forms](#identifier-forms) for how each value may be written.
+sub-field of `meeting:meeting`. See [Accepted forms](#identifier-forms) for how
+each value may be written.
 
 InvenioRDM's default schemes:
 
@@ -942,16 +963,16 @@ InvenioRDM's default schemes:
 | `w3id`             | W3ID               |
 | `other`            | Other              |
 
-Schemes added by KCWorks (see the [settings file][vocab-config-file]).
-Existing records may still carry the deprecated schemes, and they remain valid.
+Schemes added by KCWorks (see the [settings file][vocab-config-file]). Existing
+records may still carry the deprecated schemes, and they remain valid.
 
-| Scheme id            | Label                               | Status and use                                                                                                                                                                                 |
-| -------------------- | ----------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `alternate-doi`      | Alternate DOI                       | An additional DOI for the same work, minted outside KCWorks. It is included in the DataCite record as an alternate identifier of type `Other`. See [DOI](#identifier-scheme-doi).     |
-| `datacite-doi`       | DOI (DataCite)                      | A DOI minted by DataCite that is recorded on the work but is not its primary identifier. It is left out of the DataCite record that KCWorks sends. See [DOI](#identifier-scheme-doi). |
-| `hclegacy-pid`       | Humanities Commons Legacy PID       | **Deprecated.** Set only by the legacy Humanities Commons migration. Do not use for new records.                                                                                               |
-| `hclegacy-record-id` | Humanities Commons Legacy Record ID | **Deprecated.** Set only by the legacy Humanities Commons migration. Do not use for new records.                                                                                               |
-| `import-recid`       | Import record ID                    | **Import only.** The default id provided during import operations, allowing the import tools to recognize a work. Not used for regular depositors. **Where possible these should be UUIDs or some other universally unique identifier to avoid confusion between imports from different sources. If this is impossible, request a prefix from the KCWorks administrators that can be added to the start of each of your project's identifiers.**|
+| Scheme id            | Label                               | Status and use                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `alternate-doi`      | Alternate DOI                       | An additional DOI for the same work, minted outside KCWorks. It is included in the DataCite record as an alternate identifier of type `Other`. See [DOI](#identifier-scheme-doi).                                                                                                                                                                                                                                                                |
+| `datacite-doi`       | DOI (DataCite)                      | A DOI minted by DataCite that is recorded on the work but is not its primary identifier. It is left out of the DataCite record that KCWorks sends. See [DOI](#identifier-scheme-doi).                                                                                                                                                                                                                                                            |
+| `hclegacy-pid`       | Humanities Commons Legacy PID       | **Deprecated.** Set only by the legacy Humanities Commons migration. Do not use for new records.                                                                                                                                                                                                                                                                                                                                                 |
+| `hclegacy-record-id` | Humanities Commons Legacy Record ID | **Deprecated.** Set only by the legacy Humanities Commons migration. Do not use for new records.                                                                                                                                                                                                                                                                                                                                                 |
+| `import-recid`       | Import record ID                    | **Import only.** The default id provided during import operations, allowing the import tools to recognize a work. Not used for regular depositors. **Where possible these should be UUIDs or some other universally unique identifier to avoid confusion between imports from different sources. If this is impossible, request a prefix from the KCWorks administrators that can be added to the start of each of your project's identifiers.** |
 
 (identifier-scheme-doi)=
 
@@ -966,10 +987,10 @@ property of the record (`pids.doi`). The work DOI is stored in the
 
 ##### KCWorks-minted DOIs
 
-KCWorks managed DOIs are minted by DataCite (https://datacite.org/).  If no 
-external DOI is provided at record creation, a version DOI will be freshly 
-minted with DataCite. For each new version created in KCWorks, an additional 
-version DOI will be created unless an external one is provided with the new 
+KCWorks managed DOIs are minted by DataCite (https://datacite.org/). If no
+external DOI is provided at record creation, a version DOI will be freshly
+minted with DataCite. For each new version created in KCWorks, an additional
+version DOI will be created unless an external one is provided with the new
 version's metadata.
 
 ```{important}
@@ -979,8 +1000,8 @@ for a record version, be sure to include it in the record metadata prior to the
 version's publication.
 ```
 
-DOIs for parent records are minted when a version DOI is first minted for the 
-record. Unlike record versions, a record parent can remain without a registered 
+DOIs for parent records are minted when a version DOI is first minted for the
+record. Unlike record versions, a record parent can remain without a registered
 DOI, and externally minted DOIs cannot be assigned to record parents. If each
 version of a record is given an external DOI, its parent record will have an
 internal KCWorks identifier but no minted DOI.
@@ -1009,21 +1030,21 @@ primary identifier (in `pids.doi`). Otherwise, they can be added using the
 `identifiers` property of the metadata record using the scheme `alternate-doi`.
 In both cases, these externally minted DOIs are **not** maintained automatically
 by KCWorks. A DOI can be written bare, with a `doi:` prefix, or as a `doi.org`
-URL, and a DOI in `pids.doi` or in an identifier with the scheme `doi` is
-stored in its bare form. An `alternate-doi` is stored exactly as sent, so
-give it as a bare DOI (see [Accepted forms](#identifier-forms)).
+URL, and a DOI in `pids.doi` or in an identifier with the scheme `doi` is stored
+in its bare form. An `alternate-doi` is stored exactly as sent, so give it as a
+bare DOI (see [Accepted forms](#identifier-forms)).
 
-KCWorks does not register or update these DOIs, or their metadata, with
-DataCite or any other registrar. This includes the landing page URL. When
-the KCWorks record changes, the person who uploaded the work must update the
-DOI's record at its registrar by hand.
+KCWorks does not register or update these DOIs, or their metadata, with DataCite
+or any other registrar. This includes the landing page URL. When the KCWorks
+record changes, the person who uploaded the work must update the DOI's record at
+its registrar by hand.
 
 A `datacite-doi` is a DataCite DOI recorded on a work that is not its primary
-identifier. The DataCite export leaves out identifiers that map to the DOI
-type, because DataCite accepts only the work's own DOI in that position. An
-`alternate-doi` is included in the DataCite record as an alternate
-identifier of type `Other`, so use that scheme if the DOI should appear in
-the DataCite record.
+identifier. The DataCite export leaves out identifiers that map to the DOI type,
+because DataCite accepts only the work's own DOI in that position. An
+`alternate-doi` is included in the DataCite record as an alternate identifier of
+type `Other`, so use that scheme if the DOI should appear in the DataCite
+record.
 
 #### OAI (secondary identifier)
 
@@ -1140,9 +1161,9 @@ Organization identifiers can appear in the `creators` and `contributors` arrays,
 either for organizational creators/contributors or in the `affiliations` array
 of a personal creator/contributor. These fields _may_ identify an organization
 using its id in Research Organization Registry (https://ror.org/) using the
-scheme `ror`, although free text names are also supported. Affiliations can
-also be selected from the [affiliations vocabulary](#vocab-affiliations), which
-is loaded from ROR.
+scheme `ror`, although free text names are also supported. Affiliations can also
+be selected from the [affiliations vocabulary](#vocab-affiliations), which is
+loaded from ROR.
 
 #### Grid (deprecated)
 
@@ -1208,10 +1229,10 @@ The `identifiers` of each entry in `metadata.locations` accept two schemes:
 
 ## Core InvenioRDM Fields
 
-This section lists the fields of the core InvenioRDM record schema. For each field 
-we provide direct links to their sections in the
-[upstream InvenioRDM metadata reference][rdm-reference], along with links to any 
-KCWorks-specific documentation if we extend or modify a field's stock behaviour.
+This section lists the fields of the core InvenioRDM record schema. For each
+field we provide direct links to their sections in the [upstream InvenioRDM
+metadata reference][rdm-reference], along with links to any KCWorks-specific
+documentation if we extend or modify a field's stock behaviour.
 
 ### Top-level fields
 
@@ -1231,25 +1252,25 @@ Send these fields when creating or editing a record.
 
 The server sets these fields. Any value sent for them is ignored.
 
-| Field                                                                                                          | Upstream documentation             | KCWorks documentation             |
-| -------------------------------------------------------------------------------------------------------------- | ---------------------------------- | --------------------------------- |
-| `id`                                                                                                           | [Internal PIDs][rdm-internal-pids] | [Record id](#record-id)           |
-| `pids` (KCWorks-minted DOIs)                                                                                   | [External PIDs][rdm-external-pids] | [DOI](#identifier-scheme-doi)     |
-| `parent`                                                                                                       | [Parent][rdm-parent]               | [`parent` object](#parent-object) |
-| `versions`, `is_published`, `status`, `revision_id`, `updated`, `links`, `deletion_status` | — | — |
-| `created` | — | {ref}`Overriding the created date <api-override-created>` |
-| `stats` | — | {ref}`Usage statistics <api-usage-stats>` |
-| `tombstone`                                                                                                    | [Tombstone][rdm-tombstone]         | —                                 |
+| Field                                                                                      | Upstream documentation             | KCWorks documentation                                     |
+| ------------------------------------------------------------------------------------------ | ---------------------------------- | --------------------------------------------------------- |
+| `id`                                                                                       | [Internal PIDs][rdm-internal-pids] | [Record id](#record-id)                                   |
+| `pids` (KCWorks-minted DOIs)                                                               | [External PIDs][rdm-external-pids] | [DOI](#identifier-scheme-doi)                             |
+| `parent`                                                                                   | [Parent][rdm-parent]               | [`parent` object](#parent-object)                         |
+| `versions`, `is_published`, `status`, `revision_id`, `updated`, `links`, `deletion_status` | —                                  | —                                                         |
+| `created`                                                                                  | —                                  | {ref}`Overriding the created date <api-override-created>` |
+| `stats`                                                                                    | —                                  | {ref}`Usage statistics <api-usage-stats>`                 |
+| `tombstone`                                                                                | [Tombstone][rdm-tombstone]         | —                                                         |
 
 (record-id)=
 
 The `id` field is a system field assigned by KCWorks. Any `id` you send is
-ignored. It is an arbitrary string that does not follow any external
-identifier scheme. Each version of a work has its own record `id`. The same
-`id` is kept across that version's drafts and its published record until a
-new version is created. A new version is assigned a fresh `id`. The `parent.id`
-is shared by all versions of the work. It is reserved with the first draft and
-registered at first publication.
+ignored. It is an arbitrary string that does not follow any external identifier
+scheme. Each version of a work has its own record `id`. The same `id` is kept
+across that version's drafts and its published record until a new version is
+created. A new version is assigned a fresh `id`. The `parent.id` is shared by
+all versions of the work. It is reserved with the first draft and registered at
+first publication.
 
 (parent-object)=
 
@@ -1263,7 +1284,9 @@ Client-supplied properties:
 | -------- | ---------------------- | --------------------- |
 | `review` | [Parent][rdm-parent]   | —                     |
 
-`review` is accepted when a draft is created and opens a review request, such as a community submission. Responses include it only for users with curate permission.
+`review` is accepted when a draft is created and opens a review request, such as
+a community submission. Responses include it only for users with curate
+permission.
 
 Server-supplied properties:
 
@@ -1282,77 +1305,95 @@ Server-supplied properties:
 The [`metadata`][rdm-metadata] object contains the descriptive fields of the
 record.
 
-| Field                           | Upstream documentation                             | KCWorks documentation |
-| ------------------------------- | -------------------------------------------------- | --------------------- |
-| `metadata.resource_type`        | [Resource type][rdm-resource-type]                 | [Resource types](#vocab-resource-types) |
-| `metadata.title`                | [Title][rdm-title]                                 | [Field use by resource type](#field-use-by-resource-type) |
-| `metadata.publication_date`     | [Publication date][rdm-publication-date]           | —                     |
-| `metadata.creators`             | [Creators][rdm-creators]                           | [Creators and contributors](#metadata-creators-metadata-contributors), [roles](#vocab-roles), [affiliations](#vocab-affiliations), [identifier schemes](#identifier-schemes-people) |
-| `metadata.additional_titles`    | [Additional titles][rdm-additional-titles]         | [Title types](#vocab-title-types) |
-| `metadata.description`          | [Description][rdm-description]                     | —                     |
-| `metadata.additional_descriptions` | [Additional descriptions][rdm-additional-descriptions] | [Description types](#vocab-description-types) |
-| `metadata.rights`               | [Rights (Licenses)][rdm-rights]                    | [Licenses](#vocab-licenses) |
-| `metadata.copyright`            | [Copyright][rdm-copyright]                         | —                     |
-| `metadata.contributors`         | [Contributors][rdm-contributors]                   | [Creators and contributors](#metadata-creators-metadata-contributors), [roles](#vocab-roles), [affiliations](#vocab-affiliations), [identifier schemes](#identifier-schemes-people) |
-| `metadata.subjects`             | [Subjects][rdm-subjects]                           | [metadata.subjects](#metadata-subjects), [FAST](#vocab-fast), [Homosaurus](#vocab-homosaurus) |
-| `metadata.languages`            | [Languages][rdm-languages]                         | [Languages](#vocab-languages) |
-| `metadata.dates`                | [Dates][rdm-dates]                                 | [Date types](#vocab-date-types) |
-| `metadata.version`              | [Version][rdm-version]                             | —                     |
-| `metadata.publisher`            | [Publisher][rdm-publisher]                         | [Field use by resource type](#field-use-by-resource-type) |
-| `metadata.identifiers`          | [Alternate identifiers][rdm-alternate-identifiers] | [Identifier schemes](#identifier-schemes-works) |
-| `metadata.related_identifiers`  | [Related identifiers/works][rdm-related-identifiers] | [Relation types](#vocab-relation-types), [Identifier schemes](#identifier-schemes-works) |
-| `metadata.sizes`                | [Sizes][rdm-sizes]                                 | [Field use by resource type](#field-use-by-resource-type) |
-| `metadata.formats`              | [Formats][rdm-formats]                             | [metadata.formats](#metadata-formats) |
-| `metadata.locations`            | [Locations][rdm-locations]                         | [Identifier schemes](#identifier-schemes-places) |
-| `metadata.funding`              | [Funding references][rdm-funding]                  | [Funders](#vocab-funders), [Awards](#vocab-awards), [identifier schemes](#identifier-scheme-funders) |
-| `metadata.references`           | [References][rdm-references]                       | [Identifier schemes](#identifier-schemes-works) |
+| Field                              | Upstream documentation                                 | KCWorks documentation                                                                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `metadata.resource_type`           | [Resource type][rdm-resource-type]                     | [Resource types](#vocab-resource-types)                                                                                                                                             |
+| `metadata.title`                   | [Title][rdm-title]                                     | [Field use by resource type](#field-use-by-resource-type)                                                                                                                           |
+| `metadata.publication_date`        | [Publication date][rdm-publication-date]               | —                                                                                                                                                                                   |
+| `metadata.creators`                | [Creators][rdm-creators]                               | [Creators and contributors](#metadata-creators-metadata-contributors), [roles](#vocab-roles), [affiliations](#vocab-affiliations), [identifier schemes](#identifier-schemes-people) |
+| `metadata.additional_titles`       | [Additional titles][rdm-additional-titles]             | [Title types](#vocab-title-types)                                                                                                                                                   |
+| `metadata.description`             | [Description][rdm-description]                         | —                                                                                                                                                                                   |
+| `metadata.additional_descriptions` | [Additional descriptions][rdm-additional-descriptions] | [Description types](#vocab-description-types)                                                                                                                                       |
+| `metadata.rights`                  | [Rights (Licenses)][rdm-rights]                        | [Licenses](#vocab-licenses)                                                                                                                                                         |
+| `metadata.copyright`               | [Copyright][rdm-copyright]                             | —                                                                                                                                                                                   |
+| `metadata.contributors`            | [Contributors][rdm-contributors]                       | [Creators and contributors](#metadata-creators-metadata-contributors), [roles](#vocab-roles), [affiliations](#vocab-affiliations), [identifier schemes](#identifier-schemes-people) |
+| `metadata.subjects`                | [Subjects][rdm-subjects]                               | [metadata.subjects](#metadata-subjects), [FAST](#vocab-fast), [Homosaurus](#vocab-homosaurus)                                                                                       |
+| `metadata.languages`               | [Languages][rdm-languages]                             | [Languages](#vocab-languages)                                                                                                                                                       |
+| `metadata.dates`                   | [Dates][rdm-dates]                                     | [Date types](#vocab-date-types)                                                                                                                                                     |
+| `metadata.version`                 | [Version][rdm-version]                                 | —                                                                                                                                                                                   |
+| `metadata.publisher`               | [Publisher][rdm-publisher]                             | [Field use by resource type](#field-use-by-resource-type)                                                                                                                           |
+| `metadata.identifiers`             | [Alternate identifiers][rdm-alternate-identifiers]     | [Identifier schemes](#identifier-schemes-works)                                                                                                                                     |
+| `metadata.related_identifiers`     | [Related identifiers/works][rdm-related-identifiers]   | [Relation types](#vocab-relation-types), [Identifier schemes](#identifier-schemes-works)                                                                                            |
+| `metadata.sizes`                   | [Sizes][rdm-sizes]                                     | [Field use by resource type](#field-use-by-resource-type)                                                                                                                           |
+| `metadata.formats`                 | [Formats][rdm-formats]                                 | [metadata.formats](#metadata-formats)                                                                                                                                               |
+| `metadata.locations`               | [Locations][rdm-locations]                             | [Identifier schemes](#identifier-schemes-places)                                                                                                                                    |
+| `metadata.funding`                 | [Funding references][rdm-funding]                      | [Funders](#vocab-funders), [Awards](#vocab-awards), [identifier schemes](#identifier-scheme-funders)                                                                                |
+| `metadata.references`              | [References][rdm-references]                           | [Identifier schemes](#identifier-schemes-works)                                                                                                                                     |
 
 ### Optional field sets
 
-InvenioRDM also provides
-[optional field sets][rdm-optional-fields] that are enabled in KCWorks as custom
-fields.
+InvenioRDM also provides [optional field sets][rdm-optional-fields] that are
+enabled in KCWorks as custom fields.
 
-| Field set          | Upstream documentation       | KCWorks documentation |
-| ------------------ | ---------------------------- | --------------------- |
-| `journal:journal`  | [Journal][rdm-journal]       | [journal:journal](#custom-field-journal) |
-| `imprint:imprint`  | [Imprint][rdm-imprint]       | [imprint:imprint](#custom-field-imprint) |
-| `thesis:thesis`    | [Thesis][rdm-thesis]         | [thesis:thesis](#custom-field-thesis) |
-| `meeting:meeting`  | [Meeting][rdm-meeting]       | [meeting:meeting](#custom-field-meeting) |
-| `code:*`           | [CodeMeta][rdm-codemeta]     | [code:* fields](#code-fields) |
+| Field set         | Upstream documentation   | KCWorks documentation                    |
+| ----------------- | ------------------------ | ---------------------------------------- |
+| `journal:journal` | [Journal][rdm-journal]   | [journal:journal](#custom-field-journal) |
+| `imprint:imprint` | [Imprint][rdm-imprint]   | [imprint:imprint](#custom-field-imprint) |
+| `thesis:thesis`   | [Thesis][rdm-thesis]     | [thesis:thesis](#custom-field-thesis)    |
+| `meeting:meeting` | [Meeting][rdm-meeting]   | [meeting:meeting](#custom-field-meeting) |
+| `code:*`          | [CodeMeta][rdm-codemeta] | [code:\* fields](#code-fields)           |
 
 [rdm-reference]: https://inveniordm.docs.cern.ch/reference/metadata/
-[rdm-internal-pids]: https://inveniordm.docs.cern.ch/reference/metadata/#internal-pids-id-pid-parentid
-[rdm-external-pids]: https://inveniordm.docs.cern.ch/reference/metadata/#external-pids-pids
+[rdm-internal-pids]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#internal-pids-id-pid-parentid
+[rdm-external-pids]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#external-pids-pids
 [rdm-parent]: https://inveniordm.docs.cern.ch/reference/metadata/#parent
 [rdm-access]: https://inveniordm.docs.cern.ch/reference/metadata/#access
 [rdm-files]: https://inveniordm.docs.cern.ch/reference/metadata/#files
-[rdm-custom-fields]: https://inveniordm.docs.cern.ch/reference/metadata/#custom-fields
+[rdm-custom-fields]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#custom-fields
 [rdm-tombstone]: https://inveniordm.docs.cern.ch/reference/metadata/#tombstone
 [rdm-metadata]: https://inveniordm.docs.cern.ch/reference/metadata/#metadata
-[rdm-resource-type]: https://inveniordm.docs.cern.ch/reference/metadata/#resource-type-1
+[rdm-resource-type]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#resource-type-1
 [rdm-title]: https://inveniordm.docs.cern.ch/reference/metadata/#title-1
-[rdm-publication-date]: https://inveniordm.docs.cern.ch/reference/metadata/#publication-date-1
+[rdm-publication-date]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#publication-date-1
 [rdm-creators]: https://inveniordm.docs.cern.ch/reference/metadata/#creators-1-n
-[rdm-additional-titles]: https://inveniordm.docs.cern.ch/reference/metadata/#additional-titles-0-n
-[rdm-description]: https://inveniordm.docs.cern.ch/reference/metadata/#description-0-1
-[rdm-additional-descriptions]: https://inveniordm.docs.cern.ch/reference/metadata/#additional-descriptions-0-n
-[rdm-rights]: https://inveniordm.docs.cern.ch/reference/metadata/#rights-licenses-0-n
-[rdm-copyright]: https://inveniordm.docs.cern.ch/reference/metadata/#copyright-0-1
-[rdm-contributors]: https://inveniordm.docs.cern.ch/reference/metadata/#contributors-0-n
+[rdm-additional-titles]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#additional-titles-0-n
+[rdm-description]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#description-0-1
+[rdm-additional-descriptions]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#additional-descriptions-0-n
+[rdm-rights]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#rights-licenses-0-n
+[rdm-copyright]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#copyright-0-1
+[rdm-contributors]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#contributors-0-n
 [rdm-subjects]: https://inveniordm.docs.cern.ch/reference/metadata/#subjects-0-n
-[rdm-languages]: https://inveniordm.docs.cern.ch/reference/metadata/#languages-0-n
+[rdm-languages]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#languages-0-n
 [rdm-dates]: https://inveniordm.docs.cern.ch/reference/metadata/#dates-0-n
 [rdm-version]: https://inveniordm.docs.cern.ch/reference/metadata/#version-0-1
-[rdm-publisher]: https://inveniordm.docs.cern.ch/reference/metadata/#publisher-0-1
-[rdm-alternate-identifiers]: https://inveniordm.docs.cern.ch/reference/metadata/#alternate-identifiers-0-n
-[rdm-related-identifiers]: https://inveniordm.docs.cern.ch/reference/metadata/#related-identifiersworks-0-n
+[rdm-publisher]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#publisher-0-1
+[rdm-alternate-identifiers]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#alternate-identifiers-0-n
+[rdm-related-identifiers]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#related-identifiersworks-0-n
 [rdm-sizes]: https://inveniordm.docs.cern.ch/reference/metadata/#sizes-0-n
 [rdm-formats]: https://inveniordm.docs.cern.ch/reference/metadata/#formats-0-n
-[rdm-locations]: https://inveniordm.docs.cern.ch/reference/metadata/#locations-0-n
-[rdm-funding]: https://inveniordm.docs.cern.ch/reference/metadata/#funding-references-0-n
-[rdm-references]: https://inveniordm.docs.cern.ch/reference/metadata/#references-0-n
-[rdm-optional-fields]: https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields
+[rdm-locations]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#locations-0-n
+[rdm-funding]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#funding-references-0-n
+[rdm-references]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#references-0-n
+[rdm-optional-fields]:
+  https://inveniordm.docs.cern.ch/reference/metadata/#optional-fields
 [rdm-journal]: https://inveniordm.docs.cern.ch/reference/metadata/#journal
 [rdm-imprint]: https://inveniordm.docs.cern.ch/reference/metadata/#imprint
 [rdm-thesis]: https://inveniordm.docs.cern.ch/reference/metadata/#thesis
@@ -1377,9 +1418,9 @@ than 380 characters."
 Put subtitles, translated titles, and alternative titles in `additional_titles`
 rather than joining them to the primary title. Each entry has a `title`, a
 `type` (see [Title types](#vocab-title-types)), and optionally a `lang` (see
-[metadata.languages](#metadata-languages)). KCWorks does not create `primary-
-stripped` copies automatically. Staff or import tools add them by hand, and
-depositors should not add them.
+[metadata.languages](#metadata-languages)). KCWorks does not create
+`primary- stripped` copies automatically. Staff or import tools add them by
+hand, and depositors should not add them.
 
 Example:
 
@@ -1483,8 +1524,8 @@ Example:
 
 ### metadata.creators/metadata.contributors
 
-**Creators versus contributors.** Creators are the people and organizations
-that should be credited for the work, and they come first in its citation.
+**Creators versus contributors.** Creators are the people and organizations that
+should be credited for the work, and they come first in its citation.
 Contributors are others who helped produce the work. Depending on the citation
 style or export format, contributors appear later in a citation or are left out
 of it. (The formatted citations built from the record's CSL data list only
@@ -1497,12 +1538,12 @@ required. Contributors are optional.
 
 **Roles.** The `role` of each creator or contributor is an object with the
 role's `id` (e.g., `{ "id": "author" }`), taken from the
-[creator/contributor roles](#vocab-roles) vocabulary. KCWorks uses a custom
-role list, much longer than InvenioRDM's default, and supports `role` on
-creators as well as on contributors. The same 73 role ids are available for
-both. A `role` is optional for creators and required for contributors. For
-example, the editor of a volume can be a creator with the role `editor`, while
-the authors of its individual chapters are listed as contributors.
+[creator/contributor roles](#vocab-roles) vocabulary. KCWorks uses a custom role
+list, much longer than InvenioRDM's default, and supports `role` on creators as
+well as on contributors. The same 73 role ids are available for both. A `role`
+is optional for creators and required for contributors. For example, the editor
+of a volume can be a creator with the role `editor`, while the authors of its
+individual chapters are listed as contributors.
 
 The two role lists differ in only one respect. The `author` role is mapped to
 DataCite's "Author" for creators and to "Other" for contributors, because
@@ -1577,8 +1618,7 @@ journal in `dates`, with the type `submitted` or `accepted`.
 
 Dates use [EDTF](https://www.loc.gov/standards/datetime/) Level 0. A value can
 be a date at year, month, or day precision (`2024`, `2024-05`, `2024-05-01`) or
-an interval (`2023/2024`, `2023-09-01/2024-05`). Times of day are not
-supported.
+an interval (`2023/2024`, `2023-09-01/2024-05`). Times of day are not supported.
 
 For a thesis or dissertation, the submission and defense dates have their own
 fields, `date_submitted` and `date_defended` (see
@@ -1637,13 +1677,13 @@ These are two separate fields, and a record can have either, both, or neither.
 - `rights` is a list of license and permission statements that say how the work
   may be reused. An entry is either a license chosen from the
   [licenses vocabulary](#vocab-licenses) or a free-text statement. It does not
-  control who can access the record's files. That is set by the record's
-  access settings.
+  control who can access the record's files. That is set by the record's access
+  settings.
 - `copyright` is a single free-text statement of who owns the work, typically
-  with the copyright symbol, a year, and the rights holder (e.g.,
-  "© 2025 Jane Doe"). In the deposit form it is the "Copyright" box in the
-  "Rights and Permissions" section. Omit the field instead of sending an empty
-  string, because an empty value is rejected.
+  with the copyright symbol, a year, and the rights holder (e.g., "© 2025 Jane
+  Doe"). In the deposit form it is the "Copyright" box in the "Rights and
+  Permissions" section. Omit the field instead of sending an empty string,
+  because an empty value is rejected.
 
 For a `rights` entry, send **either** a license `id` **or** free text, never
 both. See [Vocabulary-backed fields](#metadata-vocabulary-backed-fields) for the
@@ -1666,23 +1706,23 @@ Many core fields take their values from a controlled vocabulary. When you create
 or update a record you send only the subfields that identify the vocabulary
 entry (usually just the `id`). The server looks up the rest of the entry and
 fills it in when the record is read, so the labels and other details in an API
-response or on the detail page come from the vocabulary. You do not need to
-send them.
+response or on the detail page come from the vocabulary. You do not need to send
+them.
 
-| Field                                                                                                   | Send when creating                                      | Filled in by the server                              |
-| ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------- |
-| `resource_type`                                                                                         | `id`                                                    | `title`                                              |
-| `creators[].role`, `contributors[].role`                                                                | `id`                                                    | `title`                                              |
-| `languages[]`                                                                                           | `id`                                                    | `title`                                              |
-| `lang` on `additional_titles[]` and `additional_descriptions[]`                                         | `id`                                                    | `title`                                              |
-| `type` on `dates[]`, `additional_titles[]`, `additional_descriptions[]`                                 | `id`                                                    | `title`                                              |
-| `relation_type` and `resource_type` on `related_identifiers[]`                                          | `id`                                                    | `title`                                              |
-| `rights[]` (license from the vocabulary)                                                                | `id` only                                               | `title`, `description`, `link`, `icon`, `props`      |
-| `rights[]` (free text)                                                                                  | `title`, and optionally `description` and `link`; no `id` | Nothing                                              |
-| `creators[].affiliations[]`, `contributors[].affiliations[]`                                            | `id` (a ROR id) or `name`                               | `name`, for an `id`                                  |
-| `funding[].funder`                                                                                      | `id` (a ROR id) or `name`                               | `name`, for an `id`                                  |
-| `funding[].award`                                                                                       | `id`, or `title` and `number`                           | `title`, `number`, and other award details, for an `id` |
-| `subjects[]` (FAST and Homosaurus)                                                                      | `id`, `subject`, and `scheme`                           | Nothing (see [metadata.subjects](#metadata-subjects)) |
+| Field                                                                   | Send when creating                                        | Filled in by the server                                 |
+| ----------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| `resource_type`                                                         | `id`                                                      | `title`                                                 |
+| `creators[].role`, `contributors[].role`                                | `id`                                                      | `title`                                                 |
+| `languages[]`                                                           | `id`                                                      | `title`                                                 |
+| `lang` on `additional_titles[]` and `additional_descriptions[]`         | `id`                                                      | `title`                                                 |
+| `type` on `dates[]`, `additional_titles[]`, `additional_descriptions[]` | `id`                                                      | `title`                                                 |
+| `relation_type` and `resource_type` on `related_identifiers[]`          | `id`                                                      | `title`                                                 |
+| `rights[]` (license from the vocabulary)                                | `id` only                                                 | `title`, `description`, `link`, `icon`, `props`         |
+| `rights[]` (free text)                                                  | `title`, and optionally `description` and `link`; no `id` | Nothing                                                 |
+| `creators[].affiliations[]`, `contributors[].affiliations[]`            | `id` (a ROR id) or `name`                                 | `name`, for an `id`                                     |
+| `funding[].funder`                                                      | `id` (a ROR id) or `name`                                 | `name`, for an `id`                                     |
+| `funding[].award`                                                       | `id`, or `title` and `number`                             | `title`, `number`, and other award details, for an `id` |
+| `subjects[]` (FAST and Homosaurus)                                      | `id`, `subject`, and `scheme`                             | Nothing (see [metadata.subjects](#metadata-subjects))   |
 
 A few points about this behavior:
 
@@ -1746,18 +1786,17 @@ work. See [metadata.resource_type](#metadata-resource-type) and
 [Resource types](#vocab-resource-types).
 
 **Should someone be a creator or a contributor?** Creators are credited first in
-the citation and appear under the title on the KCWorks record detail page. 
-Contributors appear later in a citation or are left out of it (depending on 
-role and citation style), but they are displayed on the detail page's 
-"Contributors" tab. See
+the citation and appear under the title on the KCWorks record detail page.
+Contributors appear later in a citation or are left out of it (depending on role
+and citation style), but they are displayed on the detail page's "Contributors"
+tab. See
 [metadata.creators/metadata.contributors](#metadata-creators-metadata-contributors).
 
 **Can a creator have a role?** Yes. KCWorks supports `role` on creators as well
-as on contributors, using the same
-[role vocabulary](#vocab-roles). The role is optional for creators and required
-for contributors.
+as on contributors, using the same [role vocabulary](#vocab-roles). The role is
+optional for creators and required for contributors.
 
-**Can the same person be listed as creator *and* contributor?** Yes! Someone can 
+**Can the same person be listed as creator _and_ contributor?** Yes! Someone can
 be listed in both the `creators` and the `contributors` section if they played
 more than one role. A person can also be listed twice in the same section with
 different roles, although in `creators` this may mean their name appears twice
@@ -1784,22 +1823,23 @@ the "Digital Object Identifier" section that you already have a DOI and enter
 it. Through the API, set `pids.doi` with `"provider": "external"`. Two things
 follow. KCWorks does not maintain the metadata of an externally minted DOI, so
 if the record's URL or metadata changes, update the DOI's record at its
-registrar by hand. No concept DOI (the DOI for all versions of the work) is minted for the record.
-A DOI with KCWorks's own DataCite prefix is rejected, because those DOIs can
-only be minted by KCWorks. See [DOI](#identifier-scheme-doi).
+registrar by hand. No concept DOI (the DOI for all versions of the work) is
+minted for the record. A DOI with KCWorks's own DataCite prefix is rejected,
+because those DOIs can only be minted by KCWorks. See
+[DOI](#identifier-scheme-doi).
 
 **What if the work has more than one DOI?** A record has only one primary DOI,
 in `pids.doi`. Put any additional DOIs for the same work in `identifiers` with
 the scheme `alternate-doi`, written as a bare DOI. In the deposit form this is
 the "URLs and Other Identifiers" section. KCWorks does not register or update
-these DOIs with their registrar, so update their records there by hand when
-the record's URL or metadata changes. A DataCite DOI for another copy of the
-work uses the scheme `datacite-doi` instead, which KCWorks leaves out of the
-DataCite record (see [DOI](#identifier-scheme-doi)). A DOI that belongs to a
-different work, such as the published version of a preprint or a
-dataset your work draws on, goes in `related_identifiers` with the scheme `doi`
-and a [relation type](#vocab-relation-types) such as `isversionof`,
-`isidenticalto`, or `cites`.
+these DOIs with their registrar, so update their records there by hand when the
+record's URL or metadata changes. A DataCite DOI for another copy of the work
+uses the scheme `datacite-doi` instead, which KCWorks leaves out of the DataCite
+record (see [DOI](#identifier-scheme-doi)). A DOI that belongs to a different
+work, such as the published version of a preprint or a dataset your work draws
+on, goes in `related_identifiers` with the scheme `doi` and a
+[relation type](#vocab-relation-types) such as `isversionof`, `isidenticalto`,
+or `cites`.
 
 ```json
 {
@@ -1834,8 +1874,8 @@ permission statements about reuse. See
 or free-text values, not both. If you send an `id`, send nothing else in that
 entry. See [Vocabulary-backed fields](#metadata-vocabulary-backed-fields).
 
-**Which subfields do I send for a vocabulary field?** Usually only the `id`.
-The server fills in the labels and other details. See
+**Which subfields do I send for a vocabulary field?** Usually only the `id`. The
+server fills in the labels and other details. See
 [Vocabulary-backed fields](#metadata-vocabulary-backed-fields).
 
 ## Upstream Custom Fields Enabled in KCWorks
@@ -1887,9 +1927,9 @@ for search. `thesis:thesis.type` is the degree or thesis type field on the form.
 Type: `Object`
 
 Used for books, reports, and conference proceedings. Sub-fields: `title`,
-`place`, `isbn` (validated as an [ISBN](#identifier-scheme-isbn)), `pages`,
-and `edition`. For editorials
-and magazine and newspaper articles, the form uses `kcr:edition` instead (see
+`place`, `isbn` (validated as an [ISBN](#identifier-scheme-isbn)), `pages`, and
+`edition`. For editorials and magazine and newspaper articles, the form uses
+`kcr:edition` instead (see
 [Field use by resource type](#field-use-by-resource-type)).
 
 (custom-field-meeting)=
@@ -1912,16 +1952,15 @@ Type: `Object`
 
 Used for journal articles and other items published in a periodical. Sub-fields:
 `title`, `issue`, `volume`, `pages`, and `issn` (validated as an
-[ISSN](#identifier-scheme-issn)). The
-`journal:journal.title` field is required for `textDocument-journalArticle`.
+[ISSN](#identifier-scheme-issn)). The `journal:journal.title` field is required
+for `textDocument-journalArticle`.
 
 (code-fields)=
 
-### code:* (software)
+### code:\* (software)
 
-The programming language and development status fields are backed by
-controlled vocabularies and are sent as objects with an `id`, not as plain
-strings:
+The programming language and development status fields are backed by controlled
+vocabularies and are sent as objects with an `id`, not as plain strings:
 
 - `code:codeRepository`: a single repository URL (validated as a URL).
 - `code:programmingLanguage`: a list of programming language vocabulary ids,
@@ -2148,16 +2187,16 @@ published, etc.
 
 The field can also be used flexibly for the main URL of a web site for an event
 or a project (such as an artistic project), and for the home page URL of a web
-publication, such as a blog. It is distinct from the URL of the work's content on
-a specific page of such a site or web publication. That page URL should be
+publication, such as a blog. It is distinct from the URL of the work's content
+on a specific page of such a site or web publication. That page URL should be
 entered as a `metadata.identifiers` entry with the `url` scheme. See
 [Identifier schemes](#identifier-schemes-works).
 
 This string must be a valid URL.
 
 The label of this field in the deposit form changes by resource type (for
-example, "Project URL" for datasets). See [Field use by resource
-type](#field-use-by-resource-type).
+example, "Project URL" for datasets). See
+[Field use by resource type](#field-use-by-resource-type).
 
 Example:
 
@@ -2365,19 +2404,19 @@ placeholder for that type. The stored field and its data do not change. The
 field descriptions above give the default meaning, and the table below lists the
 most important per-type labels.
 
-| Field | Default label | Labels by resource type (examples) |
-|-------|---------------|------------------------------------|
-| `kcr:publication_url` | Publication URL | "Project URL" (datasets, images, software, and data management plans); "Project or series URL" (most audiovisual types); "Podcast series URL" (podcast episodes); "Project or program URL" (performances); "Blog home URL" (blog posts) |
-| `kcr:project_title` | Project title | "Project or series title" (most audiovisual types); "Project or program title" (performances); "Podcast series title" (podcast episodes); "Project title" (images, including visual art) |
-| `kcr:media` | Media and materials | "Media, equipment, technologies used, etc." (most audiovisual types); the icon varies by audiovisual subtype (film, microphone, archive, or tv) |
-| `imprint:imprint.place` | Place | "Production location" (most audiovisual types); "Recording location" (interview recordings); "Performance location" (performances); "Location" (images) |
-| `journal:journal.title` | Title | "Newspaper name" (newspaper articles); "Magazine/periodical title" (magazine articles); "Newspaper/periodical name" (editorials); "Journal/periodical title" (reviews); "Blog title" (blog posts); "Abstract title" (abstracts) |
-| `journal:journal.pages` | Page range or article number | "Article pages" (journal, magazine, and newspaper articles); "Section pages" (book sections); "Essay pages"; "Editorial pages"; "Review pages"; "Comment pages"; "Response pages"; "Abstract pages"; "Page(s)" (figures) |
-| `imprint:imprint.pages` | Pagination | "Total report pages" (reports); "Total pages" (notes) |
-| `kcr:volumes.volume` | Volume | "Current volume" (notes) |
-| `kcr:edition` | Edition | "Edition" (editorials, magazine articles, newspaper articles) |
-| `metadata.publisher` | Publisher | "Production company/publisher" (audiovisual); "Producer/publisher" (software) |
-| `metadata.sizes` | Dimensions | "Duration" (audiovisual types and most presentations); "Dataset size" (datasets); "Slide counts" (slides); audiovisual placeholder "e.g. 30 min" |
+| Field                   | Default label                | Labels by resource type (examples)                                                                                                                                                                                                      |
+| ----------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `kcr:publication_url`   | Publication URL              | "Project URL" (datasets, images, software, and data management plans); "Project or series URL" (most audiovisual types); "Podcast series URL" (podcast episodes); "Project or program URL" (performances); "Blog home URL" (blog posts) |
+| `kcr:project_title`     | Project title                | "Project or series title" (most audiovisual types); "Project or program title" (performances); "Podcast series title" (podcast episodes); "Project title" (images, including visual art)                                                |
+| `kcr:media`             | Media and materials          | "Media, equipment, technologies used, etc." (most audiovisual types); the icon varies by audiovisual subtype (film, microphone, archive, or tv)                                                                                         |
+| `imprint:imprint.place` | Place                        | "Production location" (most audiovisual types); "Recording location" (interview recordings); "Performance location" (performances); "Location" (images)                                                                                 |
+| `journal:journal.title` | Title                        | "Newspaper name" (newspaper articles); "Magazine/periodical title" (magazine articles); "Newspaper/periodical name" (editorials); "Journal/periodical title" (reviews); "Blog title" (blog posts); "Abstract title" (abstracts)         |
+| `journal:journal.pages` | Page range or article number | "Article pages" (journal, magazine, and newspaper articles); "Section pages" (book sections); "Essay pages"; "Editorial pages"; "Review pages"; "Comment pages"; "Response pages"; "Abstract pages"; "Page(s)" (figures)                |
+| `imprint:imprint.pages` | Pagination                   | "Total report pages" (reports); "Total pages" (notes)                                                                                                                                                                                   |
+| `kcr:volumes.volume`    | Volume                       | "Current volume" (notes)                                                                                                                                                                                                                |
+| `kcr:edition`           | Edition                      | "Edition" (editorials, magazine articles, newspaper articles)                                                                                                                                                                           |
+| `metadata.publisher`    | Publisher                    | "Production company/publisher" (audiovisual); "Producer/publisher" (software)                                                                                                                                                           |
+| `metadata.sizes`        | Dimensions                   | "Duration" (audiovisual types and most presentations); "Dataset size" (datasets); "Slide counts" (slides); audiovisual placeholder "e.g. 30 min"                                                                                        |
 
 The `metadata.title` field and the `metadata.identifiers` field are also
 relabeled for most resource types (for example, "Dataset title" and "Recording
@@ -2456,9 +2495,9 @@ Example:
 Type: `string`
 
 This field is used to store the complete file path to the deposited file on the
-original Humanities Commons server for a legacy CORE
-record. It was not used during migration and is only preserved for historical
-purposes. It should not be used for new data.
+original Humanities Commons server for a legacy CORE record. It was not used
+during migration and is only preserved for historical purposes. It should not be
+used for new data.
 
 Example:
 

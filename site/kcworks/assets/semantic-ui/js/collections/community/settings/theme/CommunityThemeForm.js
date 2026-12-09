@@ -150,7 +150,7 @@ export function sanitizeTheme(theme) {
 
   const bottomStyle = MAIN_HEADER_BOTTOM_STYLES.includes(style.mainHeaderBottomStyle)
     ? style.mainHeaderBottomStyle
-    : "masked";
+    : "gradient";
 
   return {
     enabled: Boolean(theme.enabled),
@@ -177,7 +177,7 @@ function getInitialValues(community) {
         mainHeaderBackgroundColor: "",
         mainHeaderUseLogo: false,
         mainHeaderUseGradient: false,
-        mainHeaderBottomStyle: "masked",
+        mainHeaderBottomStyle: "gradient",
         font: {
           family: "",
           weight: "",
