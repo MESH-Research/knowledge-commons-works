@@ -5,17 +5,34 @@
 
 import { CommunityApi } from "@js/invenio_communities/api";
 import { communityErrorSerializer } from "@js/invenio_communities/api/serializers";
+import { MAIN_HEADER_BOTTOM_STYLES } from "@js/kcworks/utils/themeInputValidation";
 import { i18next } from "@translations/kcworks/i18next";
 import { Formik } from "formik";
 import _cloneDeep from "lodash/cloneDeep";
 import _defaultsDeep from "lodash/defaultsDeep";
 import _isEmpty from "lodash/isEmpty";
 import _pickBy from "lodash/pickBy";
-import React, { useState } from "react";
-import { Button, Form, Grid, Header, Icon, Message } from "semantic-ui-react";
 import PropTypes from "prop-types";
+import React, { useState } from "react";
+import { SelectField } from "react-invenio-forms";
+import { Button, Form, Grid, Header, Icon, Message } from "semantic-ui-react";
 import { ColorField, InlineLabeledField, ToggleField } from "./ColorField";
 import { communityThemeValidationSchema } from "./themeValidationSchema";
+
+const HEADER_BOTTOM_STYLE_OPTIONS = [
+  {
+    value: "masked",
+    text: i18next.t("Angled mask"),
+  },
+  {
+    value: "gradient",
+    text: i18next.t("Fade to white"),
+  },
+  {
+    value: "solidWhiteBorder",
+    text: i18next.t("Solid white border"),
+  },
+];
 
 const OPTIONAL_STYLE_KEYS = [
   "secondaryColor",
@@ -131,12 +148,17 @@ export function sanitizeTheme(theme) {
     style.font = cleanedFont;
   }
 
+  const bottomStyle = MAIN_HEADER_BOTTOM_STYLES.includes(style.mainHeaderBottomStyle)
+    ? style.mainHeaderBottomStyle
+    : "masked";
+
   return {
     enabled: Boolean(theme.enabled),
     style: {
       ...style,
       mainHeaderUseLogo: Boolean(style.mainHeaderUseLogo),
       mainHeaderUseGradient: Boolean(style.mainHeaderUseGradient),
+      mainHeaderBottomStyle: bottomStyle,
     },
   };
 }
@@ -155,6 +177,7 @@ function getInitialValues(community) {
         mainHeaderBackgroundColor: "",
         mainHeaderUseLogo: false,
         mainHeaderUseGradient: false,
+        mainHeaderBottomStyle: "masked",
         font: {
           family: "",
           weight: "",
@@ -247,6 +270,36 @@ function CommunityThemeForm({ community, defaultTheme }) {
 
             {/* <ThemeEnabledField /> */}
 
+            <fieldset className="ui segment invenio-fieldset community-theme-header">
+              <legend className="rel-mb-1">
+                <Header as="h3">{i18next.t("Header")}</Header>
+              </legend>
+
+              <ToggleField
+                fieldPath="theme.style.mainHeaderUseLogo"
+                label={i18next.t("Use logo as header background")}
+                description={i18next.t(
+                  "When enabled, the collection logo is tiled behind the header area."
+                )}
+              />
+              <ToggleField
+                fieldPath="theme.style.mainHeaderUseGradient"
+                label={i18next.t("Use gradient header background")}
+                description={i18next.t("When disabled, the header uses a solid background color.")}
+              />
+              <SelectField
+                fieldPath="theme.style.mainHeaderBottomStyle"
+                label={i18next.t("Header bottom style")}
+                options={HEADER_BOTTOM_STYLE_OPTIONS}
+                optimized
+              />
+              <div className="helptext">
+                {i18next.t(
+                  "How the colored header meets the page below the navigation tabs."
+                )}
+              </div>
+            </fieldset>
+
             <fieldset className="ui segment invenio-fieldset community-theme-colors">
               <legend className="rel-mb-1">
                 <Header as="h3">{i18next.t("Colors")}</Header>
@@ -270,25 +323,6 @@ function CommunityThemeForm({ community, defaultTheme }) {
                   </Grid.Column>
                 ))}
               </Grid>
-            </fieldset>
-
-            <fieldset className="ui segment invenio-fieldset community-theme-header">
-              <legend className="rel-mb-1">
-                <Header as="h3">{i18next.t("Header")}</Header>
-              </legend>
-
-              <ToggleField
-                fieldPath="theme.style.mainHeaderUseLogo"
-                label={i18next.t("Use logo as header background")}
-                description={i18next.t(
-                  "When enabled, the collection logo is tiled behind the header area."
-                )}
-              />
-              <ToggleField
-                fieldPath="theme.style.mainHeaderUseGradient"
-                label={i18next.t("Use gradient header background")}
-                description={i18next.t("When disabled, the header uses a solid background color.")}
-              />
             </fieldset>
 
             {/* FIXME: Add typography controls when supported
