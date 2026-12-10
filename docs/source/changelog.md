@@ -3,6 +3,12 @@
 
 # Changes
 
+## 1.11.1 (2026-12-10)
+
+- **Deposit form**: Improve form-feedback spinner position & colour.
+- **Security**: Update nginx, lxml-html-clean, and filelock with security
+  updates.
+
 ## 1.11.0 (2026-12-09)
 
 - **Updates to collection UI**
