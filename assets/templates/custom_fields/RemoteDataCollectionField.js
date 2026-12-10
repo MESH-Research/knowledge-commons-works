@@ -77,6 +77,7 @@ const RemoteDataCollectionField = ({
 }) => {
   const { endpoints, hasToken, loadingInitial, setHasToken } = useGlobusTokenFetch();
   console.log("endpoints", endpoints);
+  console.log("hasToken", hasToken);
   // Default to HOST; hydrate sets NONE once Formik already has a linked collection
   // (including late localStorage restore after this state has initialized).
   const [editingStep, setEditingStep] = useState(EDITING_STEP.HOST);
@@ -95,13 +96,16 @@ const RemoteDataCollectionField = ({
   const { rootFiles, loadingTree, treeError, searchQuery, setSearchQuery, fetchRootFiles } =
     useGlobusRootFiles(selectedMappedCollection, setHasToken, setSelectedFolder);
   const { matchedCollections, checkingCollections, checkError, fetchMatchedCollections } =
-    useMatchedGuestCollections(selectedMappedCollection);
+    useMatchedGuestCollections(selectedMappedCollection, setHasToken);
+  console.log("finished calling hooks; selectedMappedCollection ", selectedMappedCollection);
+  console.log("hasToken ", hasToken);
 
   const currentEndpoint = endpoints.find((ep) => ep.id === selectedMappedCollection);
   const serverEndpoints = assembleServerEndpoints(endpoints);
   const selectedServer = serverEndpoints.find((s) => s.id === selectedHostEndpoint);
   const globusAppDomain = currentEndpoint?.domain || selectedServer?.domain;
 
+  console.log("hasToken ", hasToken);
   return (
     <Form.Field>
       <FieldGroupLabel icon={labelIcon} label={label} />
@@ -162,6 +166,7 @@ const RemoteDataCollectionField = ({
                     setActiveTab,
                     setBucketName,
                     setEditingStep,
+                    setHasToken,
                     setIsPublic,
                     setSearchQuery,
                     setSelectedFolder,

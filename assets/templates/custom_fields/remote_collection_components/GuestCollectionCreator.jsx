@@ -14,7 +14,7 @@ import { Button, Checkbox, Input, Message } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import apiClient from "@js/kcworks/utils/apiClient";
 
-import { EDITING_STEP } from "./common";
+import { EDITING_STEP, isGlobusAuthRequired } from "./common";
 import { GUEST_COLLECTION_TABS } from "./GuestCollectionUI";
 
 const GuestCollectionCreator = ({
@@ -27,12 +27,15 @@ const GuestCollectionCreator = ({
   setActiveTab,
   setBucketName,
   setEditingStep,
+  setHasToken,
   setIsPublic,
   setSelectedFolder,
   updateGlobusState,
 }) => {
   const [isCreatingGC, setIsCreatingGC] = useState(false);
   const [gcCreationError, setGcCreationError] = useState(null);
+  console.log("in GuestCollectionCreator, selectedFolder", selectedFolder);
+  console.log("in GuestCollectionCreator, selectedMappedCollection", selectedMappedCollection);
 
   const handleCreateGuestCollection = async () => {
     if (!bucketName || !selectedFolder || !selectedMappedCollection) return;
@@ -53,8 +56,18 @@ const GuestCollectionCreator = ({
 
       setBucketName("");
       await fetchMatchedCollections(selectedMappedCollection);
+      setActiveTab(GUEST_COLLECTION_TABS.EXISTING_GUEST);
+      setEditingStep(EDITING_STEP.NONE);
     } catch (err) {
-      setGcCreationError(err.response?.data?.error || "Failed to create Guest Collection.");
+      if (isGlobusAuthRequired(err)) {
+        setHasToken(false);
+        return;
+      }
+      setGcCreationError(
+        err.response?.data?.message ||
+          err.response?.data?.error ||
+          "Failed to create Guest Collection."
+      );
     } finally {
       setIsCreatingGC(false);
     }
@@ -126,11 +139,7 @@ const GuestCollectionCreator = ({
         primary
         disabled={!bucketName || isCreatingGC}
         loading={isCreatingGC}
-        onClick={async () => {
-          await handleCreateGuestCollection();
-          setActiveTab(GUEST_COLLECTION_TABS.EXISTING_GUEST);
-          setEditingStep(EDITING_STEP.NONE);
-        }}
+        onClick={handleCreateGuestCollection}
       >
         Create & Link Collection
       </Button>

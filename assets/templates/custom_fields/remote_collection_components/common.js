@@ -23,6 +23,14 @@ const kcworksAuthStartURL = (next_url = "/") => {
 };
 
 /**
+ * Whether an API error is a Globus reconnect signal (`globus_auth_required`).
+ *
+ * @param {unknown} err Axios-style error (or similar) with `response.data.code`.
+ * @returns {boolean}
+ */
+const isGlobusAuthRequired = (err) => err?.response?.data?.code === "globus_auth_required";
+
+/**
  * Normalize a Globus app base URL (configured domain or fallback).
  *
  * @param {string} [domain] Optional configured domain (may include a trailing slash).
@@ -72,6 +80,7 @@ export {
   globusCollectionOverviewUrl,
   globusConsoleEndpointUrl,
   globusFileManagerUrl,
+  isGlobusAuthRequired,
   kcworksAuthStartURL,
   resolveGlobusAppBaseUrl,
 };

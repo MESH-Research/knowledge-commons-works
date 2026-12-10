@@ -25,6 +25,7 @@ const FolderPicker = ({
   searchQuery,
   selectedFolder,
   selectedMappedCollection,
+  setHasToken,
   setSearchQuery,
   setSelectedFolder,
   treeError,
@@ -75,6 +76,7 @@ const FolderPicker = ({
           onSelectFolder={setSelectedFolder}
           searchQuery={searchQuery}
           containerTerm={containerTerm}
+          setHasToken={setHasToken}
         />
       </div>
     </>

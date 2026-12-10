@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from "react";
 import apiClient from "@js/kcworks/utils/apiClient";
 import { getIn, useFormikContext } from "formik";
 
-import { EDITING_STEP } from "./common";
+import { EDITING_STEP, isGlobusAuthRequired } from "./common";
 
 const useGlobusTokenFetch = () => {
   const [hasToken, setHasToken] = useState(false);
@@ -62,7 +62,7 @@ const useGlobusRootFiles = (selectedMappedCollection, setHasToken, setSelectedFo
       } catch (err) {
         console.error("Failed to fetch root files for selected endpoint:", err);
         const code = err.response?.data?.code;
-        if (code === "globus_auth_required") {
+        if (isGlobusAuthRequired(err)) {
           // Missing/expired Globus link or bearer — show reconnect CTA.
           setHasToken(false);
         } else if (code === "globus_forbidden") {
@@ -76,9 +76,9 @@ const useGlobusRootFiles = (selectedMappedCollection, setHasToken, setSelectedFo
           code === "provider_error"
         ) {
           setTreeError(
-            err.response?.data?.message ||
-              "Failed to load directory contents from Globus."
+            err.response?.data?.message || "Failed to load directory contents from Globus."
           );
+          console.log("finished setting tree error");
         } else if (err.response?.status === 401 && !code) {
           // Session / @login_required — not a Globus reconnect signal.
           setTreeError("Your KCWorks session has expired. Please sign in again.");
@@ -111,30 +111,37 @@ const useGlobusRootFiles = (selectedMappedCollection, setHasToken, setSelectedFo
   };
 };
 
-const useMatchedGuestCollections = (selectedMappedCollection) => {
+const useMatchedGuestCollections = (selectedMappedCollection, setHasToken) => {
   const [matchedCollections, setMatchedCollections] = useState(null);
   const [checkingCollections, setCheckingCollections] = useState(false);
   const [checkError, setCheckError] = useState(null);
 
-  const fetchMatchedCollections = useCallback(async (endpointId) => {
-    if (!endpointId) {
-      setMatchedCollections(null);
-      return;
-    }
-    setCheckingCollections(true);
-    setCheckError(null);
-    try {
-      const response = await apiClient.get("/api/globus/collections/check", {
-        params: { endpoint_id: endpointId },
-      });
-      setMatchedCollections(response.data.matches || []);
-    } catch (err) {
-      console.error("Failed to fetch guest collections:", err);
-      setCheckError("Failed to fetch your guest collections");
-    } finally {
-      setCheckingCollections(false);
-    }
-  }, []);
+  const fetchMatchedCollections = useCallback(
+    async (endpointId) => {
+      if (!endpointId) {
+        setMatchedCollections(null);
+        return;
+      }
+      setCheckingCollections(true);
+      setCheckError(null);
+      try {
+        const response = await apiClient.get("/api/globus/collections/check", {
+          params: { endpoint_id: endpointId },
+        });
+        setMatchedCollections(response.data.matches || []);
+      } catch (err) {
+        console.error("Failed to fetch guest collections:", err);
+        if (isGlobusAuthRequired(err)) {
+          setHasToken(false);
+          return;
+        }
+        setCheckError("Failed to fetch your guest collections");
+      } finally {
+        setCheckingCollections(false);
+      }
+    },
+    [setHasToken]
+  );
 
   useEffect(() => {
     if (!selectedMappedCollection) {

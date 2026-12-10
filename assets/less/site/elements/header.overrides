@@ -29,6 +29,12 @@
   &.blue {
     color: @blue;
   }
+
+  .sub {
+    &.inline {
+      display: inline-block;
+    }
+  }
 }
 
 .deposit-form-title {

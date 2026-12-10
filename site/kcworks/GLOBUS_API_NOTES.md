@@ -97,6 +97,10 @@ entry in `GLOBUS_MAPPED_COLLECTIONS` (`invenio.cfg`):
 
 - `list_root` — optional; used by `GlobusFolderLS` when `path=/`
 - `create_folder` — optional; used by `GlobusGuestCollectionProvision`
+- `subfolder_creation` — optional; when `{"enabled": true, "max_gb": N}`, the
+  endpoints API exposes that block to the deposit UI and
+  `POST /api/globus/provision` accepts `size_gb` (1..`max_gb`, default
+  `max_gb`). If disabled or omitted, clients must not send `size_gb`.
 
 Example for MSU Data Hub:
 
@@ -107,6 +111,10 @@ Example for MSU Data Hub:
 "create_folder": (
     "kcworks.services.remote_data_collections.providers.icer_ceph_s3:create_folder"
 ),
+"subfolder_creation": {
+    "enabled": True,
+    "max_gb": 50,
+},
 ```
 
 Views resolve these with `obj_or_import_string` and call them. Absent hooks,
@@ -125,7 +133,8 @@ appears as a root folder in the file tree):
   release.)_
 - **Auth:** Bearer token from `ICER_DATA_HUB_PROVISIONING_TOKEN`.
 - **Payload:** Requires `user_name` (parsed NetID), `globus_sub`, `bucket`
-  (name), and `size_gb`.
+  (name), and `size_gb` (from the provision request when
+  `subfolder_creation.enabled`, else `subfolder_creation.max_gb` or `50`).
 - **Note:** The POST request currently uses `verify=False` to bypass SSL
   verification for the experimental garden/dev server. _This should be updated
   when moved to production._

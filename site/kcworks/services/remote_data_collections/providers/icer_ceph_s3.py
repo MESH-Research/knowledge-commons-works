@@ -25,9 +25,7 @@ import requests
 from flask import current_app
 from kcworks.services.remote_data_collections.errors import ProviderError
 
-BUCKETS_API_URL = (
-    "https://projects.garden.icer.msu.edu/ceph-s3/api/v1/buckets/"
-)
+BUCKETS_API_URL = "https://projects.garden.icer.msu.edu/ceph-s3/api/v1/buckets/"
 PROVISIONING_TOKEN_ENV = "ICER_DATA_HUB_PROVISIONING_TOKEN"
 # (connect timeout, read timeout) — avoid hanging until the reverse proxy 504s.
 ICER_REQUEST_TIMEOUT = (3, 10)
@@ -124,6 +122,7 @@ def create_folder(
     bucket_name: str,
     endpoint_config: dict[str, Any],
     remote_account: Any,
+    size_gb: int | None = None,
 ) -> dict[str, str]:
     """Create a Data Hub bucket (root folder) via the ICER Ceph-S3 API.
 
@@ -133,6 +132,9 @@ def create_folder(
         bucket_name: Requested bucket / folder name.
         endpoint_config: The matching `GLOBUS_MAPPED_COLLECTIONS` entry.
         remote_account: The user's Globus `RemoteAccount` row.
+        size_gb: Quota in gigabytes. When omitted, uses
+            `subfolder_creation.max_gb` from `endpoint_config` if present,
+            otherwise `50`.
 
     Returns:
         A dict with `bucket_id` and `path` for the API 201 response.
@@ -141,7 +143,12 @@ def create_folder(
         ProviderError: On missing token, unreachable ICER, or non-success
             ICER responses.
     """
-    del endpoint_config, remote_account  # reserved for future provider config
+    del remote_account  # reserved for future provider config
+    if size_gb is None:
+        subfolder = endpoint_config.get("subfolder_creation") or {}
+        configured_max = subfolder.get("max_gb")
+        size_gb = configured_max if isinstance(configured_max, int) else 50
+
     headers = {
         "Authorization": f"Bearer {_bearer_token()}",
         "Content-Type": "application/json",
@@ -150,7 +157,7 @@ def create_folder(
         "user_name": netid,
         "globus_sub": globus_sub,
         "bucket": bucket_name,
-        "size_gb": 50,
+        "size_gb": size_gb,
     }
 
     current_app.logger.info(
