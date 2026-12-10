@@ -3,6 +3,16 @@
 
 # Changes
 
+## 1.11.1 (2026-12-10)
+
+- **Search results**: Switch items to use centrally generated composite
+  "published-in" lines.
+- **Detail page**: Add central utilities for generating composite publication.
+- **Deposit form**: Improve form-feedback spinner position & colour.
+- **Security**: Update nginx, lxml-html-clean, and filelock with security
+  updates.
+- **Testing**: Fix test regression in user-data suite.
+
 ## 1.11.0 (2026-12-09)
 
 - **Updates to collection UI**
