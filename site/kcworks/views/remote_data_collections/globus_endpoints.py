@@ -10,6 +10,7 @@ from flask_login import current_user, login_required
 from invenio_base.utils import obj_or_import_string
 from invenio_oauthclient.models import RemoteAccount, RemoteToken
 from invenio_oauthclient.proxies import current_oauthclient
+
 from kcworks.services.remote_data_collections.errors import (
     GlobusAuthRequiredError,
     GlobusClientError,
@@ -76,6 +77,8 @@ class GlobusEndpointInfo(View):
             )
 
         response = globus_remote.get(endpoint_search_url, token=transfer_token.token())
+        current_app.logger.debug(f"response status code: {response.status}")
+        current_app.logger.debug(f"response.data {response.data}")
         response_message = (
             response.data.get("message", "Unknown error")
             if isinstance(response.data, dict)
@@ -117,11 +120,13 @@ class GlobusEndpointInfo(View):
                     ep["container_term"] = config_info.get("container_term", "Folder")
                     if config_info.get("domain"):
                         ep["domain"] = config_info["domain"]
+                    if config_info.get("subfolder_creation"):
+                        ep["subfolder_creation"] = config_info["subfolder_creation"]
                     break
 
         for _, ep_info in static_endpoints.items():
             if not any(ep.get("id") == ep_info["id"] for ep in endpoint_data):
-                endpoint_data.append({
+                synthetic = {
                     "id": ep_info["id"],
                     "display_name": ep_info["display_name"],
                     "entity_type": "GCSv5_mapped_collection",
@@ -131,13 +136,18 @@ class GlobusEndpointInfo(View):
                     "non_functional_endpoint_display_name": ep_info.get(
                         "host_display_name"
                     ),
-                })
+                }
+                if ep_info.get("subfolder_creation"):
+                    synthetic["subfolder_creation"] = ep_info["subfolder_creation"]
+                endpoint_data.append(synthetic)
 
-        return jsonify({
-            "endpoints": endpoint_data,
-            "has_token": True,
-            "netid": netid,
-        }), 200
+        return jsonify(
+            {
+                "endpoints": endpoint_data,
+                "has_token": True,
+                "netid": netid,
+            }
+        ), 200
 
 
 class GlobusFolderLS(View):
@@ -218,13 +228,11 @@ class GlobusFolderLS(View):
 
         if ls_res.status_code == 401:
             raise GlobusAuthRequiredError(
-                "Globus Transfer API returned 401 for endpoint ls. "
-                f"Response: {details}"
+                f"Globus Transfer API returned 401 for endpoint ls. Response: {details}"
             )
         if ls_res.status_code == 403:
             raise GlobusForbiddenError(
-                "Globus Transfer API returned 403 for endpoint ls. "
-                f"Response: {details}"
+                f"Globus Transfer API returned 403 for endpoint ls. Response: {details}"
             )
         if ls_res.status_code >= 500:
             raise GlobusRequestFailedError(
@@ -236,6 +244,85 @@ class GlobusFolderLS(View):
             ls_res.status_code,
             "Globus Transfer API returned "
             f"{ls_res.status_code} for endpoint ls. Response: {details}",
+        )
+
+
+class GlobusEndpointDetail(View):
+    """Return Globus Transfer metadata for a single endpoint or collection."""
+
+    decorators = [login_required]
+
+    def dispatch_request(
+        self, *args: Any, **kwargs: Any
+    ) -> Response | tuple[Response, int]:
+        """Fetch endpoint/collection details (e.g. display_name) by id.
+
+        Returns:
+            Response: JSON with at least `id` and `display_name`.
+
+        Raises:
+            GlobusAuthRequiredError: if no Globus RemoteAccount/token exists, or
+                Globus returns 401.
+            GlobusForbiddenError: if Globus returns 403.
+            GlobusRequestFailedError: if Globus returns 5xx.
+            GlobusClientError: if Globus returns another 4xx.
+        """
+        endpoint_id = kwargs.get("endpoint_id") or (args[0] if args else None)
+        if not endpoint_id:
+            return jsonify({"error": "Missing endpoint_id"}), 400
+
+        remote_account = RemoteAccount.query.filter_by(
+            user_id=current_user.get_id()
+        ).first()
+        if not remote_account:
+            raise GlobusAuthRequiredError(
+                "Globus remote account not linked for this user."
+            )
+
+        transfer_token = RemoteToken.get(
+            user_id=current_user.get_id(),
+            client_id=remote_account.client_id,
+            token_type="transfer",
+        )
+        if not transfer_token:
+            raise GlobusAuthRequiredError("No transfer token found for user.")
+
+        info_url = GlobusHelper.transfer_endpoint_info_url(endpoint_id)
+        headers = {"Authorization": f"Bearer {transfer_token.access_token}"}
+        info_res = requests.get(info_url, headers=headers)
+
+        if info_res.status_code == 200:
+            data = info_res.json()
+            return jsonify(
+                {
+                    "id": data.get("id") or endpoint_id,
+                    "display_name": data.get("display_name") or data.get("name") or "",
+                    "entity_type": data.get("entity_type"),
+                }
+            )
+
+        details = _globus_response_details(info_res)
+
+        if info_res.status_code == 401:
+            raise GlobusAuthRequiredError(
+                "Globus Transfer API returned 401 for endpoint details. "
+                f"Response: {details}"
+            )
+        if info_res.status_code == 403:
+            raise GlobusForbiddenError(
+                "Globus Transfer API returned 403 for endpoint details. "
+                f"Response: {details}"
+            )
+        if info_res.status_code >= 500:
+            raise GlobusRequestFailedError(
+                "Globus Transfer API returned "
+                f"{info_res.status_code} for endpoint details. Response: {details}"
+            )
+
+        raise GlobusClientError(
+            info_res.status_code,
+            "Globus Transfer API returned "
+            f"{info_res.status_code} for endpoint details. Response: {details}",
         )
 
 
@@ -262,11 +349,12 @@ class GlobusGuestCollectionProvision(View):
 
         bucket_name = data.get("bucket_name")
         mapped_collection_id = data.get("mapped_collection_id")
+        size_gb_raw = data.get("size_gb")
 
         if not bucket_name or not mapped_collection_id:
-            return jsonify({
-                "error": "Missing bucket_name or mapped_collection_id"
-            }), 400
+            return jsonify(
+                {"error": "Missing bucket_name or mapped_collection_id"}
+            ), 400
 
         remote_account = RemoteAccount.query.filter_by(
             user_id=current_user.get_id()
@@ -295,11 +383,20 @@ class GlobusGuestCollectionProvision(View):
         if not endpoint_config or not endpoint_config.get("create_folder"):
             # Fallback if no custom API is configured (returns an error since
             # normal Globus can't arbitrarily provision buckets)
-            return jsonify({
-                "error": (
-                    "Folder creation is not configured or supported for this endpoint."
-                )
-            }), 400
+            return jsonify(
+                {
+                    "error": (
+                        "Folder creation is not configured or "
+                        "supported for this endpoint."
+                    )
+                }
+            ), 400
+
+        size_gb, size_error = _resolve_provision_size_gb(
+            size_gb_raw, endpoint_config.get("subfolder_creation")
+        )
+        if size_error:
+            return jsonify({"error": size_error}), 400
 
         create_folder = obj_or_import_string(endpoint_config["create_folder"])
         try:
@@ -309,15 +406,60 @@ class GlobusGuestCollectionProvision(View):
                 bucket_name=bucket_name,
                 endpoint_config=endpoint_config,
                 remote_account=remote_account,
+                size_gb=size_gb,
             )
         except ProviderError:
             raise
 
-        return jsonify({
-            "status": "success",
-            "bucket_id": result["bucket_id"],
-            "path": result["path"],
-        }), 201
+        return jsonify(
+            {
+                "status": "success",
+                "bucket_id": result["bucket_id"],
+                "path": result["path"],
+            }
+        ), 201
+
+
+def _resolve_provision_size_gb(
+    size_gb_raw: Any,
+    subfolder_creation: dict[str, Any] | None,
+) -> tuple[int | None, str | None]:
+    """Validate optional `size_gb` against `subfolder_creation` config.
+
+    Args:
+        size_gb_raw: Value from the provision request JSON (may be absent).
+        subfolder_creation: Endpoint config block, e.g.
+            `{"enabled": True, "max_gb": 50}`, or `None`.
+
+    Returns:
+        `(size_gb, error)`. `size_gb` is an int when the caller may set size
+        (or `None` to keep the provider default). `error` is a client message
+        when validation fails.
+    """
+    size_enabled = bool(subfolder_creation and subfolder_creation.get("enabled"))
+    max_gb = subfolder_creation.get("max_gb") if subfolder_creation else None
+
+    if size_gb_raw is not None and not size_enabled:
+        return None, "Bucket size cannot be set for this endpoint."
+
+    if not size_enabled:
+        return None, None
+
+    if not isinstance(max_gb, int) or max_gb < 1:
+        return None, "Bucket size limits are misconfigured for this endpoint."
+
+    if size_gb_raw is None:
+        return max_gb, None
+
+    try:
+        size_gb = int(size_gb_raw)
+    except (TypeError, ValueError):
+        return None, "size_gb must be an integer number of gigabytes."
+
+    if size_gb < 1 or size_gb > max_gb:
+        return None, f"size_gb must be between 1 and {max_gb}."
+
+    return size_gb, None
 
 
 def _globus_response_details(response: requests.Response) -> dict[str, Any]:
@@ -336,6 +478,29 @@ def _globus_response_details(response: requests.Response) -> dict[str, Any]:
     if isinstance(data, dict):
         return data
     return {"raw": data}
+
+
+def _gcs_created_collection_id(res_data: dict[str, Any]) -> str | None:
+    """Extract the new collection id from a GCS Manager create response.
+
+    GCS returns a Result envelope (`data[0].id`). Some clients/SDKs unpack that
+    so a top-level `id` may also be present; prefer the envelope, then fall back.
+
+    Args:
+        res_data: Parsed JSON body from a successful GCS create call.
+
+    Returns:
+        Collection UUID string, or `None` if missing.
+    """
+    data = res_data.get("data")
+    if isinstance(data, list) and data:
+        first = data[0]
+        if isinstance(first, dict):
+            collection_id = first.get("id")
+            if collection_id:
+                return collection_id
+    top_level_id = res_data.get("id")
+    return top_level_id if top_level_id else None
 
 
 class GlobusGuestCollectionCheck(View):
@@ -378,9 +543,7 @@ class GlobusGuestCollectionCheck(View):
                 "Missing required Globus transfer token. Please reconnect Globus."
             )
 
-        transfer_headers = {
-            "Authorization": f"Bearer {transfer_token.access_token}"
-        }
+        transfer_headers = {"Authorization": f"Bearer {transfer_token.access_token}"}
         search_url = GlobusHelper.transfer_guest_collection_search_url()
         search_res = requests.get(search_url, headers=transfer_headers)
 
@@ -391,10 +554,12 @@ class GlobusGuestCollectionCheck(View):
                 # Filter down to only those on the selected mapped collection
                 # (e.g., MSU Data Hub)
                 if ep.get("mapped_collection_id") == endpoint_id:
-                    matched_collections.append({
-                        "id": ep.get("id"),
-                        "display_name": ep.get("display_name"),
-                    })
+                    matched_collections.append(
+                        {
+                            "id": ep.get("id"),
+                            "display_name": ep.get("display_name"),
+                        }
+                    )
             return jsonify({"matches": matched_collections})
 
         details = _globus_response_details(search_res)
@@ -485,9 +650,7 @@ class GlobusGuestCollectionCreate(View):
         endpoint_info_url = GlobusHelper.transfer_endpoint_info_url(
             mapped_collection_id
         )
-        transfer_headers = {
-            "Authorization": f"Bearer {transfer_token.access_token}"
-        }
+        transfer_headers = {"Authorization": f"Bearer {transfer_token.access_token}"}
         ep_response = requests.get(endpoint_info_url, headers=transfer_headers)
         if ep_response.status_code != 200:
             details = _globus_response_details(ep_response)
@@ -521,12 +684,14 @@ class GlobusGuestCollectionCreate(View):
 
         gcs_manager_url = ep_response.json().get("gcs_manager_url")
         if not gcs_manager_url:
-            return jsonify({
-                "error": (
-                    "The selected Globus endpoint does not have a GCS "
-                    "Manager URL configured."
-                )
-            }), 400
+            return jsonify(
+                {
+                    "error": (
+                        "The selected Globus endpoint does not have a GCS "
+                        "Manager URL configured."
+                    )
+                }
+            ), 400
 
         create_url = GlobusHelper.gcs_collections_url(gcs_manager_url)
         headers = {
@@ -547,12 +712,28 @@ class GlobusGuestCollectionCreate(View):
 
         if response.status_code in (200, 201):
             res_data = response.json()
-            new_gc_id = res_data.get("id")
+            new_gc_id = _gcs_created_collection_id(res_data)
+            if not new_gc_id:
+                current_app.logger.error(
+                    "GCS create succeeded but response had no collection id: %s",
+                    res_data,
+                )
+                return jsonify(
+                    {
+                        "error": (
+                            "Guest collection was created but Globus did not "
+                            "return its id. Please refresh and select it from "
+                            "your existing guest collections."
+                        )
+                    }
+                ), 502
             current_app.logger.info("Successfully created GC: %s", new_gc_id)
-            return jsonify({
-                "status": "success",
-                "guest_collection_id": new_gc_id,
-            }), 201
+            return jsonify(
+                {
+                    "status": "success",
+                    "guest_collection_id": new_gc_id,
+                }
+            ), 201
 
         error_details = _globus_response_details(response)
         current_app.logger.error(
@@ -583,9 +764,7 @@ class GlobusGuestCollectionCreate(View):
         elif "detail" in error_details:
             error_message = error_details["detail"]
         elif error_details.get("errors"):
-            error_message = error_details["errors"][0].get(
-                "detail", error_message
-            )
+            error_message = error_details["errors"][0].get("detail", error_message)
 
         raise GlobusClientError(
             response.status_code,

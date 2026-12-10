@@ -19,7 +19,6 @@ const GuestCollectionSelector = ({
   matchedCollections,
   selectedGuestCollection,
   setEditingStep,
-  showAll = true,
   showHeading = true,
   updateGlobusState,
 }) => {

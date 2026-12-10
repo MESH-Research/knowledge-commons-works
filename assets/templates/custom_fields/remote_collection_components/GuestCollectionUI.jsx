@@ -47,6 +47,7 @@ const GuestCollectionUI = ({
   setActiveTab,
   setBucketName,
   setEditingStep,
+  setHasToken,
   setIsPublic,
   setSearchQuery,
   setSelectedFolder,
@@ -169,6 +170,7 @@ const GuestCollectionUI = ({
                       setActiveTab,
                       setBucketName,
                       setEditingStep,
+                      setHasToken,
                       setIsPublic,
                       setSearchQuery,
                       setSelectedFolder,
@@ -187,9 +189,11 @@ const GuestCollectionUI = ({
                       setBucketName,
                       selectedMappedCollection,
                       fetchRootFiles,
+                      setHasToken,
                       setSelectedFolder,
                       setActiveTab,
                       updateGlobusState,
+                      subfolderCreation: currentEndpoint?.subfolder_creation,
                     }}
                   />
                 )}

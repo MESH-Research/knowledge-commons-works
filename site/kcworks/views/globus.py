@@ -20,6 +20,7 @@ from kcworks.services.remote_data_collections.errors import (
 )
 from kcworks.views.remote_data_collections.globus_callback import GlobusCallback
 from kcworks.views.remote_data_collections.globus_endpoints import (
+    GlobusEndpointDetail,
     GlobusEndpointInfo,
     GlobusFolderLS,
     GlobusGuestCollectionCheck,
@@ -243,6 +244,12 @@ def create_api_blueprint(app):
         )
 
         blueprint.add_url_rule(
+            "/globus/endpoint/<string:endpoint_id>",
+            view_func=GlobusEndpointDetail.as_view("globus_endpoint_detail"),
+            methods=["GET"],
+        )
+
+        blueprint.add_url_rule(
             "/globus/provision",
             view_func=GlobusGuestCollectionProvision.as_view(
                 "globus_guest_collection_provision"
@@ -272,22 +279,16 @@ def create_api_blueprint(app):
         blueprint.register_error_handler(
             GlobusAuthFailedError, handle_globus_auth_failed
         )
-        blueprint.register_error_handler(
-            GlobusForbiddenError, handle_globus_forbidden
-        )
+        blueprint.register_error_handler(GlobusForbiddenError, handle_globus_forbidden)
         blueprint.register_error_handler(
             GlobusRequestFailedError, handle_globus_request_failed
         )
-        blueprint.register_error_handler(
-            GlobusClientError, handle_globus_client_error
-        )
+        blueprint.register_error_handler(GlobusClientError, handle_globus_client_error)
         blueprint.register_error_handler(ProviderError, handle_provider_error)
         blueprint.register_error_handler(Forbidden, handle_kcworks_forbidden)
         blueprint.register_error_handler(
             PermissionDeniedError, handle_kcworks_forbidden
         )
-        blueprint.register_error_handler(
-            MethodNotAllowed, handle_method_not_allowed
-        )
+        blueprint.register_error_handler(MethodNotAllowed, handle_method_not_allowed)
 
     return blueprint
