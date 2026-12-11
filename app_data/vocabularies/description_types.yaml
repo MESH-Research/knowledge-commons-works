@@ -4,6 +4,12 @@
   title:
     en: Abstract
     de: Abstract
+- id: acknowledgements
+  props:
+    datacite: Other
+  title:
+    en: Acknowwledgements
+    de: Anerkennungen
 - id: methods
   props:
     datacite: Methods

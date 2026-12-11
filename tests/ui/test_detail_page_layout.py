@@ -30,6 +30,10 @@ def test_detail_display_family_for_known_types():
         detail_display_family_for("instructionalResource-syllabus")
         == "instructional"
     )
+    assert detail_display_family_for("audiovisual-podcastEpisode") == "audiovisual"
+    assert (
+        detail_display_family_for("presentation-conferencePaper") == "presentation"
+    )
 
 
 def test_detail_display_family_for_unknown_and_missing():
@@ -68,6 +72,8 @@ def test_phase_b_family_sidebar_rules():
     book = _SIDEBAR_DETAILS_BY_FAMILY["book"]
     thesis = _SIDEBAR_DETAILS_BY_FAMILY["thesis"]
     instructional = _SIDEBAR_DETAILS_BY_FAMILY["instructional"]
+    audiovisual = _SIDEBAR_DETAILS_BY_FAMILY["audiovisual"]
+    presentation = _SIDEBAR_DETAILS_BY_FAMILY["presentation"]
     default = _SIDEBAR_DETAILS_BY_FAMILY["default"]
 
     # journal: Published in; imprint Place/ISBN not in sidebar
@@ -101,6 +107,8 @@ def test_phase_b_family_sidebar_rules():
     assert "Place" not in thesis
     assert "ISBN" not in thesis
     assert "Awarding university" in thesis
+    assert "Awarding department" in thesis
+    assert "Department" not in thesis
 
     # instructional: combined Course; optional Published in; Place/ISBN allowed
     assert instructional[0] == "Course"
@@ -109,12 +117,26 @@ def test_phase_b_family_sidebar_rules():
     assert "Place" in instructional
     assert "ISBN" in instructional
 
+    # audiovisual: duration instead of sizes; no imprint container / Place / ISBN
+    assert "Duration" in audiovisual
+    assert "Sizes" not in audiovisual
+    assert "Published in" not in audiovisual
+    assert "Place" not in audiovisual
+    assert "ISBN" not in audiovisual
+
+    # presentation / conference paper: event rows, no department
+    assert "Conference" in presentation
+    assert "Department" not in presentation
+    assert "Awarding department" not in presentation
+
     # default: dense fallback lists container slots (values stay empty for
-    # unknown types); ISBN allowed, Place omitted
+    # unknown types); ISBN allowed, Place omitted; non-thesis Department label
     assert "Published in" in default
     assert "In proceedings" in default
     assert "ISBN" in default
     assert "Place" not in default
+    assert "Department" in default
+    assert "Awarding department" not in default
 
 
 def test_sidebar_instructional_order():
@@ -152,6 +174,11 @@ def test_details_publication_keeps_full_baseline_membership():
             assert "Course" not in names  # combined line is sidebar-only
             assert "Source repository" in names
             assert "Source code repository" not in names
+        elif family == "audiovisual":
+            assert names == (baseline - {"Sizes"})
+            assert "Duration" in names
+            assert "Sizes" not in names
+            assert fields[0] == "Published in"
         else:
             assert names == baseline
             assert fields[0] == "Published in"
@@ -167,6 +194,7 @@ def test_instructional_details_panels_move_course_fields():
     }
     publication = panels["Publication"]["subsections"]
     thesis = panels["Thesis/Dissertation details"]["subsections"]
+    discipline = panels["Discipline details"]["subsections"]
     project = panels["Project details"]["subsections"]
 
     assert publication.index("Course title") < publication.index("Additional titles")
@@ -177,9 +205,46 @@ def test_instructional_details_panels_move_course_fields():
     assert "Awarding department" not in thesis
     assert "Discipline" not in thesis
     assert thesis == []
+    assert discipline == []
     assert "Sponsoring institution" not in project
     assert "Project or publication website" not in project
     assert project == ["Project title"]
+
+
+def test_thesis_keeps_discipline_in_thesis_panel():
+    """Thesis family keeps discipline under Thesis/Dissertation details."""
+    from kcworks.config.detail_page_layout import _DETAILS_TAB_BY_FAMILY
+
+    panels = {
+        str(panel["section"]): panel for panel in _DETAILS_TAB_BY_FAMILY["thesis"]
+    }
+    thesis = panels["Thesis/Dissertation details"]["subsections"]
+    discipline = panels["Discipline details"]["subsections"]
+
+    assert thesis == [
+        "Awarding university",
+        "Awarding department",
+        "Thesis type",
+        "Submission date",
+        "Defense date",
+        "Discipline",
+    ]
+    assert discipline == []
+
+
+def test_non_thesis_uses_discipline_details_panel():
+    """Non-thesis families put kcr discipline fields under Discipline details."""
+    from kcworks.config.detail_page_layout import _DETAILS_TAB_BY_FAMILY
+
+    for family in ("journal", "book", "book_section", "proceedings_paper", "default"):
+        panels = {
+            str(panel["section"]): panel for panel in _DETAILS_TAB_BY_FAMILY[family]
+        }
+        assert panels["Thesis/Dissertation details"]["subsections"] == []
+        assert panels["Discipline details"]["subsections"] == [
+            "Discipline",
+            "Department",
+        ]
 
 
 def test_journal_publication_puts_issn_near_publisher():

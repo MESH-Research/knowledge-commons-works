@@ -216,6 +216,9 @@ Beyond these InvenioRDM fields, KCWorks adds a number of custom metadata fields 
 
 Note that KCWorks employs the FAST controlled vocabulary (https://www.oclc.org/research/areas/data-science/fast.html) for the `subjects` field, complemented by the Homosaurus vocabulary (https://homosaurus.org/).
 
+See the {ref}`FAST <vocab-fast>` and {ref}`Homosaurus <vocab-homosaurus>`
+vocabulary descriptions in the metadata reference.
+
 The FAST vocabulary is divided into a number of sub-vocabularies called "facets", allowing more efficient searching and less ambiguity in the subject headings. FAST subjects in the `metadata.subjects` array must include the complete WorldCat url for the subject heading, the standard human-readable label, and a `scheme` including "FAST" followed by a hyphen and the FAST facet name in lowercase: i.e., one of
 - "FAST-topical"
 - "FAST-geographic"
@@ -364,14 +367,13 @@ Example:
 
 Type: `string`
 
-This field stores the educational degree (e.g., PhD, DPhil, MA, etc.) associated with the KCWorks record. It is intended primarily for use with theses and dissertations.
+**Deprecated.** This field stored the educational degree (e.g., PhD, DPhil, MA,
+etc.) for theses and dissertations. It is not part of the current deposit form.
+For new data, use `thesis:thesis.type`.
 
-Example:
-```json
-{
-    "kcr:degree": "PhD"
-}
-```
+Existing values still appear as the thesis type on the record detail page when
+`thesis:thesis.type` is empty, and they are still searchable through the
+`degree` alias.
 
 #### kcr:discipline
 
@@ -379,7 +381,8 @@ Type: `string`
 
 This field stores the academic discipline associated with the KCWorks record. It is intended primarily for use with theses, dissertations, and other educational artifacts. It is not intended as a general-purpose field for describing the subject matter of the KCWorks record. For that, you should use the `metadata.subjects` and `kcr:user_defined_tags` fields.
 
-This field is intended to complement the `thesis:university` and `kcr:institution_department` fields.
+This field is intended to complement the `thesis:thesis.university` and
+`kcr:institution_department` fields.
 
 This field is not constrained by any controlled vocabulary.
 
@@ -408,6 +411,11 @@ Example:
 Type: `string`
 
 This field stores the name of the organization associated with the meeting or conference associated with the KCWorks record. It is intended primarily for use with conference papers, presentations, proceedings, etc.
+
+This field is separate from `kcr:sponsoring_institution`, which may name the
+institution hosting the event, and from `thesis:thesis.university`, which
+applies only to theses. See the `kcr:sponsoring_institution` section for the
+distinction.
 
 Example:
 ```json
@@ -450,7 +458,23 @@ Type: `string`
 
 This field stores the name of the institution that sponsored the KCWorks record. One intended use is for unpublished materials such white papers that were sponsored or commissioned by an institution. The field may also be used for the institution hosting a conference or workshop associated with the KCWorks record (as distinct from the organization that sponsored the event).
 
-Note that this field is not intended for the degree-granting institution associated with a thesis or dissertation. That institution's title should be stored in the `thesis:university` field.
+Note that this field is not intended for the degree-granting institution
+associated with a thesis or dissertation. That institution's title should be
+stored in the `thesis:thesis.university` field.
+
+**Relation to other organization fields:**
+
+- `thesis:thesis.university` is the degree-granting institution for a thesis or
+  dissertation. Use it for that institution, not this field.
+- `kcr:meeting_organization` names the organization that convenes or sponsors a
+  meeting or conference. This field may name the institution hosting the event,
+  as described above.
+- On thesis deposit forms, this field is labeled "Research centre or lab." A
+  thesis can therefore have both a university (`thesis:thesis.university`) and a
+  research centre or lab (this field).
+- The label differs by context. Project records show "Sponsoring institution" on
+  the detail page, and course records show "Institution." Thesis record detail
+  pages do not display this field.
 
 Example:
 ```json
@@ -489,7 +513,9 @@ Example:
 
 Type: `string`
 
-This field stores the institutional department in which a thesis, dissertation, or other educational artifact was produced. It is intended to complement the `thesis:university` field, which stores the degree-granting institution.
+This field stores the institutional department in which a thesis, dissertation,
+or other educational artifact was produced. It is intended to complement the
+`thesis:thesis.university` field, which stores the degree-granting institution.
 
 Example:
 ```json
@@ -500,18 +526,21 @@ Example:
 
 #### kcr:book_series
 
-Type: `Object[string, string]`
+Type: `Array[Object[string, string]]`
 
-This field stores the title of a series that contains the KCWorks record, along with the optional volume number of the work within the series.
-
+This field stores the series that contain the KCWorks record, along with the
+optional volume number of the work within each series. Each entry has the keys
+`series_title` and `series_volume`.
 
 Example:
 ```json
 {
-    "kcr:book_series": {
-        "series_title": "The Complete Works of Jane Austen",
-        "series_volume": "Volume 1"
-    }
+    "kcr:book_series": [
+        {
+            "series_title": "The Complete Works of Jane Austen",
+            "series_volume": "Volume 1"
+        }
+    ]
 }
 ```
 
@@ -602,7 +631,10 @@ Example:
 
 Type: `string`
 
-This field is used to store the relative path the the file for a legacy CORE record. It was not used during migration and is only preserved for historical purposes. It should not be used for new data.
+This field is used to store the complete file path to the deposited file on the
+original Humanities Commons server for a legacy CORE record. It was not used
+during migration and is only preserved for historical purposes. It should not be
+used for new data.
 
 Example:
 ```json

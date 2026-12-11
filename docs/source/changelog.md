@@ -3,6 +3,122 @@
 
 # Changes
 
+## 1.12.1 (2026-12-11)
+
+- **Stats dashboards**: Ensure memory limit short circuit during index migration
+  is handled gracefully.
+- **Testing**:
+  - Re-add ty running to local container testing.
+  - Sanitize host test running script's report output so that env values can't
+    be printed to stdout and quote characters don't cause crashes.
+  - Ruff formatting fixes, ty type checking fixes, and one test setup fix.
+
+## 1.12.0 (2026-12-11)
+
+- **Stats dashboards**:
+  - Make dashboards pick up community theme colours.
+  - Improve background refresh of stats data. Make it more frequent and ensure
+    it's displayed immediately in the UI. Also add refresh error handling and a
+    short refresh call mulligan cooldown.
+- **Record importer**: Fix dropping of certain fields when updating existing
+  records.
+- **Detail page**: Update default display family to include 'published in'
+  strings where appropriate titles exist on the record.
+- **Security**: Replace vulnerable orjson dependency with meteorjson fork.
+
+## 1.11.1 (2026-12-10)
+
+- **Search results**: Switch items to use centrally generated composite
+  "published-in" lines.
+- **Detail page**: Add central utilities for generating composite publication.
+- **Deposit form**: Improve form-feedback spinner position & colour.
+- **Security**: Update nginx, lxml-html-clean, and filelock with security
+  updates.
+- **Testing**: Fix test regression in user-data suite.
+
+## 1.11.0 (2026-12-09)
+
+- **Updates to collection UI**
+  - **Stats dashboards**: Let community dashboard colours respond to community
+    themes.
+  - **New header styles**: Add styles and config controls for alternate detail
+    page header styles.
+  - Also includes some refactoring of community theme css template to use custom
+    variables.
+- **Other changes**
+  - **CLI**: Add single-field updates to user-data CLI.
+  - **Detail page**: Hide publisher in details when unknown or unspecified
+  - **Chore**: remove vestigial override components
+
+## 1.10.3 (2026-12-08)
+
+- **Contributor links**: Update creator/contributor links on detail page and in
+  search result items to use aliases that trigger a best-effort lookup of a KC
+  user as the basis of the search.
+- **User data CLI**:
+  - Add KC username-based sync/create to update command
+  - Filter out deleted records from display name backfill command
+- **Upload file limits**:
+  - Add operator documentation for file upload limits.
+  - Update file limit config variables to use new variable names.
+
+## 1.10.2 (2026-12-07)
+
+- Detail page
+  - Resource type families:
+    - New "audiovisual" display family for which sidebar and details tab show
+      Duration instead of Sizes;
+    - deposit form labels metadata.sizes as "Duration" for these types.
+  - Discipline details panel: New non-thesis "Discipline details" accordion
+    panel showing Discipline + Department (kcr:institution_department). Thesis
+    keeps these under Thesis/Dissertation details.
+  - File Preview:
+    - Auto-size iframe height for image previews by measuring the loaded image
+      content. Expand iframe on audio preview errors so Video.js error messages
+      are readable.
+    - Video preview: on Video.js failure, replace stock error with short
+      message + Download
+  - Creatibutors:
+    - Email identifier links no longer include "profile" in their
+      aria-label/title.
+    - Cleaned up styles/layout of byline items.
+  - Publishing details:
+    - New "Department" panel (kcr:institution_department) for non-thesis
+      records.
+    - Improved duration/sizes detection.
+    - Fixed truthiness guards on .filter() → .some() for identifiers.
+    - Render kcr:book_series (title/volume) in publication details
+  - Sidebar details: Show attached heading and update its layout
+  - Sidebarr subjects: Show section when only kcr:user_defined_tags (no schemed
+    subjects)
+  - Roles: Added curator to creator/contributor roles (73 total).
+  - CSS: Added .preview-media-error override for flac iframe; added pt-0 to
+    details list; added webp to image iframe styles.
+- Creator/contributor roles: add new curator role to creatibutor role
+  vocabularies
+- Security policy: Update media-src and frame-src in CSP to support previews.
+- SSO: exclude detail page previewer requests from SSO checks.
+
+## 1.10.1 (2026-12-04)
+
+- **Documentation**: Major overhaul of documentation on metadata schema,
+  identifiers and vocabularies. Includes cleanup and removal of deprecated id
+  schemes.
+
+## 1.10.0 (2026-12-03)
+
+- **User avatar images**: Adds display of user avatar images drawn from KC
+  Profiles. This includes:
+  - update to user profile schema to add an avatar_url field;
+  - updates to invenio-remote-user-data-kcworks package to ingest the avatar
+    URLs along with regular user data updates from KC Profiles;
+  - override of the default invenio-app-rdm user avatar api endpoint to (a)
+    redirect to the Profiles avatar URL if one is available, otherwise (b) fall
+    back to the InvenioRDM generated SVG image;
+  - modifications to the user dashboard header template to display avatars
+    properly;
+  - automated tests of the new components and functionality.
+
 ## 1.9.3 (2026-12-03)
 
 - **Record importer bug fixes**

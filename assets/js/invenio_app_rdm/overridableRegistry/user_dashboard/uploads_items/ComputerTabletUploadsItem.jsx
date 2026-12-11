@@ -19,9 +19,9 @@ import PropTypes from "prop-types";
 import _truncate from "lodash/truncate";
 import _get from "lodash/get";
 import { Button, Grid, Icon, Item, Label } from "semantic-ui-react";
-import { SearchItemCreators } from "@js/invenio_app_rdm/utils";
 import { CompactStats } from "../../search/records_list_item_components/CompactStats";
 import { DisplayPartOfCommunities } from "../../search/records_list_item_components/DisplayPartOfCommunities";
+import { SearchItemCreators } from "../../search/records_list_item_components/SearchItemCreators";
 
 i18next.options.interpolation.escapeValue = false;
 
@@ -39,7 +39,7 @@ const ComputerTabletUploadsItem = ({ result, editRecord, statuses, access, uiMet
     versions,
     isPublished,
     viewLink,
-    publishingInformation,
+    publishedInLine,
     filters,
     allVersionsVisible,
     numOtherVersions,
@@ -115,12 +115,12 @@ const ComputerTabletUploadsItem = ({ result, editRecord, statuses, access, uiMet
                 {accessStatusIcon && <Icon name={accessStatusIcon} />}
                 {accessStatus}
               </Label>
-              {/* {createdDate && publishingInformation && " | "} */}
             </p>
 
-            {publishingInformation && (
+            {publishedInLine && (
               <p>
-                {i18next.t("Published in:")} {publishingInformation}
+                {i18next.t(publishedInLine.label)}:{" "}
+                <span dangerouslySetInnerHTML={{ __html: publishedInLine.html }} />
               </p>
             )}
 

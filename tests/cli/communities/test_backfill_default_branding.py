@@ -39,6 +39,7 @@ THEME_KEYS = (
     "mainHeaderBackgroundColor",
     "mainHeaderUseLogo",
     "mainHeaderUseGradient",
+    "mainHeaderBottomStyle",
 )
 
 GENERIC_THEME_KEYS = (
@@ -50,6 +51,7 @@ GENERIC_THEME_KEYS = (
     "mainHeaderBackgroundColor",
     "mainHeaderUseLogo",
     "mainHeaderUseGradient",
+    "mainHeaderBottomStyle",
 )
 
 

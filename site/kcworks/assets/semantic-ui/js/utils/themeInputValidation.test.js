@@ -1,10 +1,12 @@
 import {
   HEX_COLOR_PATTERN,
+  MAIN_HEADER_BOTTOM_STYLES,
   isOptionalBoolean,
   isOptionalFontFamily,
   isOptionalFontSize,
   isOptionalFontWeight,
   isOptionalHexColor,
+  isOptionalMainHeaderBottomStyle,
 } from "@js/kcworks/utils/themeInputValidation";
 
 describe("themeInputValidation", () => {
@@ -69,6 +71,21 @@ describe("themeInputValidation", () => {
 
     it("rejects non-booleans", () => {
       expect(isOptionalBoolean("true")).toBe(false);
+    });
+  });
+
+  describe("isOptionalMainHeaderBottomStyle", () => {
+    it("accepts empty values and known styles", () => {
+      expect(isOptionalMainHeaderBottomStyle("")).toBe(true);
+      expect(isOptionalMainHeaderBottomStyle(null)).toBe(true);
+      for (const style of MAIN_HEADER_BOTTOM_STYLES) {
+        expect(isOptionalMainHeaderBottomStyle(style)).toBe(true);
+      }
+    });
+
+    it("rejects unknown styles", () => {
+      expect(isOptionalMainHeaderBottomStyle("fade")).toBe(false);
+      expect(isOptionalMainHeaderBottomStyle(1)).toBe(false);
     });
   });
 

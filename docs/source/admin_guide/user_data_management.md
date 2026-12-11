@@ -323,8 +323,35 @@ invenio user-data users update user@example.org --by-email
 ```
 
 You can update several users in one invocation by listing multiple ids. ID
-ranges are also accepted (for example `100-110`). The command prints a per-user
-result and a summary when it finishes.
+ranges are also accepted for local user ids (for example `100-110`). The
+command prints a per-user result and a summary when it finishes.
+
+`--by-username` takes a KC username. KCWorks refreshes the local account for
+that username from Profiles. If no KCWorks account exists yet, the command
+creates one from the Profiles record, including for members who have not linked
+an OAuth login. If Profiles has no such member, that username is reported as
+not found. Numeric user ids and `--by-email` still require an existing local
+account.
+
+With no ids, the command walks every local account that has a remote
+`UserIdentity` and re-pulls from Profiles. Sync attempts are paced with
+`--rate-per-second` (default `2`, same idea as
+`users ingest-profiles-dump`; use `0` for no delay). `--limit` caps how many
+Profiles sync attempts run.
+
+To refresh only when a single profile field needs work:
+
+```shell
+# Full sync for each user, but only write when avatar_url differs
+invenio user-data users update --only-field avatar_url --rate-per-second 2
+
+# Same, but skip the Profiles fetch when local avatar_url is already set
+invenio user-data users update --only-field avatar_url --only-if-empty \
+  --rate-per-second 2 --limit 100
+```
+
+`--only-if-empty` requires `--only-field`. When the gated field differs, KCWorks
+still applies the normal full profile + group sync (not a single-key write).
 
 CLI reference:
 [`invenio user-data users update`](../reference/cli_commands.md#invenio-user-data-users-update).
