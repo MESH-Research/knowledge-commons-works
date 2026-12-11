@@ -3,6 +3,16 @@
 
 # Changes
 
+## 1.12.1 (2026-12-11)
+
+- **Stats dashboards**: Ensure memory limit short circuit during index migration
+  is handled gracefully.
+- **Testing**:
+  - Re-add ty running to local container testing.
+  - Sanitize host test running script's report output so that env values can't
+    be printed to stdout and quote characters don't cause crashes.
+  - Ruff formatting fixes, ty type checking fixes, and one test setup fix.
+
 ## 1.12.0 (2026-12-11)
 
 - **Stats dashboards**:
