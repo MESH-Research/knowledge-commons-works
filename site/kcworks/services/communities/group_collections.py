@@ -11,13 +11,14 @@ from flask import Flask
 from invenio_access.permissions import system_identity
 from invenio_accounts.proxies import current_datastore as accounts_datastore
 from invenio_communities.proxies import current_communities
+from invenio_search.proxies import current_search_client
+from invenio_search.utils import prefix_index
+from opensearchpy.helpers.search import Search
+
 from invenio_group_collections_kcworks.utils import (
     get_configured_remote_group_role_labels,
     map_remote_roles_to_permissions,
 )
-from invenio_search.proxies import current_search_client
-from invenio_search.utils import prefix_index
-from opensearchpy.helpers.search import Search
 
 
 @dataclass

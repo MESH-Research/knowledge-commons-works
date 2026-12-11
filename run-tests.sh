@@ -173,7 +173,25 @@ function check_docker_compose_running() {
 
 function start_docker_services() {
   echo "Starting docker-services-cli services..."
-  eval "$(uv run "${env_file_args[@]+"${env_file_args[@]}"}" docker-services-cli --filepath .venv/lib/python3.12/site-packages/docker_services_cli/docker-services.yml up --db ${DB:-postgresql} --cache ${CACHE:-redis} --search opensearch --mq ${MQ:-rabbitmq} --env)"
+  # docker-services-cli --env wraps progress in a `: '` … `'` shell comment.
+  # Progress text with a quote breaks `eval` of the full blob; only apply
+  # `export` lines (same vars the comment trick was meant to expose).
+  local up_env exports
+  if ! up_env="$(
+    uv run "${env_file_args[@]+"${env_file_args[@]}"}" docker-services-cli \
+      --filepath .venv/lib/python3.12/site-packages/docker_services_cli/docker-services.yml \
+      up --db "${DB:-postgresql}" --cache "${CACHE:-redis}" --search opensearch \
+      --mq "${MQ:-rabbitmq}" --env
+  )"; then
+    echo "Error: docker-services-cli up failed." >&2
+    exit 1
+  fi
+  exports="$(printf '%s\n' "${up_env}" | grep -E '^export ' || true)"
+  if [[ -z "${exports}" ]]; then
+    echo "Error: docker-services-cli --env produced no export lines." >&2
+    exit 1
+  fi
+  eval "${exports}"
 }
 
 # ── test-runner (local container) helpers ─────────────────────────────────
@@ -623,6 +641,7 @@ else
   else
     echo "Translations/docs will run inside the test-runner container"
   fi
+  echo "ty check site/ will run inside the test-runner before pytest"
   if [[ ${run_js} -eq 1 ]]; then
     echo "JS suites will run inside the test-runner before pytest (-J)"
   fi
