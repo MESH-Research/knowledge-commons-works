@@ -4,7 +4,7 @@ requires = ["babel>2.8", "setuptools>=83", "wheel"]
 
 [project]
 name = "kcworks"
-version = "1.11.0"
+version = "1.12.0"
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
 authors = [{ name = "Mesh Research", email = "scottia4@msu.edu" }]
@@ -189,6 +189,9 @@ package-data.kcworks = [
 ]
 
 [tool.uv]
+# Keep vulnerable upstream orjson out of the resolve; meteorjson[orjson]
+# provides an import hook for third-party `import orjson` callers.
+exclude-dependencies = ["orjson"]
 sources.invenio-communities = { path = "./site/kcworks/dependencies/invenio-communities", editable = true }
 sources.invenio-group-collections-kcworks = { path = "./site/kcworks/dependencies/invenio-group-collections-kcworks", editable = true }
 sources.invenio-modular-deposit-form = { path = "./site/kcworks/dependencies/invenio-modular-deposit-form", editable = true }
@@ -391,7 +394,7 @@ run.omit = [
 ]
 
 [tool.bumpversion]
-current_version = "1.11.0"
+current_version = "1.12.0"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"

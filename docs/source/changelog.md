@@ -3,13 +3,18 @@
 
 # Changes
 
-## Unreleased
+## 1.12.0 (2026-12-11)
 
+- **Stats dashboards**:
+  - Make dashboards pick up community theme colours.
+  - Improve background refresh of stats data. Make it more frequent and ensure
+    it's displayed immediately in the UI. Also add refresh error handling and a
+    short refresh call mulligan cooldown.
+- **Record importer**: Fix dropping of certain fields when updating existing
+  records.
 - **Detail page**: Update default display family to include 'published in'
   strings where appropriate titles exist on the record.
-- **Stats dashboards**:
-  - Make dashboards pick up community theme colours
-  - Improve background refresh of stats data
+- **Security**: Replace vulnerable orjson dependency with meteorjson fork.
 
 ## 1.11.1 (2026-12-10)
 
