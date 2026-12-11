@@ -7,6 +7,9 @@
 
 - **Detail page**: Update default display family to include 'published in'
   strings where appropriate titles exist on the record.
+- **Stats dashboards**:
+  - Make dashboards pick up community theme colours
+  - Improve background refresh of stats data
 
 ## 1.11.1 (2026-12-10)
 
