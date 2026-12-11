@@ -3,6 +3,11 @@
 
 # Changes
 
+## Unreleased
+
+- **Detail page**: Update default display family to include 'published in'
+  strings where appropriate titles exist on the record.
+
 ## 1.11.1 (2026-12-10)
 
 - **Search results**: Switch items to use centrally generated composite

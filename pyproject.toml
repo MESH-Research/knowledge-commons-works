@@ -241,9 +241,10 @@ lint.per-file-ignores."__init__.py" = ["D104", "E402", "F401"]
 lint.per-file-ignores."tests/api/test_stats.py" = ["C416"]
 # Ensure consistent import sorting - explicitly declare tests as first-party
 lint.isort.known-first-party = [
-  "invenio_stats_dashboard",
+  "invenio_group_collections_kcworks",
   "invenio_record_importer_kcworks",
   "invenio_remote_user_data_kcworks",
+  "invenio_stats_dashboard",
   "kcworks_import_client",
   "tests",
 ]
