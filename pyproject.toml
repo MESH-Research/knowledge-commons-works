@@ -4,7 +4,7 @@ requires = ["babel>2.8", "setuptools>=83", "wheel"]
 
 [project]
 name = "kcworks"
-version = "1.11.0"
+version = "1.12.0"
 license = "MIT"
 license-files = ["LICEN[CS]E*"]
 authors = [{ name = "Mesh Research", email = "scottia4@msu.edu" }]
@@ -22,7 +22,7 @@ dependencies = [
   "certifi>=2026.10.19",
   "cryptography>=49",
   "dnspython>=2.9.2",
-  "filelock>=4.2.12",
+  "filelock>=4.4.2",
   "fsspec>=2026.6",
   "invenio-app-rdm[opensearch2,s3]~=13.0.0",
   "invenio-communities>=19,<20",
@@ -41,7 +41,7 @@ dependencies = [
   "invenio-vocabularies>=8,<9",
   "langdetect",
   "lxml>=6.1.3",
-  "lxml-html-clean>=0.4.5",
+  "lxml-html-clean>=0.4.7",
   "maxminddb>=3.3",
   "mistune>=3.3",
   "msgpack>=1.2.3",
@@ -189,6 +189,9 @@ package-data.kcworks = [
 ]
 
 [tool.uv]
+# Keep vulnerable upstream orjson out of the resolve; meteorjson[orjson]
+# provides an import hook for third-party `import orjson` callers.
+exclude-dependencies = ["orjson"]
 sources.invenio-communities = { path = "./site/kcworks/dependencies/invenio-communities", editable = true }
 sources.invenio-group-collections-kcworks = { path = "./site/kcworks/dependencies/invenio-group-collections-kcworks", editable = true }
 sources.invenio-modular-deposit-form = { path = "./site/kcworks/dependencies/invenio-modular-deposit-form", editable = true }
@@ -241,9 +244,10 @@ lint.per-file-ignores."__init__.py" = ["D104", "E402", "F401"]
 lint.per-file-ignores."tests/api/test_stats.py" = ["C416"]
 # Ensure consistent import sorting - explicitly declare tests as first-party
 lint.isort.known-first-party = [
-  "invenio_stats_dashboard",
+  "invenio_group_collections_kcworks",
   "invenio_record_importer_kcworks",
   "invenio_remote_user_data_kcworks",
+  "invenio_stats_dashboard",
   "kcworks_import_client",
   "tests",
 ]
@@ -390,7 +394,7 @@ run.omit = [
 ]
 
 [tool.bumpversion]
-current_version = "1.11.0"
+current_version = "1.12.0"
 parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
 serialize = ["{major}.{minor}.{patch}"]
 search = "{current_version}"

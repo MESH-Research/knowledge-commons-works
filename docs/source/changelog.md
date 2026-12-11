@@ -3,6 +3,29 @@
 
 # Changes
 
+## 1.12.0 (2026-12-11)
+
+- **Stats dashboards**:
+  - Make dashboards pick up community theme colours.
+  - Improve background refresh of stats data. Make it more frequent and ensure
+    it's displayed immediately in the UI. Also add refresh error handling and a
+    short refresh call mulligan cooldown.
+- **Record importer**: Fix dropping of certain fields when updating existing
+  records.
+- **Detail page**: Update default display family to include 'published in'
+  strings where appropriate titles exist on the record.
+- **Security**: Replace vulnerable orjson dependency with meteorjson fork.
+
+## 1.11.1 (2026-12-10)
+
+- **Search results**: Switch items to use centrally generated composite
+  "published-in" lines.
+- **Detail page**: Add central utilities for generating composite publication.
+- **Deposit form**: Improve form-feedback spinner position & colour.
+- **Security**: Update nginx, lxml-html-clean, and filelock with security
+  updates.
+- **Testing**: Fix test regression in user-data suite.
+
 ## 1.11.0 (2026-12-09)
 
 - **Updates to collection UI**

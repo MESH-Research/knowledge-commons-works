@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-12-08 21:48+0000\n"
+"POT-Creation-Date: 2026-12-10 00:29+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2391,69 +2391,69 @@ msgstr ""
 msgid "Must be a hex color (#RGB or #RRGGBB)."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:263
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:267
 #, python-format
 msgid "Unknown font keys: %(keys)s"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:269
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:273
 msgid "font.family must be a string."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:272
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:276
 msgid "font.family is too long."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:274
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:278
 #, python-brace-format
 msgid "font.family must not contain ; { } or \\."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:276
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:280
 msgid "font.family has invalid characters."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:283
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:287
 msgid "font.weight must be 100–900 in steps of 100."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:290
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:294
 msgid "font.weight must be normal, bold, bolder, lighter, or 100–900."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:295
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:299
 msgid "font.weight must be a string or integer."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:300
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:304
 msgid "font.size must be a string."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:303
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:307
 msgid "font.size is too long."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:306
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:310
 msgid "font.size must be a length (em, rem, px, or %)."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:347
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:351
 msgid "The identifier should contain only letters, numbers, or dashes."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:440
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:444
 msgid "start date"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:441
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:445
 msgid "Accepted format: YYYY-MM-DD hh:mm"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:453
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:457
 msgid "Deleted community"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:454
+#: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/schema.py:458
 msgid "The community was deleted."
 msgstr ""
 
