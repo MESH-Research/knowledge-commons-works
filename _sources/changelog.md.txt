@@ -3,6 +3,13 @@
 
 # Changes
 
+## 1.12.2 (2026-12-14)
+
+- **Collection theming**: Fix non-functional header theming controls on staging.
+  Add missing community theme schema update to invenio-communities fork.
+- **Importer**: Fix uwsgi timeouts during long-running imports by raising
+  harakiri limits for just the import route.
+
 ## 1.12.1 (2026-12-11)
 
 - **Stats dashboards**: Ensure memory limit short circuit during index migration
