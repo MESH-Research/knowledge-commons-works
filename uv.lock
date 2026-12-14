@@ -3569,7 +3569,7 @@ wheels = [
 
 [[package]]
 name = "invenio-stats-dashboard"
-version = "0.10.0"
+version = "0.10.1"
 source = { editable = "site/kcworks/dependencies/invenio-stats-dashboard" }
 dependencies = [
     { name = "arrow" },
@@ -4126,7 +4126,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "kcworks"
-version = "1.12.0"
+version = "1.12.1"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },

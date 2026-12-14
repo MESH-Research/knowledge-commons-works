@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Wrapper for test-runner: load env files + Compose runtime secrets, then
-# optional Jest (``pnpm test``) and/or pytest.
+# optional Jest (`pnpm test`), ty, and/or pytest.
 #
-# Pytest uses the image venv directly (``.venv/bin/python -m pytest``), not
-# ``uv run``, so host editable mounts cannot trigger a reinstall every start.
-# New Python deps still require rebuilding the test-runner image (``-B``).
+# Pytest uses the image venv directly (`.venv/bin/python -m pytest`), not
+# `uv run`, so host editable mounts cannot trigger a reinstall every start.
+# New Python deps still require rebuilding the test-runner image (`-B`).
+# `ty check site/` runs from the same image venv before pytest (restored
+# after the local path moved into this container and left ty only on CI).
 #
 # Env file order (later file overrides earlier for shared keys; already-set
-# shell variables win — same as former ``uv run --env-file``):
+# shell variables win — same as former `uv run --env-file`):
 #   1. tests/.env — developer non-secret defaults (from the ./tests bind mount)
 #   2. .env.test_connections — DB/broker/search/redis hosts for this container
 #   3. /run/secrets/aws_secrets — mail-related keys (Compose service secret;
@@ -142,7 +144,7 @@ if [[ ! -x "$VENV_PY" ]]; then
 fi
 
 # Load dotenv files without overriding already-exported connection hosts.
-# Emits ``export KEY=...`` lines; never prints secret values.
+# Emits `export KEY=...` lines; never prints secret values.
 dotenv_files=()
 if [[ -f "$TESTS_ENV_FILE" && -r "$TESTS_ENV_FILE" ]]; then
   echo "test-runner loading env file ${TESTS_ENV_FILE}" >&2
@@ -207,4 +209,13 @@ PY
 )"
 
 echo "test-runner using image venv ${VENV_PY} (no uv sync)" >&2
+
+TY_BIN="/opt/invenio/src/.venv/bin/ty"
+if [[ ! -x "$TY_BIN" ]]; then
+  echo "Error: ty not found in image venv at ${TY_BIN}" >&2
+  exit 1
+fi
+echo "test-runner: running ty on the site directory" >&2
+"$TY_BIN" check site/
+
 exec "$VENV_PY" -m pytest --color=yes "$@"

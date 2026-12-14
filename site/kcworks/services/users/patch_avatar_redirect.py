@@ -16,6 +16,7 @@ bind the view. The patched method must stay named `avatar` (Flask endpoint
 name).
 """
 
+from typing import cast
 from urllib.parse import urlsplit
 
 from flask import Response, current_app, g, redirect, send_file
@@ -124,7 +125,8 @@ def avatar(self: UsersResource) -> Response:
     response.cache_control.max_age = current_app.config.get(
         "USERS_AVATAR_REDIRECT_MAX_AGE", _DEFAULT_REDIRECT_MAX_AGE
     )
-    return response
+    # flask.redirect returns werkzeug.Response; ty expects flask.Response.
+    return cast(Response, response)
 
 
 def patch_users_avatar_redirect() -> None:

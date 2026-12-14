@@ -320,17 +320,17 @@ def ensure_service_capabilities_command() -> None:
     Those packages also run their ensures on app finalize; this command is for
     explicit deploy/ops use. Accounts are active and confirmed with no password.
     """
+    from kcworks.services.auth.capabilities import (
+        SERVICE_CAPABILITIES,
+        ensure_service_capabilities,
+    )
+
     from invenio_group_collections_kcworks.roles import (
         SERVICE_CAPABILITIES as GROUP_COLLECTIONS_CAPABILITIES,
     )
     from invenio_group_collections_kcworks.roles import (
         ensure_service_capabilities as ensure_group_collection_capabilities,
     )
-    from kcworks.services.auth.capabilities import (
-        SERVICE_CAPABILITIES,
-        ensure_service_capabilities,
-    )
-
     from invenio_remote_user_data_kcworks.roles import (
         SERVICE_CAPABILITIES as USER_DATA_CAPABILITIES,
     )
