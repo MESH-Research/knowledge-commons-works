@@ -14,13 +14,20 @@ Set `RDM_RECORD_SCHEMA` in `invenio.cfg` to `KCWorksRDMRecordSchema`.
 """
 
 from flask import current_app
+from flask_principal import Identity
+from invenio_access.permissions import system_process
+from invenio_administration.permissions import administration_permission
 from invenio_i18n import lazy_gettext as _
 from invenio_rdm_records.services.schemas.metadata import MetadataSchema, TitleSchema
 from invenio_rdm_records.services.schemas.record import RDMRecordSchema
-from marshmallow import ValidationError, fields
+from marshmallow import ValidationError, fields, post_dump
 from marshmallow_utils.fields import NestedAttribute, SanitizedUnicode
 
 from .person_or_org import KCWorksContributorSchema, KCWorksCreatorSchema
+
+# Custom fields that stay on the service dump only for administration and
+# system-process identities. Storage and search indexing are unchanged.
+ADMIN_DUMP_CUSTOM_FIELDS = ("kcr:notes",)
 
 
 def validate_title_length(value: str) -> None:
@@ -54,7 +61,55 @@ class KCWorksMetadataSchema(MetadataSchema):
     contributors = fields.List(fields.Nested(KCWorksContributorSchema))
 
 
+def identity_can_dump_admin_custom_fields(identity: Identity | None) -> bool:
+    """Return whether `identity` may see admin-only custom fields on dump.
+
+    Allows the system process and identities with `administration-access`
+    (the Invenio `Administration` / `administration` role check). Missing
+    identity is treated as unauthorized so a dump without context does not
+    leak those fields.
+
+    Args:
+        identity: Dump identity from the service schema context, if any.
+
+    Returns:
+        True when the dump may include admin-only custom fields.
+    """
+    if identity is None:
+        return False
+    if system_process in identity.provides:
+        return True
+    return bool(administration_permission.allows(identity))
+
+
 class KCWorksRDMRecordSchema(RDMRecordSchema):
-    """RDM record schema using `KCWorksMetadataSchema` for `metadata`."""
+    """RDM record schema using `KCWorksMetadataSchema` for `metadata`.
+
+    `custom_fields.kcr:notes` is omitted from dumps unless the identity can
+    dump admin custom fields. The parent `post_dump` still runs because this
+    hook uses a different method name.
+    """
 
     metadata = NestedAttribute(KCWorksMetadataSchema)
+
+    @post_dump
+    def restrict_admin_custom_fields(self, data: dict, many: bool, **kwargs) -> dict:
+        """Drop admin-only custom fields unless the dump identity is allowed.
+
+        Args:
+            data: Marshmallow dump of the record.
+            many: Whether this dump is for a list of records.
+            **kwargs: Extra marshmallow hook arguments.
+
+        Returns:
+            The dump, with admin-only custom fields removed when needed.
+        """
+        del many, kwargs
+        if identity_can_dump_admin_custom_fields(self.context.get("identity")):
+            return data
+        custom_fields = data.get("custom_fields")
+        if not isinstance(custom_fields, dict):
+            return data
+        for field_name in ADMIN_DUMP_CUSTOM_FIELDS:
+            custom_fields.pop(field_name, None)
+        return data
