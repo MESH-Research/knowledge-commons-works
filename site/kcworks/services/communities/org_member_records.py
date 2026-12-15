@@ -292,7 +292,6 @@ class OrgMemberRecordIncluder:
                                     update_community_events_created_date(
                                         record_id=str(record_id),
                                         new_created_date=record_created_date,
-                                        update_event_date=True,
                                     )
                                 except Exception as e:
                                     current_app.logger.warning(

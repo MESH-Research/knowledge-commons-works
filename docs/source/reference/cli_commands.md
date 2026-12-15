@@ -580,7 +580,7 @@ Top-level commands and groups (run `invenio community-stats --help` for the full
 - `enable-dashboards`: enable dashboard configuration for communities
 - `destroy-indices`: destroy OpenSearch indices created by this package (**destructive**)
 - `cache`: cache generation and maintenance (`generate`, `clear-all`, `clear-pattern`, `clear-item`, `info`, `list`, `test`)
-- `community-events`: generate and inspect community add/remove events
+- `community-events`: generate and inspect community add/remove events, and backdate added dates for records in one community before rebuilding that community's stats and Redis cache
 - `usage-events`: generate, migrate, and clean up usage (view/download) events
 - `processes`: monitor or cancel background jobs started by `*-background` commands
 
