@@ -3,6 +3,13 @@
 
 # Changes
 
+## 1.13.2 (2026-12-15)
+
+- **Importer bug fix**: Avoid attempted re-application of the same DOI when
+  re-importing a record. This caused a validation error. Fixed by limiting pids
+  field metadata comparison in the import loader to just pids.doi.identifier
+  (when we're finding changes to update).
+
 ## 1.13.1 (2026-12-15)
 
 - **Notes field protection**: Only include the kcr:notes custom field in record
