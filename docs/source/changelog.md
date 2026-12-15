@@ -3,6 +3,20 @@
 
 # Changes
 
+## 1.13.1 (2026-12-15)
+
+- **Notes field protection**: Only include the kcr:notes custom field in record
+  metadata dumps for users with admin privileges.
+
+## 1.13.0 (2026-12-15)
+
+- **Imported record stats**: Properly backdate records of community inclusion
+  when records are imported with backdated created dates, and roll back the
+  stats collection bookmarks for affected communities so that the changes will
+  be reflected in the next round of stats calculations.
+  - Includes a new CLI command in invenio-stats-dashboard to manually backdate
+    events for existing imported records and regenerate the stats.
+
 ## 1.12.2 (2026-12-14)
 
 - **Collection theming**: Fix non-functional header theming controls on staging.
