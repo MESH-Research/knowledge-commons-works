@@ -56,6 +56,25 @@ DETAIL_DISPLAY_TYPE_FAMILIES: dict[str, list[str]] = {
         "instructionalResource-curriculum",
         "instructionalResource-other",
     ],
+    "audiovisual": [
+        "audiovisual",
+        "audiovisual-audioRecording",
+        "audiovisual-documentary",
+        "audiovisual-interviewRecording",
+        "audiovisual-musicalRecording",
+        "audiovisual-other",
+        "audiovisual-performance",
+        "audiovisual-podcastEpisode",
+        "audiovisual-videoRecording",
+    ],
+    "presentation": [
+        "presentation",
+        "presentation-conferencePaper",
+        "presentation-conferencePoster",
+        "presentation-presentationText",
+        "presentation-slides",
+        "presentation-other",
+    ],
 }
 
 DETAIL_DISPLAY_DEFAULT_FAMILY = "default"
@@ -204,13 +223,40 @@ _SIDEBAR_DETAILS_INSTRUCTIONAL = [
     "DOI",
 ]
 
+# Audiovisual: metadata.sizes is duration (deposit label), not physical size.
+_SIDEBAR_DETAILS_AUDIOVISUAL = [
+    "Publisher",
+    "Publication date",
+    "Languages",
+    "Formats",
+    "Duration",
+    "DOI",
+]
+
+# Presentations / conference papers: event metadata, no thesis department row.
+_SIDEBAR_DETAILS_PRESENTATION = [
+    "Published in",
+    "In proceedings",
+    "Conference",
+    "Conference organization",
+    "Publisher",
+    "Publication date",
+    "Languages",
+    "Formats",
+    "Sizes",
+    "Duration",
+    "DOI",
+]
+
 # Dense fallback matching the pre-family sidebar inventory.
+# Non-thesis department uses "Department" (details-tab label); thesis keeps
+# "Awarding department" in _SIDEBAR_DETAILS_THESIS.
 _SIDEBAR_DETAILS_DEFAULT = [
     "Published in",
     "In proceedings",
     "Awarding university",
     "Thesis type",
-    "Awarding department",
+    "Department",
     "Conference",
     "Conference organization",
     "Publisher",
@@ -230,6 +276,8 @@ _SIDEBAR_DETAILS_BY_FAMILY: dict[str, list[str]] = {
     "book": _SIDEBAR_DETAILS_BOOK,
     "thesis": _SIDEBAR_DETAILS_THESIS,
     "instructional": _SIDEBAR_DETAILS_INSTRUCTIONAL,
+    "audiovisual": _SIDEBAR_DETAILS_AUDIOVISUAL,
+    "presentation": _SIDEBAR_DETAILS_PRESENTATION,
     "default": _SIDEBAR_DETAILS_DEFAULT,
 }
 
@@ -261,8 +309,14 @@ _DETAILS_PUBLICATION_BASE = [
     "Media and materials",
     "Formats",
     "Sizes",
+    "Duration",
     "Series",
     "Volumes",
+]
+
+# Audiovisual: metadata.sizes is shown as Duration (not physical size).
+_DETAILS_PUBLICATION_AUDIOVISUAL = [
+    s for s in _DETAILS_PUBLICATION_BASE if s != "Sizes"
 ]
 
 # Instructional: course cluster near the top (deposit Course details order).
@@ -295,11 +349,26 @@ _DETAILS_THESIS_BASE = [
     "Discipline",
 ]
 
-# Instructional records do not use thesis panels (avoids a second
-# department-titled row beside "Department or discipline").
+# Thesis panel only for thesis types. Instructional omits it so
+# "Department or discipline" is not duplicated; other families use
+# "Discipline details" for kcr:discipline / kcr:institution_department.
 _DETAILS_THESIS_BY_FAMILY: dict[str, list[str]] = {
+    "thesis": _DETAILS_THESIS_BASE,
     "instructional": [],
-    "default": _DETAILS_THESIS_BASE,
+    "default": [],
+}
+
+_DETAILS_DISCIPLINE_BASE = [
+    "Discipline",
+    "Department",
+]
+
+# Thesis keeps these under Thesis/Dissertation details; instructional keeps
+# discipline under Publication as "Department or discipline".
+_DETAILS_DISCIPLINE_BY_FAMILY: dict[str, list[str]] = {
+    "thesis": [],
+    "instructional": [],
+    "default": _DETAILS_DISCIPLINE_BASE,
 }
 
 _DETAILS_PROJECT_BASE = [
@@ -338,6 +407,7 @@ _DETAILS_PUBLICATION_BY_FAMILY: dict[str, list[str]] = {
     "book": list(_DETAILS_PUBLICATION_BASE),
     "thesis": list(_DETAILS_PUBLICATION_BASE),
     "instructional": _DETAILS_PUBLICATION_INSTRUCTIONAL,
+    "audiovisual": _DETAILS_PUBLICATION_AUDIOVISUAL,
     "default": list(_DETAILS_PUBLICATION_BASE),
 }
 
@@ -346,6 +416,7 @@ def _details_tab_panels(
     publication_fields: list[str],
     *,
     thesis_fields: list[str],
+    discipline_fields: list[str],
     project_fields: list[str],
 ) -> list[dict[str, Any]]:
     """Full Details-tab accordion panels with the given panel field orders.
@@ -353,6 +424,7 @@ def _details_tab_panels(
     Args:
         publication_fields: Ordered Publication-panel section names.
         thesis_fields: Thesis panel section names.
+        discipline_fields: Discipline panel section names (non-thesis types).
         project_fields: Project panel section names.
 
     Returns:
@@ -374,6 +446,10 @@ def _details_tab_panels(
         {
             "section": _("Thesis/Dissertation details"),
             "subsections": thesis_fields,
+        },
+        {
+            "section": _("Discipline details"),
+            "subsections": discipline_fields,
         },
         {
             "section": _("Technical specifications"),
@@ -446,6 +522,9 @@ _DETAILS_TAB_BY_FAMILY: dict[str, list[dict[str, Any]]] = {
         thesis_fields=_DETAILS_THESIS_BY_FAMILY.get(
             family, _DETAILS_THESIS_BY_FAMILY["default"]
         ),
+        discipline_fields=_DETAILS_DISCIPLINE_BY_FAMILY.get(
+            family, _DETAILS_DISCIPLINE_BY_FAMILY["default"]
+        ),
         project_fields=_DETAILS_PROJECT_BY_FAMILY.get(
             family, _DETAILS_PROJECT_BY_FAMILY["default"]
         ),
@@ -497,7 +576,7 @@ MODULAR_DETAIL_PAGE_SIDEBAR_SECTIONS_RIGHT = _normalize_subsections(
             "section": _("Details"),
             "component_name": "SidebarDetailsSection",
             "subsections": _SIDEBAR_DETAILS_BY_FAMILY,
-            "show_heading": False,
+            "show_heading": True,
             "show": "computer large screen widescreen only",
         },
         {

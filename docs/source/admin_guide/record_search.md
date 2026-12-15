@@ -83,7 +83,7 @@ hits. Notable examples:
 | `award` | Award title (all languages) and award number (`metadata.funding.award.title.*`, `metadata.funding.award.number`) |
 | `organization` / `institution` | Affiliations, funders, publisher, thesis university, sponsoring institution, meeting organization (`metadata.publisher`, `custom_fields.thesis:thesis.university`, `custom_fields.kcr:sponsoring_institution`, `custom_fields.kcr:meeting_organization`, plus the affiliation and funder paths above) |
 | `university` | Creator/contributor affiliations, thesis university, and sponsoring institution (`custom_fields.thesis:thesis.university`, `custom_fields.kcr:sponsoring_institution`, plus affiliation paths) |
-| `degree` / `thesis_type` | `custom_fields.kcr:degree` and `custom_fields.thesis:thesis.type` |
+| `degree` / `thesis_type` | `custom_fields.kcr:degree` (deprecated) and `custom_fields.thesis:thesis.type` |
 | `department` / `discipline` | `custom_fields.thesis:thesis.department`, `custom_fields.kcr:institution_department`, and `custom_fields.kcr:discipline` |
 | `thesis_department` | `custom_fields.thesis:thesis.department` and `custom_fields.kcr:institution_department` only |
 | `place` | `metadata.locations.features.place`, `custom_fields.meeting:meeting.place`, `custom_fields.imprint:imprint.place` |
@@ -178,14 +178,15 @@ multi-field table); `thesis_university` (`custom_fields.thesis:thesis.university
 `development_status` (`custom_fields.code:developmentStatus.id`)
 
 **Other:** `note` / `notes`
-(`custom_fields.kcr:notes.note_text`); `course` (`custom_fields.kcr:course_title`);
+(`custom_fields.kcr:notes`); `course` (`custom_fields.kcr:course_title`);
 `project` (`custom_fields.kcr:project_title`); `ai` / `ai_used`
 (`custom_fields.kcr:ai_usage.ai_used`); `ai_description`
 (`custom_fields.kcr:ai_usage.ai_description`)
 
 ```{note}
 There is no one-word `thesis` alias. Use `thesis_university`, `thesis_type`,
-`thesis_department`, or `degree` as appropriate.
+or `thesis_department` as appropriate. The `degree` alias still searches the
+deprecated `kcr:degree` field.
 ```
 
 ### For operators (customization)

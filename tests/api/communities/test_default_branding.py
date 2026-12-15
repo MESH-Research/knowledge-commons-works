@@ -58,6 +58,7 @@ THEME_KEYS = (
     "mainHeaderBackgroundColor",
     "mainHeaderUseLogo",
     "mainHeaderUseGradient",
+    "mainHeaderBottomStyle",
 )
 
 _THEME_COLOR_KEYS = (

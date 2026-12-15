@@ -84,11 +84,12 @@ setup. You can find the correct name by running `docker ps`
   required on a fresh install (see flag reference below). The script accepts two
   optional flags, which can be combined freely (e.g. `-fd`):
   - `-f` — also load fixtures. Runs `invenio rdm fixtures` and
-    `invenio rdm-records fixtures` (the bundled subject/resource-type
-    vocabularies, in Celery eager mode), then seeds the externally-sourced
-    funder, affiliation, and award vocabularies (see step 5 below). Required on
-    a fresh install. If omitted, the script still initializes services but loads
-    no vocabulary data.
+    `invenio rdm-records fixtures` (the vocabularies declared in
+    `app_data/vocabularies.yaml`, then the defaults bundled with
+    `invenio-rdm-records`, in Celery eager mode), then loads the full
+    externally-sourced funder, affiliation, and award datasets (see step 5
+    below). Required on a fresh install. If omitted, the script still
+    initializes services but loads no vocabulary data.
   - `-d` — destructive reset _before_ anything else:
     `invenio db destroy --yes-i-know`,
     `invenio index destroy --force --yes-i-know`, and
@@ -105,10 +106,13 @@ no feedback. Don't despair! It is working.
 
 ### 5. Externally-sourced vocabularies (funders, affiliations, awards) — automatic seed and refresh
 
-Three vocabularies are not populated by `invenio rdm-records fixtures` (which
-only loads entries declared in `app_data/vocabularies.yaml`, and we deliberately
-omit them all). Each is sourced from a live external dataset and refreshed on a
-schedule by `invenio-jobs`:
+`invenio rdm-records fixtures` loads the vocabularies declared in
+`app_data/vocabularies.yaml` first, then the default vocabularies bundled with
+`invenio-rdm-records`. KCWorks does not declare funders, affiliations, or awards
+in `app_data/vocabularies.yaml`, but the bundled defaults do. So the fixtures
+load only a small sample of each (21 funders and 17 affiliations), and the
+bundled awards file is empty. The full datasets come from live external sources
+and are refreshed on a schedule by `invenio-jobs`:
 
 - **`funders`** — from the ROR data dump on Zenodo, via the upstream
   `invenio-vocabularies/contrib/funders/datastreams.py` `DATASTREAM_CONFIG`
@@ -119,6 +123,10 @@ schedule by `invenio-jobs`:
   (master record list), augmented weekly by CORDIS for European Commission
   projects (subjects, participating organizations, program codes). The two job
   task ids are `import_awards_openaire` and `update_awards_cordis`.
+
+See the {ref}`funders <vocab-funders>`, {ref}`awards <vocab-awards>`, and
+{ref}`affiliations <vocab-affiliations>` vocabulary descriptions for how these
+vocabularies are used in record metadata.
 
 If you ran `bash ./scripts/setup-services.sh -f` in step 4 (see step 4 for the
 full flag reference), **all initial seeds and the recurring refresh schedules

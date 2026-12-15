@@ -865,6 +865,11 @@ html.cover-page {
             &.webm {
               aspect-ratio: 16/9;
               border: none;
+              // FilePreview adds .preview-media-error when Video.js fails to load.
+              &.preview-media-error {
+                aspect-ratio: auto;
+                max-height: none;
+              }
             }
             &.mp3,
             &.wav,
@@ -873,6 +878,10 @@ html.cover-page {
             &.flac {
               max-height: 8rem;
               border: none;
+              // FilePreview adds .preview-media-error when Video.js fails to load.
+              &.preview-media-error {
+                max-height: none;
+              }
             }
             &.no-preview {
               border-top: none;
@@ -961,8 +970,11 @@ html.cover-page {
             &.jpeg,
             &.png,
             &.gif,
+            &.webp,
             &.zip {
-              min-height:auto;
+              // Images: FilePreview sets an explicit height from the loaded
+              // <img>; without that, iframe height:auto collapses to ~150px.
+              min-height: auto;
               aspect-ratio: auto;
               height: auto;
             }
@@ -970,6 +982,11 @@ html.cover-page {
             &.webm {
               aspect-ratio: 16/9;
               border: none;
+              // FilePreview adds .preview-media-error when Video.js fails to load.
+              &.preview-media-error {
+                aspect-ratio: auto;
+                max-height: none;
+              }
             }
             &.mp3,
             &.wav,
@@ -978,6 +995,10 @@ html.cover-page {
             &.flac {
               max-height: 8rem;
               border: none;
+              // FilePreview adds .preview-media-error when Video.js fails to load.
+              &.preview-media-error {
+                max-height: none;
+              }
             }
             &.no-preview {
               border-top: none;

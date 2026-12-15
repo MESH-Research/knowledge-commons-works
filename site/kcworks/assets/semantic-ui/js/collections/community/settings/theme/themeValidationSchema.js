@@ -11,6 +11,7 @@ import {
   isOptionalFontSize,
   isOptionalFontWeight,
   isOptionalHexColor,
+  isOptionalMainHeaderBottomStyle,
 } from "@js/kcworks/utils/themeInputValidation";
 
 const HEX_COLOR_MESSAGE = i18next.t("Must be a hex color (#RGB or #RRGGBB).");
@@ -38,6 +39,11 @@ const themeStyleSchema = Yup.object({
     "boolean",
     INVALID_VALUE_MESSAGE,
     isOptionalBoolean
+  ),
+  mainHeaderBottomStyle: Yup.mixed().test(
+    "mainHeaderBottomStyle",
+    INVALID_VALUE_MESSAGE,
+    isOptionalMainHeaderBottomStyle
   ),
 
   font: Yup.object({

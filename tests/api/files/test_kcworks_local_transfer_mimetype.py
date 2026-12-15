@@ -12,12 +12,17 @@ application's file storage and inspects the actual responses.
 """
 
 from collections.abc import Callable
+from io import BytesIO
 from types import SimpleNamespace
 
 import pytest
 from flask import Response
+from invenio_files_rest.helpers import sanitize_mimetype
 from invenio_files_rest.models import Bucket, ObjectVersion
-from kcworks.services.files.transfer import KCWorksLocalTransfer
+from kcworks.services.files.transfer import (
+    KCWorksLocalTransfer,
+    allow_inline_preview_mimetypes,
+)
 
 
 @pytest.fixture
@@ -67,6 +72,15 @@ def _body(response: Response) -> bytes:
     return response.get_data()
 
 
+def test_allow_inline_preview_mimetypes_whitelists_video() -> None:
+    """Preview video types survive sanitize_mimetype after the allow hook."""
+    allow_inline_preview_mimetypes()
+
+    assert sanitize_mimetype("video/mp4") == "video/mp4"
+    assert sanitize_mimetype("video/webm") == "video/webm"
+    assert sanitize_mimetype("application/pdf") == "application/pdf"
+
+
 def test_send_file_reguesses_pdf_from_octet_stream(
     running_app, make_transfer, test_sample_files_folder
 ) -> None:
@@ -82,6 +96,44 @@ def test_send_file_reguesses_pdf_from_octet_stream(
     assert response.mimetype == "application/pdf"
     assert response.headers["Content-Disposition"] == "inline"
     assert body == (test_sample_files_folder / "sample.pdf").read_bytes()
+
+
+@pytest.mark.parametrize(
+    ("key", "stored_mimetype", "expected_mimetype"),
+    [
+        ("clip.mp4", "video/mp4", "video/mp4"),
+        ("clip.mp4", "application/octet-stream", "video/mp4"),
+        ("clip.webm", "video/webm", "video/webm"),
+    ],
+)
+def test_send_file_serves_preview_video_inline(
+    running_app,
+    db,
+    key: str,
+    stored_mimetype: str,
+    expected_mimetype: str,
+) -> None:
+    """MP4/WebM are served inline with a real video Content-Type (Safari)."""
+    allow_inline_preview_mimetypes()
+    bucket = Bucket.create()
+    payload = b"\x00\x00\x00\x18ftypmp42"
+    object_version = ObjectVersion.create(
+        bucket, key, stream=BytesIO(payload), mimetype=stored_mimetype
+    )
+    transfer = KCWorksLocalTransfer(
+        record=None,
+        key=key,
+        file_service=None,
+        file_record=SimpleNamespace(object_version=object_version),
+    )
+
+    with running_app.app.test_request_context():
+        response = transfer.send_file(restricted=True, as_attachment=False)
+        body = _body(response)
+
+    assert response.mimetype == expected_mimetype
+    assert response.headers["Content-Disposition"] == "inline"
+    assert body == payload
 
 
 def test_send_file_keeps_explicit_non_octet_mimetype(

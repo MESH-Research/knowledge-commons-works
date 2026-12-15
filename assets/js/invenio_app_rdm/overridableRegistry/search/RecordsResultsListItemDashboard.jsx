@@ -15,12 +15,13 @@
 * FIXME: This should be merged with RecordsResultsListItem.js
 */
 
-import React from "react";
-import { ComputerTabletUploadsItem } from "../user_dashboard/uploads_items/ComputerTabletUploadsItem";
-import _get from "lodash/get";
+import { publishedInLineForRecord } from "@js/invenio_modular_detail_page/util/imprintDisplay";
 import { i18next } from "@translations/i18next";
-import { http } from "react-invenio-forms";
+import _get from "lodash/get";
 import PropTypes from "prop-types";
+import React from "react";
+import { http } from "react-invenio-forms";
+import { ComputerTabletUploadsItem } from "../user_dashboard/uploads_items/ComputerTabletUploadsItem";
 
 const statuses = {
   in_review: { color: "warning", title: i18next.t("In review") },
@@ -87,7 +88,7 @@ const RecordResultsListItemDashboard = ({ currentQueryState, result, key, appNam
     versions: versions,
     isPublished: isPublished,
     viewLink: isPublished ? `/records/${result.id}` : `/records/${result.id}?preview=1`,
-    publishingInformation: _get(result, "ui.publishing_information.journal", ""),
+    publishedInLine: publishedInLineForRecord(result),
     allVersionsVisible: filters?.allversions,
     numOtherVersions: versions.index - 1,
   };

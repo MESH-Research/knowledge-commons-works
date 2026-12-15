@@ -114,6 +114,11 @@
     datacite: Other
   title:
     en: Correspondent
+- id: curator
+  props:
+    datacite: Other
+  title:
+    en: Curator
 - id: datacollector
   props:
     datacite: DataCollector

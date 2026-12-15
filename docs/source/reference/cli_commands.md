@@ -601,18 +601,22 @@ See [User Data Management](../admin_guide/user_data_management.md) for operation
 
 #### `invenio user-data users update`
 
-Re-pulls user (or group) metadata from the remote KC user data service for one or more identities.
+Re-pulls user (or group) metadata from the remote KC user data service for one or more identities. With `--by-username`, also creates a KCWorks account when the KC member does not have one yet.
 
 Arguments:
 
-- `IDS` (optional): one or more user ids, remote usernames, email addresses, or id ranges such as `1-10`. When omitted, all users are updated.
+- `IDS` (optional): one or more local user ids, KC usernames, email addresses, or local-id ranges such as `1-10`. When omitted, all local users with a remote `UserIdentity` are updated. Ranges are not expanded when `--by-username` is set.
 
 Named options:
 
 - `--groups` / `-g`: update groups rather than users (group update is not yet implemented).
 - `--source` / `-s`: remote source name (default: `knowledgeCommons`). Should match the OAuth/SAML IDP in `UserIdentity.method`.
-- `--by-email` / `-e`: treat each ID as an email address.
-- `--by-username` / `-n`: treat each ID as a remote-side username.
+- `--by-email` / `-e`: treat each ID as an email address. Requires an existing local account.
+- `--by-username` / `-n`: treat each ID as a KC username. Refreshes the matching KCWorks account from Profiles, or creates one when none exists. Does not send a Profiles status callback.
+- `--rate-per-second`: maximum Profiles sync attempts per second (default: `2`; `0` disables pacing). Skips from `--only-if-empty` do not consume a slot.
+- `--only-field`: apply the full sync only when this syncable field differs from Profiles (`avatar_url`, `identifier_orcid`, `affiliations`, `full_name`, `display_name`, `name_parts`, `identifier_kc_username`, `email`, or `username`).
+- `--only-if-empty`: with `--only-field`, skip the Profiles fetch when the local field is already non-empty.
+- `--limit`: stop after this many Profiles sync attempts.
 
 Examples:
 
@@ -620,6 +624,8 @@ Examples:
 invenio user-data users update 12345
 invenio user-data users update kcusername --by-username
 invenio user-data users update user@example.org --by-email
+invenio user-data users update --only-field avatar_url --only-if-empty
+invenio user-data users update --rate-per-second 0.5 --limit 50
 ```
 
 #### `invenio user-data users ingest-profiles-dump`
@@ -714,7 +720,7 @@ invenio user-data records backfill-creatibutor-names --dry-run
 
 Names vocabulary maintenance commands:
 
-- `sync-now`: re-sync Names entries from current local profile data (per-user ids, or `--all` for bulk backfill; accepts the same `--by-email` / `--by-username` / `--source` flags as `users update`; `--missing-only`, `--dry-run`, and `--limit` apply with `--all`; supports `--background`)
+- `sync-now`: re-sync Names entries from current local profile data (per-user ids, or `--all` for bulk backfill; accepts `--by-email`, `--by-username`, and `--source`; does not create KCWorks accounts; `--missing-only`, `--dry-run`, and `--limit` apply with `--all`; supports `--background`)
 - `backfill-cited-from-records`: bulk backfill Names entries from published record metadata
 - `show`: inspect a Names record by pid or ORCID
 - `merge-orcid-duplicates`: auto-merge duplicate Names entries that share an ORCID

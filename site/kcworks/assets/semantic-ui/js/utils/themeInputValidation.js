@@ -83,3 +83,21 @@ export function isOptionalFontSize(value) {
 export function isOptionalBoolean(value) {
   return value === undefined || value === null || typeof value === "boolean";
 }
+
+/** Allowed `theme.style.mainHeaderBottomStyle` values. */
+export const MAIN_HEADER_BOTTOM_STYLES = Object.freeze([
+  "masked",
+  "gradient",
+  "solidWhiteBorder",
+]);
+
+/**
+ * @param {unknown} value
+ * @returns {boolean}
+ */
+export function isOptionalMainHeaderBottomStyle(value) {
+  if (value === undefined || value === null || value === "") {
+    return true;
+  }
+  return typeof value === "string" && MAIN_HEADER_BOTTOM_STYLES.includes(value);
+}

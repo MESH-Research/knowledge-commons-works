@@ -4,18 +4,19 @@
 // Invenio RDM is free software; you can redistribute it and/or modify it
 // under the terms of the MIT License; see LICENSE file for more details.
 
+import { publishedInLineForRecord } from "@js/invenio_modular_detail_page/util/imprintDisplay";
 import { i18next } from "@translations/kcworks/i18next";
 import _get from "lodash/get";
 import _truncate from "lodash/truncate";
 import React, { Component } from "react";
 // import Overridable from "react-overridable";
-import { SearchItemCreators } from "@js/invenio_app_rdm/utils";
 import PropTypes from "prop-types";
 import { Item, Grid, Icon, Label } from "semantic-ui-react";
 // import { buildUID } from "react-searchkit";
 import { CompactStats } from "./records_list_item_components/CompactStats";
 // import { DisplayVerifiedCommunity } from "./records_list_item_components/DisplayVerifiedCommunity";
 import { DisplayPartOfCommunities } from "./records_list_item_components/DisplayPartOfCommunities";
+import { SearchItemCreators } from "./records_list_item_components/SearchItemCreators";
 
 class RecordsResultsListItem extends Component {
   render() {
@@ -44,7 +45,7 @@ class RecordsResultsListItem extends Component {
     const uniqueDownloads = _get(result, "stats.all_versions.unique_downloads", 0);
     const doi = _get(result, "pids.doi.identifier");
 
-    const publishingInformation = _get(result, "ui.publishing_information.journal", "");
+    const publishedInLine = publishedInLineForRecord(result);
 
     const filters = currentQueryState && Object.fromEntries(currentQueryState.filters);
     const allVersionsVisible = filters?.allversions;
@@ -83,12 +84,12 @@ class RecordsResultsListItem extends Component {
                   {accessStatusIcon && <Icon name={accessStatusIcon} className="ml-0 mr-5" />}
                   {accessStatus}
                 </Label>
-                {/* {createdDate && publishingInformation && " | "} */}
               </p>
 
-              {publishingInformation && (
+              {publishedInLine && (
                 <p>
-                  {i18next.t("Published in: ")} {publishingInformation}
+                  {i18next.t(publishedInLine.label)}:{" "}
+                  <span dangerouslySetInnerHTML={{ __html: publishedInLine.html }} />
                 </p>
               )}
 

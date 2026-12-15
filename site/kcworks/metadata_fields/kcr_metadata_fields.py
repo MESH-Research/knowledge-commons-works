@@ -9,7 +9,8 @@ kcr:commons_search_updated The date and time the Commons search record was
 kcr:content_warning     A content warning for the record.
 kcr:course_title        The title of the course for which the record is
                         being deposited.
-kcr:degree              The degree for which the record is being deposited.
+kcr:degree              Deprecated; use thesis:thesis.type instead. The degree
+                        for which the record was deposited.
 kcr:discipline          The discipline for which the record is being
                         deposited.
 kcr:edition             The edition number (or other identifier) for the
