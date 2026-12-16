@@ -9,6 +9,7 @@
   `access.record: restricted` by publishing the draft directly, then attaching
   it to the community via community-inclusion (instead of community-submission,
   which cannot register a DataCite DOI while the record is restricted).
+- **Stats dashboard**: Minor theme tweaks.
 
 ## 1.13.3 (2026-12-16)
 
