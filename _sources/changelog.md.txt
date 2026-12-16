@@ -3,18 +3,25 @@
 
 # Changes
 
+## 1.13.4 (2026-12-16)
+
+- **Importer**: Allow importing restricted access records. Handle records with
+  `access.record: restricted` by publishing the draft directly, then attaching
+  it to the community via community-inclusion (instead of community-submission,
+  which cannot register a DataCite DOI while the record is restricted).
+
 ## 1.13.3 (2026-12-16)
 
 - **Hard delete**: Remove that record version's view/download event and
   aggregate documents and community add/remove events, then rewind stats
   aggregation bookmarks for affected communities, `global`, and record-level
-  view/download aggregations to the day before the earliest removed event.
-  Stats cleanup is skipped when no stats alias exists yet; otherwise a
-  cleanup failure aborts the hard-delete.
+  view/download aggregations to the day before the earliest removed event. Stats
+  cleanup is skipped when no stats alias exists yet; otherwise a cleanup failure
+  aborts the hard-delete.
 - **Community events**: Add `invenio community-stats community-events rebuild`
-  to drop one community's add/remove events, recreate added events for
-  current members, then rebuild that community's stats and Redis cache.
-  The command requires `--yes-i-know`.
+  to drop one community's add/remove events, recreate added events for current
+  members, then rebuild that community's stats and Redis cache. The command
+  requires `--yes-i-know`.
 
 ## 1.13.2 (2026-12-15)
 
