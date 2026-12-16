@@ -2,8 +2,9 @@
 
 ```{danger}
 Hard-delete permanently removes a published or soft-deleted record: metadata,
-files, drafts, local PIDs, search index entries, associated requests, and (when no
-sibling versions remain) the parent record. **This cannot be undone.** Prefer
+files, drafts, local PIDs, record and stats search index entries, associated
+requests, and (when no sibling versions remain) the parent record. **This
+cannot be undone.** Prefer
 [soft-delete via the admin UI](moderation.md#removing-records) whenever a
 tombstone or later restore might be needed.
 ```
@@ -27,9 +28,20 @@ For each target record the service:
 - Deregisters managed DataCite DOIs when possible; removes local PID rows
 - Deletes files / storage objects for that version
 - Removes the associated draft and related requests
+- Deletes that version's view and download event and aggregate documents,
+  plus community add/remove events for the recid
+- Rewinds aggregation bookmarks for each affected community, `global`, and
+  the record-level view/download aggregations to the day before the earliest
+  removed stats event (an already earlier bookmark is left in place)
 - Schedules remote Commons Search cleanup when configured
 - Force-deletes the record from the DB and search index
 - Purges the parent when no other versions remain
+
+Stats cleanup runs after managed PID work succeeds. If no stats alias has
+been created yet, cleanup is skipped. Once any stats alias resolves, cleanup
+queries the aliases directly; a missing sibling alias or other cleanup
+failure aborts hard-delete and leaves the record in place. Dashboard Redis
+caches are left for the hourly rebuild.
 
 An optional `note` is written only to the application audit log (not stored on
 the record).
