@@ -10,6 +10,7 @@ from copy import deepcopy
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import arrow
 import pytest
 from invenio_access.permissions import system_identity
 from invenio_files_rest.models import Bucket, FileInstance, ObjectVersion
@@ -18,11 +19,15 @@ from invenio_pidstore.models import PersistentIdentifier, PIDStatus
 from invenio_rdm_records.proxies import current_rdm_records_service as records_service
 from invenio_rdm_records.records.api import RDMRecord
 from invenio_search import current_search_client
+from invenio_search.utils import prefix_index
+from invenio_stats.bookmark import BookmarkAPI
 from kcworks.config.records import HardDeleteLookupErrorCode
 from kcworks.proxies import current_kcworks_records_service
 from kcworks.services.files.tasks import clear_orphaned_files_forced
 from kcworks.services.records.errors import HardDeleteError, HardDeleteLookupError
 from kcworks.services.records.service import KCWorksRecordsService
+
+from invenio_stats_dashboard.aggregations.bookmarks import CommunityBookmarkAPI
 
 
 def test_hard_delete_single_version_purges_parent(
@@ -712,3 +717,211 @@ def test_api_bulk_hard_delete_typed_ids(
 
     with pytest.raises(PIDDoesNotExistError):
         RDMRecord.pid.resolve(recid)
+
+
+def _count_term(alias: str, field: str, value: str) -> int:
+    """Count documents in a stats alias matching one term.
+
+    Returns:
+        Hit count, or 0 when the alias is missing.
+    """
+    current_search_client.indices.refresh(index="*stats*")
+    index = prefix_index(alias)
+    if not current_search_client.indices.exists(index=f"{index}*"):
+        return 0
+    result = current_search_client.search(
+        index=index,
+        body={"query": {"term": {field: value}}, "size": 0},
+    )
+    total = result["hits"]["total"]
+    return int(total["value"] if isinstance(total, dict) else total)
+
+
+def _index_usage_docs(recid: str, parent_recid: str, community_id: str) -> None:
+    """Index one view event, download event, and matching aggregate docs."""
+    timestamp = "2024-03-10T15:00:00"
+    view_index = prefix_index("events-stats-record-view-2024-03")
+    download_index = prefix_index("events-stats-file-download-2024-03")
+    view_agg_index = prefix_index("stats-record-view-2024-03")
+    download_agg_index = prefix_index("stats-file-download-2024-03")
+    current_search_client.index(
+        index=view_index,
+        body={
+            "timestamp": timestamp,
+            "recid": recid,
+            "parent_recid": parent_recid,
+            "community_ids": [community_id],
+            "unique_id": f"ui_{recid}",
+            "visitor_id": "visitor-1",
+            "unique_session_id": "session-1",
+            "via_api": False,
+        },
+        refresh=True,
+    )
+    current_search_client.index(
+        index=download_index,
+        body={
+            "timestamp": timestamp,
+            "recid": recid,
+            "parent_recid": parent_recid,
+            "community_ids": [community_id],
+            "unique_id": f"file_{recid}",
+            "visitor_id": "visitor-1",
+            "unique_session_id": "session-1",
+            "file_key": "paper.pdf",
+            "bucket_id": "bucket-1",
+            "file_id": "file-1",
+            "size": 12,
+        },
+        refresh=True,
+    )
+    current_search_client.index(
+        index=view_agg_index,
+        id=f"ui_{recid}-2024-03-10",
+        body={
+            "timestamp": "2024-03-10T00:00:00",
+            "unique_id": f"ui_{recid}",
+            "count": 1,
+            "unique_count": 1,
+            "recid": recid,
+            "parent_recid": parent_recid,
+            "via_api": False,
+        },
+        refresh=True,
+    )
+    current_search_client.index(
+        index=download_agg_index,
+        id=f"file_{recid}-2024-03-10",
+        body={
+            "timestamp": "2024-03-10T00:00:00",
+            "unique_id": f"file_{recid}",
+            "count": 1,
+            "unique_count": 1,
+            "recid": recid,
+            "parent_recid": parent_recid,
+            "file_key": "paper.pdf",
+            "bucket_id": "bucket-1",
+            "file_id": "file-1",
+            "volume": 12,
+        },
+        refresh=True,
+    )
+
+
+def test_hard_delete_removes_stats_docs_and_rewinds_bookmarks(
+    create_stats_indices,
+    search_clear,
+    db,
+    user_factory,
+    minimal_community_factory,
+    minimal_published_record_factory,
+):
+    """Hard-delete drops this recid's stats docs and rewinds later bookmarks."""
+    user = user_factory(email="hd-stats@example.org")
+    community = minimal_community_factory(slug="hd-stats-coll", owner=user.user.id)
+    published = minimal_published_record_factory(community_list=[community.id])
+    other = minimal_published_record_factory(community_list=[community.id])
+    recid = published.id
+    parent_recid = published._record.parent.pid.pid_value
+    other_recid = other.id
+    other_parent = other._record.parent.pid.pid_value
+
+    _index_usage_docs(recid, parent_recid, community.id)
+    _index_usage_docs(other_recid, other_parent, community.id)
+
+    later = "2026-12-01T00:00:00.000"
+    community_bookmark = CommunityBookmarkAPI(
+        current_search_client, "community-records-delta-added-agg", "day"
+    )
+    community_bookmark.set_bookmark(community.id, later)
+    community_bookmark.set_bookmark("global", later)
+    BookmarkAPI(current_search_client, "record-view-agg", "day").set_bookmark(later)
+    BookmarkAPI(current_search_client, "file-download-agg", "day").set_bookmark(
+        later
+    )
+
+    summary = current_kcworks_records_service.hard_delete_record(
+        system_identity, recid
+    )
+
+    assert summary["stats_cleanup"]["recid"] == recid
+    assert community.id in summary["stats_cleanup"]["affected_community_ids"]
+    assert "global" in summary["stats_cleanup"]["affected_community_ids"]
+
+    assert _count_term("events-stats-record-view", "recid", recid) == 0
+    assert _count_term("events-stats-file-download", "recid", recid) == 0
+    assert _count_term("stats-record-view", "recid", recid) == 0
+    assert _count_term("stats-file-download", "recid", recid) == 0
+    assert _count_term("stats-community-events", "record_id", recid) == 0
+
+    assert _count_term("events-stats-record-view", "recid", other_recid) == 1
+    assert _count_term("stats-community-events", "record_id", other_recid) >= 1
+
+    target = arrow.get("2024-03-09T00:00:00")
+    assert community_bookmark.get_bookmark(community.id) == target
+    assert community_bookmark.get_bookmark("global") == target
+
+    view_bookmark = BookmarkAPI(
+        current_search_client, "record-view-agg", "day"
+    ).get_bookmark(refresh_time=0)
+    download_bookmark = BookmarkAPI(
+        current_search_client, "file-download-agg", "day"
+    ).get_bookmark(refresh_time=0)
+    assert arrow.get(view_bookmark) == target
+    assert arrow.get(download_bookmark) == target
+
+
+def test_hard_delete_leaves_earlier_stats_bookmarks(
+    create_stats_indices,
+    search_clear,
+    db,
+    user_factory,
+    minimal_community_factory,
+    minimal_published_record_factory,
+):
+    """Bookmarks already earlier than the rewind target stay unchanged."""
+    user = user_factory(email="hd-stats-early@example.org")
+    community = minimal_community_factory(
+        slug="hd-stats-early", owner=user.user.id
+    )
+    published = minimal_published_record_factory(community_list=[community.id])
+    recid = published.id
+    parent_recid = published._record.parent.pid.pid_value
+    _index_usage_docs(recid, parent_recid, community.id)
+
+    earlier = "2024-01-01T00:00:00.000"
+    community_bookmark = CommunityBookmarkAPI(
+        current_search_client, "community-records-delta-added-agg", "day"
+    )
+    community_bookmark.set_bookmark(community.id, earlier)
+    BookmarkAPI(current_search_client, "record-view-agg", "day").set_bookmark(
+        earlier
+    )
+
+    current_kcworks_records_service.hard_delete_record(system_identity, recid)
+
+    assert community_bookmark.get_bookmark(community.id) == arrow.get(earlier)
+    stored = BookmarkAPI(
+        current_search_client, "record-view-agg", "day"
+    ).get_bookmark(refresh_time=0)
+    assert arrow.get(stored) == arrow.get(earlier)
+
+
+def test_hard_delete_aborts_when_stats_cleanup_fails(
+    minimal_published_record_factory, search_clear, db
+):
+    """Stats cleanup failure aborts hard-delete and leaves the record."""
+    recid = minimal_published_record_factory().id
+    with (
+        patch(
+            "kcworks.services.records.service.cleanup_record_stats",
+            side_effect=HardDeleteError("stats boom"),
+        ),
+        pytest.raises(HardDeleteError, match="stats boom"),
+    ):
+        current_kcworks_records_service.hard_delete_record(
+            system_identity, recid
+        )
+
+    assert RDMRecord.pid.resolve(recid).pid.pid_value == recid
+
