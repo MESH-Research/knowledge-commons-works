@@ -32,32 +32,32 @@ const FolderPicker = ({
 }) => {
   console.log("rootFiles", rootFiles);
   return loadingTree ? (
-    <div className="ui active centered inline loader"></div>
+    <div className="ui active centered inline loader rel-mb-2"></div>
   ) : treeError ? (
     <Message negative>{treeError}</Message>
   ) : (
     <>
       <div
-        className="field-label-class invenio-field-label ml-5"
+        className="field-label-class invenio-field-label ml-15 mb-10"
         id={`${fieldPath}.fileTree.label`}
         style={{ fontWeight: "bold" }}
       >
         {/*<Icon name="sitemap" />{" "}*/}
         <Trans
-          defaults="Choose a {{container}} or subfolder"
+          defaults="Choose a {{container}} or subfolder to share"
           values={{ container: containerTerm.toLowerCase() }}
         />
       </div>
-      {rootFiles?.length > 6 ? (
+      {rootFiles?.length > 12 ? (
         <Input
-          icon="search"
+          icon=""
           placeholder={i18next.t("Search {{container}}s...", {
             container: containerTerm.toLowerCase(),
           })}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           fluid
-          style={{ marginBottom: "15px" }}
+          className="mb-15 pl-15 pr-0"
         />
       ) : null}
       <div
@@ -77,6 +77,7 @@ const FolderPicker = ({
           searchQuery={searchQuery}
           containerTerm={containerTerm}
           setHasToken={setHasToken}
+          className="pl-15"
         />
       </div>
     </>

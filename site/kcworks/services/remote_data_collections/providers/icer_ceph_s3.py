@@ -26,6 +26,7 @@ from flask import current_app
 from kcworks.services.remote_data_collections.errors import ProviderError
 
 BUCKETS_API_URL = "https://projects.garden.icer.msu.edu/ceph-s3/api/v1/buckets/"
+USERS_API_URL = "https://projects.garden.icer.msu.edu/ceph-s3/api/v1/users/"
 PROVISIONING_TOKEN_ENV = "ICER_DATA_HUB_PROVISIONING_TOKEN"
 # (connect timeout, read timeout) — avoid hanging until the reverse proxy 504s.
 ICER_REQUEST_TIMEOUT = (3, 10)
@@ -51,6 +52,68 @@ def _bearer_token() -> str:
             "Server configuration error: Missing provisioning token.",
         )
     return token
+
+
+def check_user_access(
+    *,
+    netid: str,
+    endpoint_config: dict[str, Any],
+    remote_account: Any,
+) -> dict[str, Any]:
+    """Check whether the user is eligible for this institutional server.
+
+    Calls ICER `GET /ceph-s3/api/v1/users/?user_name=…`.
+
+    Args:
+        netid: Parsed institutional NetID (no realm suffix).
+        endpoint_config: The matching `GLOBUS_MAPPED_COLLECTIONS` entry.
+        remote_account: The user's Globus `RemoteAccount` row.
+
+    Returns:
+        Dict including at least `is_eligible` and `is_datahub_user` from ICER.
+
+    Raises:
+        ProviderError: On missing token, unreachable ICER, or non-success
+            ICER responses.
+    """
+    del remote_account  # reserved for future provider config
+    users_url = endpoint_config.get("users_api_url") or USERS_API_URL
+    headers = {"Authorization": f"Bearer {_bearer_token()}"}
+    current_app.logger.info("Checking ICER Data Hub user access for %s", netid)
+
+    try:
+        icer_res = requests.get(
+            users_url,
+            params={"user_name": netid},
+            headers=headers,
+            verify=False,
+            timeout=ICER_REQUEST_TIMEOUT,
+        )
+    except requests.RequestException as err:
+        current_app.logger.error("ICER users API connection failed: %s", err)
+        raise ProviderError(
+            502,
+            "Institutional server is unreachable. Please try again later.",
+        ) from err
+
+    if icer_res.status_code != 200:
+        current_app.logger.error("ICER users API returned error: %s", icer_res.text)
+        raise ProviderError(
+            icer_res.status_code,
+            "Failed to check institutional server access.",
+        )
+
+    payload = icer_res.json()
+    if not isinstance(payload, dict):
+        raise ProviderError(
+            502,
+            "Institutional server returned an unexpected access payload.",
+        )
+    return {
+        "user_name": payload.get("user_name", netid),
+        "is_datahub_user": bool(payload.get("is_datahub_user")),
+        "is_eligible": bool(payload.get("is_eligible")),
+    }
 
 
 def list_root(

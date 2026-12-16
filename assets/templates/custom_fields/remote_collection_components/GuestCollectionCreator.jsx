@@ -9,7 +9,7 @@
 // MIT License; see LICENSE file for more details.
 
 import React, { useState } from "react";
-import { Button, Checkbox, Input, Message } from "semantic-ui-react";
+import { Button, Checkbox, Input, Message, Segment } from "semantic-ui-react";
 
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import apiClient from "@js/kcworks/utils/apiClient";
@@ -76,73 +76,76 @@ const GuestCollectionCreator = ({
   return (
     <div
       style={{
-        padding: "15px",
-        backgroundColor: "#f8f8f9",
-        border: "1px solid #d4d4d5",
-        borderRadius: "4px",
+        position: "absolute",
+        inset: "8px",
+        zIndex: 10,
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: "15px",
-        }}
-      >
-        <h5 className="ui header" style={{ margin: 0 }}>
-          Create a New Guest Collection
-        </h5>
-        <Button size="mini" basic onClick={() => setSelectedFolder(null)}>
-          Cancel
-        </Button>
-      </div>
-      <div style={{ marginBottom: "15px" }}>
-        <strong>
-          {i18next.t("Target {{container}}:", {
-            container: containerTerm,
-          })}
-        </strong>{" "}
-        <code style={{ color: "#2185d0" }}>{selectedFolder}</code>
-      </div>
-      <div className="field">
-        <label htmlFor="newGuestCollectionName">Guest Collection Name</label>
-        <Input
-          id="newGuestCollectionName"
-          placeholder="e.g., My Research Data"
-          value={bucketName}
-          onChange={(e) => setBucketName(e.target.value)}
-          fluid
-        />
-      </div>
-      <div className="field" style={{ marginTop: "15px", marginBottom: "15px" }}>
-        <Checkbox
-          toggle
-          label={isPublic ? "Public Collection" : "Private Collection"}
-          checked={isPublic}
-          onChange={(e, { checked }) => setIsPublic(checked)}
-        />
-        <p
+      <Segment raised style={{ margin: 0, flex: 1, overflowY: "auto" }}>
+        <div
           style={{
-            fontSize: "0.85em",
-            color: "gray",
-            marginTop: "5px",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            marginBottom: "15px",
           }}
         >
-          {isPublic
-            ? "Anyone with the link can access this collection."
-            : "Only you and users you grant access to can view this."}
-        </p>
-      </div>
-      {gcCreationError && <Message negative>{gcCreationError}</Message>}
-      <Button
-        primary
-        disabled={!bucketName || isCreatingGC}
-        loading={isCreatingGC}
-        onClick={handleCreateGuestCollection}
-      >
-        Create & Link Collection
-      </Button>
+          <h5 className="ui header" style={{ margin: 0 }}>
+            Create a New Guest Collection
+          </h5>
+          <Button size="mini" basic onClick={() => setSelectedFolder(null)}>
+            Cancel
+          </Button>
+        </div>
+        <div style={{ marginBottom: "15px" }}>
+          <strong>
+            {i18next.t("Target {{container}}:", {
+              container: containerTerm,
+            })}
+          </strong>{" "}
+          <code style={{ color: "#2185d0" }}>{selectedFolder}</code>
+        </div>
+        <div className="field">
+          <label htmlFor="newGuestCollectionName">Guest Collection Name</label>
+          <Input
+            id="newGuestCollectionName"
+            placeholder="e.g., My Research Data"
+            value={bucketName}
+            onChange={(e) => setBucketName(e.target.value)}
+            fluid
+          />
+        </div>
+        <div className="field" style={{ marginTop: "15px", marginBottom: "15px" }}>
+          <Checkbox
+            toggle
+            label={isPublic ? "Public Collection" : "Private Collection"}
+            checked={isPublic}
+            onChange={(e, { checked }) => setIsPublic(checked)}
+          />
+          <p
+            style={{
+              fontSize: "0.85em",
+              color: "gray",
+              marginTop: "5px",
+            }}
+          >
+            {isPublic
+              ? "Anyone with the link can access this collection."
+              : "Only you and users you grant access to can view this."}
+          </p>
+        </div>
+        {gcCreationError && <Message negative>{gcCreationError}</Message>}
+        <Button
+          primary
+          disabled={!bucketName || isCreatingGC}
+          loading={isCreatingGC}
+          onClick={handleCreateGuestCollection}
+        >
+          Create & Link Collection
+        </Button>
+      </Segment>
     </div>
   );
 };

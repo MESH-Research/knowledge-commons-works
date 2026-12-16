@@ -54,6 +54,34 @@ class GlobusForbiddenError(Exception):
     """
 
 
+class GlobusConsentRequiredError(Exception):
+    """Missing Globus consent / scoped token for a host or mapped collection.
+
+    Distinct from `GlobusAuthRequiredError` (no Globus link / expired session)
+    and `GlobusForbiddenError` (linked but not permitted). The UI should send
+    the user through scoped `/globus/login/start` with the given IDs.
+
+    Args:
+        message: Client-facing error message.
+        host_id: GCS host endpoint UUID needing `manage_collections` (optional).
+        mapped_collection_id: Mapped collection UUID needing `data_access`
+            (optional).
+    """
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        host_id: str | None = None,
+        mapped_collection_id: str | None = None,
+    ) -> None:
+        """Initialize with message and optional scope target IDs."""
+        self.message = message
+        self.host_id = host_id
+        self.mapped_collection_id = mapped_collection_id
+        super().__init__(message)
+
+
 class GlobusClientError(Exception):
     """Error class for other Globus API 4xx responses (e.g. 404).
 

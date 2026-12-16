@@ -133,7 +133,7 @@ const GuestCollectionUI = ({
                   </>
                 )}
               </Menu>
-              <Segment basic>
+              <Segment basic className="pb-0">
                 {activeTab === GUEST_COLLECTION_TABS.EXISTING_GUEST && (
                   <GuestCollectionSelector
                     {...{

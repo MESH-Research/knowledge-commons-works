@@ -1,10 +1,12 @@
 """Custom field for a linked Globus remote data collection.
 
-Adds the ``kcr:remote_data_collection`` field with nested identifiers:
+Adds the `kcr:remote_data_collection` field with nested identifiers:
 
-- ``host_endpoint_id`` — Globus host / server endpoint ID.
-- ``mapped_collection_id`` — Globus mapped collection ID.
-- ``guest_collection_id`` — Globus guest (shared) collection ID.
+- `host_endpoint_id` — Globus host / server endpoint ID, or the sentinel
+  `globus_connect_personal` when the linked collections are Globus Connect
+  Personal (GCP) mapped collections (no real parent host).
+- `mapped_collection_id` — Globus mapped collection ID.
+- `guest_collection_id` — Globus guest (shared) collection ID.
 """
 
 from invenio_i18n import lazy_gettext as _

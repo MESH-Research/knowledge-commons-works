@@ -29,7 +29,7 @@ const GlobusExternalLinkButton = ({ href, ariaLabel }) => (
     basic
     compact
     icon="external alternate"
-    className="ml-5"
+    className="ml-5 transparent"
     aria-label={ariaLabel || i18next.t("Open in Globus")}
   />
 );

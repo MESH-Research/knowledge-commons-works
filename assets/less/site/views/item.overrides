@@ -116,6 +116,69 @@
   }
 }
 
+.ui.list {
+  &.file-tree {
+    .item {
+      line-height: 1.5rem;
+    }
+    .file-tree-select-slot {
+      position: relative;
+
+      .ui.button.file-tree-select-sizer {
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .ui.button.file-tree-select {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 100%;
+        margin: 0;
+      }
+    }
+
+    .item.file-tree-row {
+      line-height: 1.5rem;
+
+      > .file-tree-subtree-loader {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1.5rem;
+        padding-right: 0.25em;
+        vertical-align: middle;
+      }
+
+      .header {
+        font-weight: normal;
+      }
+      &.folder-row {
+        > .icon.file-tree-folder-icon {
+          color: @gold;
+        }
+        .header {
+          cursor: pointer;
+          &:hover,
+          &:focus,
+          &:focus-within {
+            font-weight: bold;
+          }
+        }
+      }
+
+      /* Depth indent for folders and file leaves. 10px step at 16px root → 0.625rem. */
+      .file-tree-indent(@max, @i: 0) when (@i =< @max) {
+        &.file-tree-indent-@{i} {
+          padding-left: (unit((10 / @emSize), rem) * @i);
+        }
+        .file-tree-indent(@max, (@i + 1));
+      }
+      .file-tree-indent(12);
+    }
+  }
+}
+
 // Carousel slides are `.card-set-wrapper.carousel-item` (see card.overrides).
 
 #communities-search {

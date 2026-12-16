@@ -15,11 +15,45 @@ const EDITING_STEP = /** @type {const} */ ({
   NONE: null,
 });
 
+/**
+ * Synthetic Formik `host_endpoint_id` for Globus Connect Personal.
+ *
+ * GCP mapped collections have no real parent host; the deposit UI groups them
+ * under this sentinel so they appear as mapped-collection choices.
+ */
+const GCP_HOST_SENTINEL = "globus_connect_personal";
+
+/** Display label for the GCP server option. */
+const GCP_HOST_DISPLAY_NAME = "Globus Connect Personal";
+
 /** Fallback Globus Web App base URL when a server has no configured domain. */
 const GLOBUS_APP_BASE_URL = "https://app.globus.org";
 
-const kcworksAuthStartURL = (next_url = "/") => {
-  return `/globus/login/start?next=${encodeURIComponent(next_url)}`;
+/**
+ * Whether a host id is the GCP sentinel (not a Globus UUID).
+ *
+ * @param {string|undefined|null} hostId
+ * @returns {boolean}
+ */
+const isGcpHostSentinel = (hostId) => hostId === GCP_HOST_SENTINEL;
+
+/**
+ * Whether an endpoint document is a GCP mapped collection.
+ *
+ * @param {object|undefined|null} ep
+ * @returns {boolean}
+ */
+const isGcpMappedCollection = (ep) => ep?.entity_type === "GCP_mapped_collection";
+
+const kcworksAuthStartURL = (next_url = "/", { hostId, mappedCollectionId } = {}) => {
+  const params = new URLSearchParams({ next: next_url });
+  if (hostId) {
+    params.set("host_id", hostId);
+  }
+  if (mappedCollectionId) {
+    params.set("mapped_collection_id", mappedCollectionId);
+  }
+  return `/globus/login/start?${params.toString()}`;
 };
 
 /**
@@ -29,6 +63,15 @@ const kcworksAuthStartURL = (next_url = "/") => {
  * @returns {boolean}
  */
 const isGlobusAuthRequired = (err) => err?.response?.data?.code === "globus_auth_required";
+
+/**
+ * Whether an API error is a Globus additional-consent signal.
+ *
+ * @param {unknown} err Axios-style error (or similar) with `response.data.code`.
+ * @returns {boolean}
+ */
+const isGlobusConsentRequired = (err) =>
+  err?.response?.data?.code === "globus_consent_required";
 
 /**
  * Normalize a Globus app base URL (configured domain or fallback).
@@ -76,11 +119,16 @@ const globusFileManagerUrl = (collectionId, path, domain) => {
 
 export {
   EDITING_STEP,
+  GCP_HOST_DISPLAY_NAME,
+  GCP_HOST_SENTINEL,
   GLOBUS_APP_BASE_URL,
   globusCollectionOverviewUrl,
   globusConsoleEndpointUrl,
   globusFileManagerUrl,
+  isGcpHostSentinel,
+  isGcpMappedCollection,
   isGlobusAuthRequired,
+  isGlobusConsentRequired,
   kcworksAuthStartURL,
   resolveGlobusAppBaseUrl,
 };

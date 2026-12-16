@@ -13,7 +13,7 @@ import { Button, Icon, List, Popup } from "semantic-ui-react";
 import { Trans } from "react-i18next";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import apiClient from "@js/kcworks/utils/apiClient";
-import { formatSizeGb } from "@js/kcworks/utils/formatSizeGb";
+import { formatSizeGb, formatSizeBytes } from "@js/kcworks/utils/formatSize";
 
 import {
   globusFileManagerUrl as buildGlobusFileManagerUrl,
@@ -51,6 +51,126 @@ const isDirectoryEntry = (item) => {
 };
 
 /**
+ * Semantic UI file-type icons keyed by lowercase extension.
+ *
+ * Names are Font Awesome 4 icons that Semantic UI ships. Unknown types fall
+ * back to `file outline`.
+ *
+ * @type {Record<string, string>}
+ */
+const FILE_ICON_BY_EXT = {
+  pdf: "file pdf outline",
+  jpg: "file image outline",
+  jpeg: "file image outline",
+  png: "file image outline",
+  gif: "file image outline",
+  svg: "file image outline",
+  webp: "file image outline",
+  tif: "file image outline",
+  tiff: "file image outline",
+  bmp: "file image outline",
+  ico: "file image outline",
+  mp4: "file video outline",
+  m4v: "file video outline",
+  mov: "file video outline",
+  avi: "file video outline",
+  mkv: "file video outline",
+  webm: "file video outline",
+  wmv: "file video outline",
+  mpg: "file video outline",
+  mpeg: "file video outline",
+  mp3: "file audio outline",
+  wav: "file audio outline",
+  flac: "file audio outline",
+  ogg: "file audio outline",
+  aac: "file audio outline",
+  m4a: "file audio outline",
+  wma: "file audio outline",
+  zip: "file archive outline",
+  tar: "file archive outline",
+  gz: "file archive outline",
+  tgz: "file archive outline",
+  bz2: "file archive outline",
+  xz: "file archive outline",
+  "7z": "file archive outline",
+  rar: "file archive outline",
+  xls: "file excel outline",
+  xlsx: "file excel outline",
+  xlsm: "file excel outline",
+  ods: "file excel outline",
+  csv: "file excel outline",
+  tsv: "file excel outline",
+  doc: "file word outline",
+  docx: "file word outline",
+  odt: "file word outline",
+  rtf: "file word outline",
+  ppt: "file powerpoint outline",
+  pptx: "file powerpoint outline",
+  odp: "file powerpoint outline",
+  js: "file code outline",
+  jsx: "file code outline",
+  ts: "file code outline",
+  tsx: "file code outline",
+  py: "file code outline",
+  r: "file code outline",
+  rb: "file code outline",
+  java: "file code outline",
+  c: "file code outline",
+  cc: "file code outline",
+  cpp: "file code outline",
+  h: "file code outline",
+  cs: "file code outline",
+  go: "file code outline",
+  rs: "file code outline",
+  php: "file code outline",
+  sh: "file code outline",
+  json: "file code outline",
+  xml: "file code outline",
+  html: "file code outline",
+  htm: "file code outline",
+  css: "file code outline",
+  scss: "file code outline",
+  less: "file code outline",
+  yml: "file code outline",
+  yaml: "file code outline",
+  toml: "file code outline",
+  sql: "file code outline",
+  ipynb: "file code outline",
+  txt: "file text",
+  md: "file text",
+  rst: "file text",
+  log: "file text",
+  tex: "file text",
+};
+
+/**
+ * Lowercase extension, including compound archive suffixes such as `tar.gz`.
+ *
+ * @param {string} name
+ * @returns {string}
+ */
+const fileExtension = (name) => {
+  const lower = String(name || "").toLowerCase();
+  const compound = lower.match(/\.(tar\.(?:gz|bz2|xz)|tgz|tbz2)$/);
+  if (compound) {
+    return compound[1];
+  }
+  const dot = lower.lastIndexOf(".");
+  if (dot <= 0 || dot === lower.length - 1) {
+    return "";
+  }
+  return lower.slice(dot + 1);
+};
+
+/**
+ * Semantic UI icon name for a listing file, based on its extension.
+ *
+ * @param {string} name
+ * @returns {string}
+ */
+const fileIconName = (name) => FILE_ICON_BY_EXT[fileExtension(name)] || "file outline";
+
+/**
  * Normalize an `ls` payload to an array of entries.
  *
  * @param {unknown} data
@@ -69,24 +189,24 @@ const asListingArray = (data) => {
 /**
  * List a folder via Globus. Used for access probes and child prefetch.
  *
+ * Auth failures here must not flip the deposit Globus login gate: parallel
+ * folder probes can return intermittent 401s while the root listing (and
+ * sibling probes) still succeed. Root listing auth is handled in
+ * `useGlobusRootFiles`.
+ *
  * @param {string} endpointId
  * @param {string} path
- * @param {Function} [setHasToken] Deposit-form gate; flips to Globus login on auth failure.
  * @returns {Promise<{ ok: boolean, children: object[]|null }>}
  */
-const fetchFolderListing = async (endpointId, path, setHasToken) => {
+const fetchFolderListing = async (endpointId, path) => {
   try {
     const response = await apiClient.get(`/api/globus/ls/${endpointId}`, {
       params: { path },
     });
     return { ok: true, children: asListingArray(response.data) };
   } catch (err) {
-    if (isGlobusAuthRequired(err) && setHasToken) {
-      setHasToken(false);
-      return { ok: false, children: null };
-    }
     const status = err.response?.status;
-    if (status !== 401 && status !== 403) {
+    if (status !== 401 && status !== 403 && !isGlobusAuthRequired(err)) {
       console.error("Failed to list folder:", err);
     }
     return { ok: false, children: null };
@@ -170,16 +290,9 @@ const insertInOriginalOrder = (prev, item, order) => {
  * @param {string} endpointId
  * @param {string} [parentPath="/"]
  * @param {boolean} [probeDirectories=true]
- * @param {Function} [setHasToken] Deposit-form gate; flips to Globus login on auth failure.
  * @returns {{ accessibleItems: object[], isChecking: boolean }}
  */
-const useAccessibleItems = (
-  items,
-  endpointId,
-  parentPath = "/",
-  probeDirectories = true,
-  setHasToken
-) => {
+const useAccessibleItems = (items, endpointId, parentPath = "/", probeDirectories = true) => {
   const [accessibleItems, setAccessibleItems] = useState([]);
   const [isChecking, setIsChecking] = useState(false);
 
@@ -217,7 +330,7 @@ const useAccessibleItems = (
     Promise.all(
       toProbe.map(async (item) => {
         const path = childItemPath(parentPath, item.name);
-        const { ok, children } = await fetchFolderListing(endpointId, path, setHasToken);
+        const { ok, children } = await fetchFolderListing(endpointId, path);
         if (ok && !cancelled) {
           setAccessibleItems((prev) =>
             insertInOriginalOrder(prev, { ...item, prefetchedChildren: children }, order)
@@ -235,7 +348,7 @@ const useAccessibleItems = (
     };
     // itemsSignature captures items contents; `items` used inside intentionally.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [itemsSignature, endpointId, parentPath, probeDirectories, setHasToken]);
+  }, [itemsSignature, endpointId, parentPath, probeDirectories]);
 
   return { accessibleItems, isChecking };
 };
@@ -314,7 +427,7 @@ const TreeItem = ({
 
   const childItems = isOpen && rawChildren ? rawChildren : [];
   const { accessibleItems: accessibleChildren, isChecking: isCheckingChildren } =
-    useAccessibleItems(childItems, endpointId, currentItemPath, probeDirectories, setHasToken);
+    useAccessibleItems(childItems, endpointId, currentItemPath, probeDirectories);
 
   // If children have not been pre-fetched (in access probe), fetch them from LS
   const ensureChildren = useCallback(async () => {
@@ -326,11 +439,7 @@ const TreeItem = ({
       return childrenFetchRef.current;
     }
     childrenFetchRef.current = (async () => {
-      const { ok, children } = await fetchFolderListing(
-        endpointId,
-        currentItemPath,
-        setHasToken
-      );
+      const { ok, children } = await fetchFolderListing(endpointId, currentItemPath);
       const listing = ok ? children || [] : [];
       if (ok) {
         console.log("Fetched folder contents:", listing);
@@ -342,7 +451,7 @@ const TreeItem = ({
       childrenFetchRef.current = null;
     });
     return childrenFetchRef.current;
-  }, [rawChildren, endpointId, currentItemPath, setHasToken]);
+  }, [rawChildren, endpointId, currentItemPath]);
 
   // Prefer children captured during the access probe when the row appears.
   useEffect(() => {
@@ -430,10 +539,12 @@ const TreeItem = ({
     onSelectFolder(currentItemPath);
   };
 
-  const sizeLabel = formatSizeGb(item.size_gb);
+  const sizeLabel = item.size_gb ? formatSizeGb(item.size_gb) : formatSizeBytes(item.size);
   const childrenReady = !loading && rawChildren !== null;
   const showEmpty =
     isOpen && childrenReady && !isCheckingChildren && accessibleChildren.length === 0;
+  const indentClass = `file-tree-indent-${Math.min(Math.max(depth, 0), 12)}`;
+  const childIndentClass = `file-tree-indent-${Math.min(Math.max(depth + 1, 0), 12)}`;
 
   const globusLink = (
     <Popup
@@ -446,18 +557,51 @@ const TreeItem = ({
     />
   );
 
+  // Reserve the Select / Selected column so file Globus links line up with folders.
+  const folderSelectSlot = allowFolderSelect ? (
+    <List.Content
+      floated="right"
+      className="file-tree-select-slot"
+      aria-hidden={!isDirectory}
+    >
+      <Button
+        size="mini"
+        compact
+        className="file-tree-select-sizer"
+        tabIndex={-1}
+        aria-hidden="true"
+      >
+        Selected
+      </Button>
+      {isDirectory && (
+        <Button
+          size="mini"
+          compact
+          color={selectedFolder === currentItemPath ? "blue" : null}
+          onClick={handleSelectClick}
+          className="file-tree-select"
+        >
+          {selectedFolder === currentItemPath ? "Selected" : "Select"}
+        </Button>
+      )}
+    </List.Content>
+  ) : null;
+
   if (!isDirectory) {
     return (
       <List.Item
         role="treeitem"
         aria-level={depth + 1}
-        className="middle aligned file-tree-row pt-5 pb-5"
+        className={`middle aligned file-tree-row pt-5 pb-5 ${indentClass}`}
         onClick={handleFileClick}
       >
-        <Icon name="file outline" />
+        {folderSelectSlot}
+        <Icon name={fileIconName(item.name)} />
         <List.Content>
           {globusLink}
-          <List.Header as="span">{item.name}</List.Header>
+          <List.Header as="span" className="pl-5">
+            {item.name}
+          </List.Header>
         </List.Content>
       </List.Item>
     );
@@ -468,38 +612,33 @@ const TreeItem = ({
       role="treeitem"
       aria-expanded={isOpen}
       aria-level={depth + 1}
-      className="middle aligned file-tree-row mt-0 pt-5 pb-5"
-      style={{ paddingLeft: `${10 * depth}px` }}
+      className={`middle aligned file-tree-row folder-row mt-0 pt-5 pb-5 ${indentClass}`}
       onClick={handleFolderToggle}
     >
-      {allowFolderSelect && (
-        <List.Content floated="right">
-          <Button
-            size="mini"
-            compact
-            color={selectedFolder === currentItemPath ? "blue" : null}
-            onClick={handleSelectClick}
-            className="right floated"
-          >
-            {selectedFolder === currentItemPath ? "Selected" : "Select"}
-          </Button>
-        </List.Content>
-      )}
-      <Icon name={isOpen ? "folder open" : "folder"} />
+      {folderSelectSlot}
+      <Icon name={isOpen ? "folder open" : "folder"} className="file-tree-folder-icon" />
       <List.Content>
         <List.Header as="span">
           {item.name}
           {globusLink}
+          {sizeLabel && <List.Description className="muted ml-15">({sizeLabel})</List.Description>}
         </List.Header>
-        {sizeLabel && <List.Description>({sizeLabel})</List.Description>}
-        {showEmpty && <span>(Empty)</span>}
+        {showEmpty && <div className="mt-15">(Empty)</div>}
       </List.Content>
 
       {isOpen && (
-        <List.List role="group">
+        <List.List role="group" className="pt-0">
           {(loading || rawChildren === null || isCheckingChildren) && (
-            <List.Item>
-              <div className="ui active centered inline loader mt-10 mb-10" />
+            <List.Item
+              role="treeitem"
+              aria-level={depth + 2}
+              className={`middle aligned file-tree-row pt-5 pb-5 ${childIndentClass}`}
+            >
+              {folderSelectSlot}
+              <div
+                className="ui mini active inline loader file-tree-subtree-loader"
+                aria-label="Loading"
+              />
             </List.Item>
           )}
           {childrenReady &&
@@ -537,6 +676,7 @@ const FileTree = ({
   probeDirectories = true,
   setHasToken,
   depth = 0,
+  className = undefined,
 }) => {
   const filteredFiles = useMemo(() => {
     const files = asListingArray(initialFiles);
@@ -550,9 +690,10 @@ const FileTree = ({
     filteredFiles,
     endpointId,
     "/",
-    probeDirectories,
-    setHasToken
+    probeDirectories
   );
+
+  console.log("accessibleItems", accessibleItems);
 
   // Keep API compat for callers that pass fieldPath.
   void fieldPath;
@@ -560,11 +701,11 @@ const FileTree = ({
   const effectiveContainerTerm = depth === 0 ? containerTerm : i18next.t("folder");
 
   return (
-    <div className="field mt-10">
-      {isChecking && <div className="ui active centered inline loader mt-10 mb-10" />}
+    <div className={`field ${className}`}>
+      {isChecking && <div className="ui active centered inline loader mt-20 mb-10" />}
 
       {accessibleItems.length > 0 && (
-        <List relaxed divided verticalAlign="middle" role="tree" className="file-tree">
+        <List relaxed verticalAlign="middle" role="tree" className="file-tree">
           {accessibleItems.map((item, index) => (
             <TreeItem
               key={`suggested-${itemKey(item)}-${index}`}

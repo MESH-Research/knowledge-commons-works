@@ -14,6 +14,7 @@ from invenio_oauthclient.proxies import current_oauthclient
 from kcworks.services.remote_data_collections.errors import (
     GlobusAuthRequiredError,
     GlobusClientError,
+    GlobusConsentRequiredError,
     GlobusForbiddenError,
     GlobusRequestFailedError,
     ProviderError,
@@ -21,6 +22,84 @@ from kcworks.services.remote_data_collections.errors import (
 from kcworks.services.remote_data_collections.globus_api import (
     GlobusAPIOAuthSettingsHelper as GlobusHelper,
 )
+from kcworks.services.remote_data_collections.scopes import gcs_token_type
+from kcworks.services.remote_data_collections.transfer_endpoint import (
+    GCP_HOST_SENTINEL,
+    is_globus_uuid,
+    normalize_transfer_endpoint,
+)
+
+
+def _user_in_audience_group(group_name: str | None) -> bool:
+    """Whether the current user has the named Invenio role/group.
+
+    Args:
+        group_name: Role name from `audience_group` config (e.g. `msu_commons`).
+
+    Returns:
+        True if the user has that role.
+    """
+    if not group_name:
+        return False
+    roles = getattr(current_user, "roles", None) or []
+    return any(getattr(role, "name", None) == group_name for role in roles)
+
+
+def _resolve_configured_server_access(
+    *,
+    endpoint_config: dict[str, Any],
+    netid: str,
+    remote_account: Any,
+) -> tuple[str, str | None]:
+    """Decide enabled / disabled / hidden for a configured institutional server.
+
+    Args:
+        endpoint_config: One `GLOBUS_MAPPED_COLLECTIONS` entry.
+        netid: User NetID for the access-check callable.
+        remote_account: Globus `RemoteAccount` row.
+
+    Returns:
+        `(server_access, access_denied_message)` where `server_access` is
+        `enabled`, `disabled`, or `hidden`.
+    """
+    check_path = endpoint_config.get("check_server_access")
+    if not check_path:
+        return "enabled", None
+
+    try:
+        check_fn = obj_or_import_string(check_path)
+        result = check_fn(
+            netid=netid,
+            endpoint_config=endpoint_config,
+            remote_account=remote_account,
+        )
+        is_eligible = (
+            bool(result.get("is_eligible")) if isinstance(result, dict) else False
+        )
+    except ProviderError as err:
+        current_app.logger.warning(
+            "Configured server access check failed for %s: %s",
+            endpoint_config.get("id"),
+            err,
+        )
+        is_eligible = False
+    except Exception as err:  # noqa: BLE001 — gate must not break endpoints list
+        current_app.logger.exception(
+            "Unexpected error in server access check for %s: %s",
+            endpoint_config.get("id"),
+            err,
+        )
+        is_eligible = False
+
+    if is_eligible:
+        return "enabled", None
+
+    message = endpoint_config.get("access_denied_message") or (
+        "For access to this storage server, contact the administrators."
+    )
+    if _user_in_audience_group(endpoint_config.get("audience_group")):
+        return "disabled", message
+    return "hidden", None
 
 
 class GlobusEndpointInfo(View):
@@ -111,6 +190,17 @@ class GlobusEndpointInfo(View):
         endpoint_data = data.get("DATA", []) if isinstance(data, dict) else []
 
         static_endpoints = current_app.config.get("GLOBUS_MAPPED_COLLECTIONS", {})
+        access_by_mapped_id: dict[str, tuple[str, str | None]] = {}
+        for _, config_info in static_endpoints.items():
+            mapped_id = config_info.get("id")
+            if not mapped_id:
+                continue
+            access_by_mapped_id[mapped_id] = _resolve_configured_server_access(
+                endpoint_config=config_info,
+                netid=netid,
+                remote_account=remote_account,
+            )
+
         for ep in endpoint_data:
             current_app.logger.error(ep)
             ep_id = ep.get("id")
@@ -122,12 +212,26 @@ class GlobusEndpointInfo(View):
                         ep["domain"] = config_info["domain"]
                     if config_info.get("subfolder_creation"):
                         ep["subfolder_creation"] = config_info["subfolder_creation"]
+                    access, denied_msg = access_by_mapped_id.get(
+                        ep_id, ("enabled", None)
+                    )
+                    ep["server_access"] = access
+                    if denied_msg:
+                        ep["access_denied_message"] = denied_msg
                     break
 
         for _, ep_info in static_endpoints.items():
-            if not any(ep.get("id") == ep_info["id"] for ep in endpoint_data):
+            mapped_id = ep_info["id"]
+            access, denied_msg = access_by_mapped_id.get(mapped_id, ("enabled", None))
+            if access == "hidden":
+                # Drop any search hit we already enriched as hidden.
+                endpoint_data = [
+                    ep for ep in endpoint_data if ep.get("id") != mapped_id
+                ]
+                continue
+            if not any(ep.get("id") == mapped_id for ep in endpoint_data):
                 synthetic = {
-                    "id": ep_info["id"],
+                    "id": mapped_id,
                     "display_name": ep_info["display_name"],
                     "entity_type": "GCSv5_mapped_collection",
                     "container_term": ep_info.get("container_term", "Folder"),
@@ -136,7 +240,10 @@ class GlobusEndpointInfo(View):
                     "non_functional_endpoint_display_name": ep_info.get(
                         "host_display_name"
                     ),
+                    "server_access": access,
                 }
+                if denied_msg:
+                    synthetic["access_denied_message"] = denied_msg
                 if ep_info.get("subfolder_creation"):
                     synthetic["subfolder_creation"] = ep_info["subfolder_creation"]
                 endpoint_data.append(synthetic)
@@ -247,6 +354,86 @@ class GlobusFolderLS(View):
         )
 
 
+def _fetch_transfer_endpoint(endpoint_id: str) -> dict[str, Any]:
+    """Fetch a Transfer endpoint document for the current user.
+
+    Args:
+        endpoint_id: Globus endpoint or collection UUID.
+
+    Returns:
+        Parsed Transfer endpoint JSON object.
+
+    Raises:
+        GlobusAuthRequiredError: Missing link/token or Globus 401.
+        GlobusConsentRequiredError: ConsentRequired in a 403 body.
+        GlobusForbiddenError: Globus 403 without consent required.
+        GlobusRequestFailedError: Globus 5xx.
+        GlobusClientError: Other Globus 4xx (including not found).
+    """
+    remote_account = RemoteAccount.query.filter_by(
+        user_id=current_user.get_id()
+    ).first()
+    if not remote_account:
+        raise GlobusAuthRequiredError(
+            "Globus remote account not linked for this user."
+        )
+
+    transfer_token = RemoteToken.get(
+        user_id=current_user.get_id(),
+        client_id=remote_account.client_id,
+        token_type="transfer",
+    )
+    if not transfer_token:
+        raise GlobusAuthRequiredError("No transfer token found for user.")
+
+    info_url = GlobusHelper.transfer_endpoint_info_url(endpoint_id)
+    headers = {"Authorization": f"Bearer {transfer_token.access_token}"}
+    info_res = requests.get(info_url, headers=headers)
+
+    if info_res.status_code == 200:
+        data = info_res.json()
+        if not isinstance(data, dict):
+            raise GlobusClientError(
+                502,
+                "Globus Transfer API returned an unexpected endpoint payload.",
+            )
+        return data
+
+    details = _globus_response_details(info_res)
+
+    if info_res.status_code == 401:
+        raise GlobusAuthRequiredError(
+            "Globus Transfer API returned 401 for endpoint details. "
+            f"Response: {details}"
+        )
+    if info_res.status_code == 403:
+        if _globus_details_indicate_consent_required(details):
+            raise GlobusConsentRequiredError(
+                "Additional Globus consent is required to use this "
+                "Globus endpoint or collection.",
+                mapped_collection_id=endpoint_id,
+            )
+        raise GlobusForbiddenError(
+            "You do not have permission to use this Globus endpoint or collection."
+        )
+    if info_res.status_code >= 500:
+        raise GlobusRequestFailedError(
+            "Globus Transfer API returned "
+            f"{info_res.status_code} for endpoint details. Response: {details}"
+        )
+    if info_res.status_code == 404:
+        raise GlobusClientError(
+            404,
+            "We could not find a Globus endpoint or collection with that ID.",
+        )
+
+    raise GlobusClientError(
+        info_res.status_code,
+        "Globus Transfer API returned "
+        f"{info_res.status_code} for endpoint details. Response: {details}",
+    )
+
+
 class GlobusEndpointDetail(View):
     """Return Globus Transfer metadata for a single endpoint or collection."""
 
@@ -255,21 +442,189 @@ class GlobusEndpointDetail(View):
     def dispatch_request(
         self, *args: Any, **kwargs: Any
     ) -> Response | tuple[Response, int]:
-        """Fetch endpoint/collection details (e.g. display_name) by id.
+        """Fetch endpoint/collection details by id.
+
+        Propagates Globus auth/consent/forbidden/client errors from the
+        Transfer fetch helper.
 
         Returns:
-            Response: JSON with at least `id` and `display_name`.
-
-        Raises:
-            GlobusAuthRequiredError: if no Globus RemoteAccount/token exists, or
-                Globus returns 401.
-            GlobusForbiddenError: if Globus returns 403.
-            GlobusRequestFailedError: if Globus returns 5xx.
-            GlobusClientError: if Globus returns another 4xx.
+            Response: Normalized endpoint fields including parent IDs.
         """
         endpoint_id = kwargs.get("endpoint_id") or (args[0] if args else None)
         if not endpoint_id:
             return jsonify({"error": "Missing endpoint_id"}), 400
+
+        data = _fetch_transfer_endpoint(endpoint_id)
+        try:
+            normalized = normalize_transfer_endpoint(
+                data, requested_id=endpoint_id
+            )
+        except ValueError:
+            return jsonify(
+                {
+                    "id": data.get("id") or endpoint_id,
+                    "display_name": (
+                        data.get("display_name") or data.get("name") or ""
+                    ),
+                    "entity_type": data.get("entity_type"),
+                    "gcs_manager_url": data.get("gcs_manager_url"),
+                    "non_functional_endpoint_id": data.get(
+                        "non_functional_endpoint_id"
+                    ),
+                    "mapped_collection_id": data.get("mapped_collection_id"),
+                }
+            ), 200
+
+        return jsonify(normalized), 200
+
+
+class GlobusCollectionResolve(View):
+    """Resolve a pasted Globus UUID to host/mapped/guest workflow fields."""
+
+    decorators = [login_required]
+
+    def dispatch_request(self) -> Response | tuple[Response, int]:
+        """Classify a Globus UUID via Transfer and return normalized fields.
+
+        Expects JSON `{ "identifier": "<uuid>" }`. Propagates Globus
+        auth/consent/forbidden errors from the Transfer fetch helper.
+
+        Returns:
+            Response: Normalized resolve payload (`kind`, IDs, consent flag).
+
+        Raises:
+            GlobusClientError: Unrecognized entity type for this workflow.
+        """
+        data = request.get_json(silent=True) or {}
+        identifier = (data.get("identifier") or "").strip()
+        if not identifier:
+            return jsonify(
+                {
+                    "status": 400,
+                    "message": "Missing identifier.",
+                    "code": "globus_client_error",
+                }
+            ), 400
+        if not is_globus_uuid(identifier):
+            return jsonify(
+                {
+                    "status": 400,
+                    "message": (
+                        "Enter a Globus endpoint or collection ID "
+                        "(a UUID)."
+                    ),
+                    "code": "globus_client_error",
+                }
+            ), 400
+
+        raw = _fetch_transfer_endpoint(identifier)
+        try:
+            normalized = normalize_transfer_endpoint(
+                raw, requested_id=identifier
+            )
+        except ValueError:
+            raise GlobusClientError(
+                400,
+                "This Globus ID is not a host, mapped collection, or guest "
+                "collection we can use here.",
+            ) from None
+
+        # Guest link does not need GCS consent just to fill fields.
+        # GCP uses a synthetic host sentinel — never treat it as a GCS host UUID.
+        host_id = normalized.get("host_endpoint_id")
+        if normalized["kind"] == "guest" or host_id == GCP_HOST_SENTINEL:
+            normalized["needs_gcs_consent"] = False
+        elif normalized["needs_gcs_consent"] and host_id:
+            remote_account = RemoteAccount.query.filter_by(
+                user_id=current_user.get_id()
+            ).first()
+            has_gcs = False
+            if remote_account:
+                has_gcs = bool(
+                    RemoteToken.get(
+                        user_id=current_user.get_id(),
+                        client_id=remote_account.client_id,
+                        token_type=gcs_token_type(host_id),
+                    )
+                )
+            normalized["needs_gcs_consent"] = not has_gcs
+
+        return jsonify(normalized), 200
+
+
+def _normalize_gcs_mapped_collection(
+    item: dict[str, Any],
+    *,
+    host_id: str,
+    host_display_name: str | None,
+    gcs_manager_url: str | None,
+) -> dict[str, Any] | None:
+    """Convert a GCS Manager collection document into deposit endpoint shape.
+
+    Args:
+        item: One collection object from GCS Manager list/create responses.
+        host_id: Parent GCS host endpoint UUID.
+        host_display_name: Optional host display name.
+        gcs_manager_url: Manager base URL for this host.
+
+    Returns:
+        Normalized mapped-collection dict, or `None` if not a mapped collection.
+    """
+    collection_type = item.get("collection_type")
+    entity_type = item.get("entity_type")
+    is_mapped = collection_type == "mapped" or entity_type in (
+        "GCSv5_mapped_collection",
+        "mapped_collection",
+    )
+    if collection_type and collection_type != "mapped" and not is_mapped:
+        return None
+
+    collection_id = item.get("id")
+    if not collection_id:
+        return None
+
+    return {
+        "id": collection_id,
+        "display_name": item.get("display_name") or item.get("name") or collection_id,
+        "entity_type": "GCSv5_mapped_collection",
+        "non_functional_endpoint_id": host_id,
+        "non_functional_endpoint_display_name": host_display_name,
+        "gcs_manager_url": gcs_manager_url,
+        "container_term": "Folder",
+    }
+
+
+class GlobusHostCollections(View):
+    """List mapped collections on a GCS host that the user can access."""
+
+    decorators = [login_required]
+
+    def dispatch_request(
+        self, *args: Any, **kwargs: Any
+    ) -> Response | tuple[Response, int]:
+        """List mapped collections for `host_id` via GCS Manager.
+
+        Returns:
+            JSON `{ "collections": [ ... ] }` (possibly empty).
+
+        Raises:
+            GlobusAuthRequiredError: Missing Globus link/token or Globus 401.
+            GlobusConsentRequiredError: Host-scoped GCS token or consent needed.
+            GlobusForbiddenError: User cannot list collections on this host.
+            GlobusRequestFailedError: Globus 5xx.
+            GlobusClientError: Other Globus 4xx.
+        """
+        host_id = kwargs.get("host_id") or (args[0] if args else None)
+        if not host_id:
+            return jsonify({"error": "Missing host_id"}), 400
+        if not is_globus_uuid(host_id):
+            return jsonify(
+                {
+                    "status": 400,
+                    "message": "Host ID must be a Globus UUID.",
+                    "code": "globus_client_error",
+                }
+            ), 400
 
         remote_account = RemoteAccount.query.filter_by(
             user_id=current_user.get_id()
@@ -279,51 +634,96 @@ class GlobusEndpointDetail(View):
                 "Globus remote account not linked for this user."
             )
 
-        transfer_token = RemoteToken.get(
+        host_doc = _fetch_transfer_endpoint(host_id)
+        host_display_name = (
+            host_doc.get("display_name") or host_doc.get("name") or ""
+        )
+        gcs_manager_url = host_doc.get("gcs_manager_url")
+        if not gcs_manager_url:
+            # Personal / non-GCS hosts: nothing to list via Manager.
+            return jsonify({"collections": []}), 200
+
+        gcs_token = RemoteToken.get(
             user_id=current_user.get_id(),
             client_id=remote_account.client_id,
-            token_type="transfer",
+            token_type=gcs_token_type(host_id),
         )
-        if not transfer_token:
-            raise GlobusAuthRequiredError("No transfer token found for user.")
-
-        info_url = GlobusHelper.transfer_endpoint_info_url(endpoint_id)
-        headers = {"Authorization": f"Bearer {transfer_token.access_token}"}
-        info_res = requests.get(info_url, headers=headers)
-
-        if info_res.status_code == 200:
-            data = info_res.json()
-            return jsonify(
-                {
-                    "id": data.get("id") or endpoint_id,
-                    "display_name": data.get("display_name") or data.get("name") or "",
-                    "entity_type": data.get("entity_type"),
-                }
+        if not gcs_token:
+            raise GlobusConsentRequiredError(
+                "Additional Globus consent is required to list collections "
+                "on this server.",
+                host_id=host_id,
             )
 
-        details = _globus_response_details(info_res)
+        list_url = GlobusHelper.gcs_collections_url(gcs_manager_url)
+        headers = {"Authorization": f"Bearer {gcs_token.access_token}"}
+        params = {"filter": "mapped_collections"}
+        list_res = requests.get(list_url, headers=headers, params=params)
 
-        if info_res.status_code == 401:
+        if list_res.status_code == 401:
+            details = _globus_response_details(list_res)
+            if _globus_details_indicate_consent_required(details):
+                raise GlobusConsentRequiredError(
+                    "Additional Globus consent is required to list collections "
+                    "on this server.",
+                    host_id=host_id,
+                )
             raise GlobusAuthRequiredError(
-                "Globus Transfer API returned 401 for endpoint details. "
-                f"Response: {details}"
+                "Globus GCS Manager API returned 401 when listing collections."
             )
-        if info_res.status_code == 403:
+        if list_res.status_code == 403:
+            details = _globus_response_details(list_res)
+            if _globus_details_indicate_consent_required(details):
+                raise GlobusConsentRequiredError(
+                    "Additional Globus consent is required to list collections "
+                    "on this server.",
+                    host_id=host_id,
+                )
             raise GlobusForbiddenError(
-                "Globus Transfer API returned 403 for endpoint details. "
+                "You do not have permission to manage collections on this "
+                "Globus server."
+            )
+        if list_res.status_code >= 500:
+            details = _globus_response_details(list_res)
+            raise GlobusRequestFailedError(
+                "Globus GCS Manager API returned "
+                f"{list_res.status_code} when listing collections. "
                 f"Response: {details}"
             )
-        if info_res.status_code >= 500:
-            raise GlobusRequestFailedError(
-                "Globus Transfer API returned "
-                f"{info_res.status_code} for endpoint details. Response: {details}"
+        if list_res.status_code != 200:
+            details = _globus_response_details(list_res)
+            raise GlobusClientError(
+                list_res.status_code,
+                "Globus GCS Manager API returned "
+                f"{list_res.status_code} when listing collections. "
+                f"Response: {details}",
             )
 
-        raise GlobusClientError(
-            info_res.status_code,
-            "Globus Transfer API returned "
-            f"{info_res.status_code} for endpoint details. Response: {details}",
-        )
+        payload = list_res.json()
+        raw_items: list[Any] = []
+        if isinstance(payload, dict):
+            data = payload.get("data")
+            if isinstance(data, list):
+                raw_items = data
+            elif isinstance(payload.get("DATA"), list):
+                raw_items = payload["DATA"]
+        elif isinstance(payload, list):
+            raw_items = payload
+
+        collections: list[dict[str, Any]] = []
+        for item in raw_items:
+            if not isinstance(item, dict):
+                continue
+            normalized = _normalize_gcs_mapped_collection(
+                item,
+                host_id=host_id,
+                host_display_name=host_display_name or None,
+                gcs_manager_url=gcs_manager_url,
+            )
+            if normalized:
+                collections.append(normalized)
+
+        return jsonify({"collections": collections}), 200
 
 
 class GlobusGuestCollectionProvision(View):
@@ -480,6 +880,36 @@ def _globus_response_details(response: requests.Response) -> dict[str, Any]:
     return {"raw": data}
 
 
+def _globus_details_indicate_consent_required(details: dict[str, Any]) -> bool:
+    """Whether a Globus error payload indicates missing consent/scopes.
+
+    Args:
+        details: Parsed Globus error body from `_globus_response_details`.
+
+    Returns:
+        True if the payload mentions `ConsentRequired` (or equivalent).
+    """
+    code = details.get("code")
+    if code == "ConsentRequired":
+        return True
+    for key in ("message", "detail", "error", "raw"):
+        value = details.get(key)
+        if isinstance(value, str) and "ConsentRequired" in value:
+            return True
+    errors = details.get("errors")
+    if isinstance(errors, list):
+        for item in errors:
+            if not isinstance(item, dict):
+                continue
+            for key in ("code", "detail", "message", "title"):
+                value = item.get(key)
+                if value == "ConsentRequired" or (
+                    isinstance(value, str) and "ConsentRequired" in value
+                ):
+                    return True
+    return False
+
+
 def _gcs_created_collection_id(res_data: dict[str, Any]) -> str | None:
     """Extract the new collection id from a GCS Manager create response.
 
@@ -604,7 +1034,9 @@ class GlobusGuestCollectionCreate(View):
         Raises:
             GlobusAuthRequiredError: if account/tokens are missing, or Globus
                 returns 401.
-            GlobusForbiddenError: if Globus returns 403.
+            GlobusConsentRequiredError: if a host-scoped GCS token or additional
+                Globus consent is required.
+            GlobusForbiddenError: if Globus returns 403 without consent required.
             GlobusRequestFailedError: if Globus returns 5xx.
             GlobusClientError: if Globus returns another 4xx.
         """
@@ -634,14 +1066,9 @@ class GlobusGuestCollectionCreate(View):
             client_id=remote_account.client_id,
             token_type="transfer",
         )
-        gcs_token = RemoteToken.get(
-            user_id=current_user.get_id(),
-            client_id=remote_account.client_id,
-            token_type="gcs_datahub",
-        )
-        if not transfer_token or not gcs_token:
+        if not transfer_token:
             current_app.logger.warning(
-                "Missing required Globus tokens (Transfer or GCS) for user."
+                "Missing Globus Transfer token for user."
             )
             raise GlobusAuthRequiredError(
                 "Missing Globus permissions. Please reconnect Globus."
@@ -665,9 +1092,15 @@ class GlobusGuestCollectionCreate(View):
                     f"collection {mapped_collection_id}. Response: {details}"
                 )
             if ep_response.status_code == 403:
+                if _globus_details_indicate_consent_required(details):
+                    raise GlobusConsentRequiredError(
+                        "Additional Globus consent is required to use this "
+                        "mapped collection.",
+                        mapped_collection_id=mapped_collection_id,
+                    )
                 raise GlobusForbiddenError(
-                    "Globus Transfer API returned 403 when fetching mapped "
-                    f"collection {mapped_collection_id}. Response: {details}"
+                    "You do not have permission to use this Globus endpoint "
+                    "or collection."
                 )
             if ep_response.status_code >= 500:
                 raise GlobusRequestFailedError(
@@ -682,7 +1115,9 @@ class GlobusGuestCollectionCreate(View):
                 f"{mapped_collection_id}. Response: {details}",
             )
 
-        gcs_manager_url = ep_response.json().get("gcs_manager_url")
+        ep_data = ep_response.json()
+        gcs_manager_url = ep_data.get("gcs_manager_url")
+        host_id = ep_data.get("non_functional_endpoint_id")
         if not gcs_manager_url:
             return jsonify(
                 {
@@ -692,6 +1127,28 @@ class GlobusGuestCollectionCreate(View):
                     )
                 }
             ), 400
+        if not host_id:
+            return jsonify(
+                {
+                    "error": (
+                        "The selected Globus collection does not identify a "
+                        "parent host endpoint."
+                    )
+                }
+            ), 400
+
+        gcs_token = RemoteToken.get(
+            user_id=current_user.get_id(),
+            client_id=remote_account.client_id,
+            token_type=gcs_token_type(host_id),
+        )
+        if not gcs_token:
+            raise GlobusConsentRequiredError(
+                "Additional Globus consent is required to manage collections "
+                "on this server.",
+                host_id=host_id,
+                mapped_collection_id=mapped_collection_id,
+            )
 
         create_url = GlobusHelper.gcs_collections_url(gcs_manager_url)
         headers = {
@@ -742,14 +1199,28 @@ class GlobusGuestCollectionCreate(View):
             error_details,
         )
         if response.status_code == 401:
+            if _globus_details_indicate_consent_required(error_details):
+                raise GlobusConsentRequiredError(
+                    "Additional Globus consent is required to create a guest "
+                    "collection on this server.",
+                    host_id=host_id,
+                    mapped_collection_id=mapped_collection_id,
+                )
             raise GlobusAuthRequiredError(
                 "Globus GCS Manager API returned 401 when creating a guest "
                 f"collection. Response: {error_details}"
             )
         if response.status_code == 403:
+            if _globus_details_indicate_consent_required(error_details):
+                raise GlobusConsentRequiredError(
+                    "Additional Globus consent is required to create a guest "
+                    "collection on this server.",
+                    host_id=host_id,
+                    mapped_collection_id=mapped_collection_id,
+                )
             raise GlobusForbiddenError(
-                "Globus GCS Manager API returned 403 when creating a guest "
-                f"collection. Response: {error_details}"
+                "You do not have permission to manage collections on this "
+                "Globus server."
             )
         if response.status_code >= 500:
             raise GlobusRequestFailedError(

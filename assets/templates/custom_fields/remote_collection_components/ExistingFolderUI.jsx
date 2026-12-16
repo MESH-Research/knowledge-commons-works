@@ -9,7 +9,6 @@
 // MIT License; see LICENSE file for more details.
 
 import React from "react";
-import { Grid } from "semantic-ui-react";
 
 import { GuestCollectionCreator } from "./GuestCollectionCreator";
 // import { GuestCollectionSelector } from "./GuestCollectionSelector";
@@ -42,64 +41,44 @@ const ExistingFolderUI = ({
   updateGlobusState,
 }) => {
   return (
-    <Grid divided>
-      <Grid.Row>
-        {/* LEFT COLUMN: FILE TREE */}
-        <Grid.Column width={8}>
-          <FolderPicker
-            {...{
-              containerTerm,
-              fieldPath,
-              globusAppDomain,
-              loadingTree,
-              rootFiles,
-              searchQuery,
-              selectedFolder,
-              selectedMappedCollection,
-              setHasToken,
-              setSearchQuery,
-              setSelectedFolder,
-              treeError,
-            }}
-          />
-        </Grid.Column>
+    <div style={{ position: "relative" }}>
+      <FolderPicker
+        {...{
+          containerTerm,
+          fieldPath,
+          globusAppDomain,
+          loadingTree,
+          rootFiles,
+          searchQuery,
+          selectedFolder,
+          selectedMappedCollection,
+          setHasToken,
+          setSearchQuery,
+          setSelectedFolder,
+          treeError,
+        }}
+      />
 
-        {/* RIGHT COLUMN: GUEST COLLECTIONS & CREATION */}
-        <Grid.Column width={8}>
-          {
-            selectedFolder ? (
-              <GuestCollectionCreator
-                {...{
-                  bucketName,
-                  containerTerm,
-                  fetchMatchedCollections,
-                  isPublic,
-                  selectedFolder,
-                  selectedMappedCollection,
-                  setBucketName,
-                  setActiveTab,
-                  setEditingStep,
-                  setHasToken,
-                  setIsPublic,
-                  setSelectedFolder,
-                  updateGlobusState,
-                }}
-              />
-            ) : null
-            /*<GuestCollectionSelector
-              {...{
-                checkingCollections,
-                checkError,
-                matchedCollections,
-                selectedGuestCollection,
-                setEditingStep,
-                updateGlobusState,
-              }}
-            />*/
-          }
-        </Grid.Column>
-      </Grid.Row>
-    </Grid>
+      {selectedFolder && (
+        <GuestCollectionCreator
+          {...{
+            bucketName,
+            containerTerm,
+            fetchMatchedCollections,
+            isPublic,
+            selectedFolder,
+            selectedMappedCollection,
+            setBucketName,
+            setActiveTab,
+            setEditingStep,
+            setHasToken,
+            setIsPublic,
+            setSelectedFolder,
+            updateGlobusState,
+          }}
+        />
+      )}
+    </div>
   );
 };
 

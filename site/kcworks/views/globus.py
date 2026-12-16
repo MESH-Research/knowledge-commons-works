@@ -14,18 +14,21 @@ from kcworks.services.remote_data_collections.errors import (
     GlobusAuthFailedError,
     GlobusAuthRequiredError,
     GlobusClientError,
+    GlobusConsentRequiredError,
     GlobusForbiddenError,
     GlobusRequestFailedError,
     ProviderError,
 )
 from kcworks.views.remote_data_collections.globus_callback import GlobusCallback
 from kcworks.views.remote_data_collections.globus_endpoints import (
+    GlobusCollectionResolve,
     GlobusEndpointDetail,
     GlobusEndpointInfo,
     GlobusFolderLS,
     GlobusGuestCollectionCheck,
     GlobusGuestCollectionCreate,
     GlobusGuestCollectionProvision,
+    GlobusHostCollections,
 )
 from kcworks.views.remote_data_collections.globus_login import GlobusStart
 
@@ -119,6 +122,29 @@ def handle_globus_forbidden(error: GlobusForbiddenError) -> Response:
             "Globus request was refused because the user lacks necessary permissions",
         ),
         code="globus_forbidden",
+    )
+
+
+def handle_globus_consent_required(error: GlobusConsentRequiredError) -> Response:
+    """403 when additional Globus scopes/consent are needed.
+
+    Returns:
+        JSON 403 with `code: globus_consent_required` and optional host/mapped
+        IDs for `/globus/login/start`.
+    """
+    extra: dict = {}
+    if error.host_id:
+        extra["host_id"] = error.host_id
+    if error.mapped_collection_id:
+        extra["mapped_collection_id"] = error.mapped_collection_id
+    return _json_error_response(
+        403,
+        _exception_message(
+            error,
+            "Additional Globus consent is required for this collection or server.",
+        ),
+        code="globus_consent_required",
+        extra=extra or None,
     )
 
 
@@ -250,6 +276,18 @@ def create_api_blueprint(app):
         )
 
         blueprint.add_url_rule(
+            "/globus/collections/resolve",
+            view_func=GlobusCollectionResolve.as_view("globus_collection_resolve"),
+            methods=["POST"],
+        )
+
+        blueprint.add_url_rule(
+            "/globus/hosts/<string:host_id>/collections",
+            view_func=GlobusHostCollections.as_view("globus_host_collections"),
+            methods=["GET"],
+        )
+
+        blueprint.add_url_rule(
             "/globus/provision",
             view_func=GlobusGuestCollectionProvision.as_view(
                 "globus_guest_collection_provision"
@@ -280,6 +318,9 @@ def create_api_blueprint(app):
             GlobusAuthFailedError, handle_globus_auth_failed
         )
         blueprint.register_error_handler(GlobusForbiddenError, handle_globus_forbidden)
+        blueprint.register_error_handler(
+            GlobusConsentRequiredError, handle_globus_consent_required
+        )
         blueprint.register_error_handler(
             GlobusRequestFailedError, handle_globus_request_failed
         )

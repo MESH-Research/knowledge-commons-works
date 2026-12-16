@@ -2,7 +2,13 @@ import React, { useCallback, useEffect, useState } from "react";
 import apiClient from "@js/kcworks/utils/apiClient";
 import { getIn, useFormikContext } from "formik";
 
-import { EDITING_STEP, isGlobusAuthRequired } from "./common";
+import {
+  EDITING_STEP,
+  isGcpHostSentinel,
+  isGlobusAuthRequired,
+  isGlobusConsentRequired,
+  kcworksAuthStartURL,
+} from "./common";
 
 const useGlobusTokenFetch = () => {
   const [hasToken, setHasToken] = useState(false);
@@ -38,7 +44,7 @@ const useGlobusTokenFetch = () => {
     };
   }, []);
 
-  return { endpoints, hasToken, loadingInitial, setHasToken };
+  return { endpoints, hasToken, loadingInitial, setEndpoints, setHasToken };
 };
 
 const useGlobusRootFiles = (selectedMappedCollection, setHasToken, setSelectedFolder) => {
@@ -111,6 +117,93 @@ const useGlobusRootFiles = (selectedMappedCollection, setHasToken, setSelectedFo
   };
 };
 
+/**
+ * Fetch mapped collections for a selected GCS host and merge into endpoints.
+ *
+ * @param {string} selectedHostEndpoint
+ * @param {Function} setEndpoints
+ * @param {Function} setHasToken
+ * @returns {{ loadingHostCollections: boolean, hostCollectionsError: string|null }}
+ */
+const useGlobusHostCollections = (selectedHostEndpoint, setEndpoints, setHasToken) => {
+  const [loadingHostCollections, setLoadingHostCollections] = useState(false);
+  const [hostCollectionsError, setHostCollectionsError] = useState(null);
+
+  useEffect(() => {
+    // GCP collections come from the initial endpoints list; no host UUID to query.
+    if (!selectedHostEndpoint || isGcpHostSentinel(selectedHostEndpoint) || !setEndpoints) {
+      return undefined;
+    }
+    let cancelled = false;
+    setLoadingHostCollections(true);
+    setHostCollectionsError(null);
+
+    apiClient
+      .get(`/api/globus/hosts/${selectedHostEndpoint}/collections`)
+      .then((response) => {
+        if (cancelled) {
+          return;
+        }
+        const collections = response.data?.collections || [];
+        setEndpoints((prev) => {
+          const next = [...prev];
+          collections.forEach((collection) => {
+            const idx = next.findIndex((ep) => ep.id === collection.id);
+            if (idx >= 0) {
+              next[idx] = { ...collection, ...next[idx] };
+            } else {
+              next.push(collection);
+            }
+          });
+          return next;
+        });
+        if (collections.length === 0) {
+          setHostCollectionsError(
+            "You do not appear to have access to any collections on this server."
+          );
+        }
+      })
+      .catch((err) => {
+        if (cancelled) {
+          return;
+        }
+        if (isGlobusAuthRequired(err)) {
+          setHasToken(false);
+          return;
+        }
+        if (isGlobusConsentRequired(err)) {
+          const nextUrl = window.location.pathname + window.location.search;
+          window.location.assign(
+            kcworksAuthStartURL(nextUrl, {
+              hostId: err.response?.data?.host_id || selectedHostEndpoint,
+              mappedCollectionId: err.response?.data?.mapped_collection_id,
+            })
+          );
+          return;
+        }
+        const message = err.response?.data?.message;
+        if (err.response?.data?.code === "globus_forbidden") {
+          setHostCollectionsError(
+            message || "You do not have permission to manage collections on this Globus server."
+          );
+        } else {
+          setHostCollectionsError(message || "Failed to load collections for this server.");
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingHostCollections(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedHostEndpoint, setEndpoints, setHasToken]);
+
+  return { loadingHostCollections, hostCollectionsError };
+};
+
 const useMatchedGuestCollections = (selectedMappedCollection, setHasToken) => {
   const [matchedCollections, setMatchedCollections] = useState(null);
   const [checkingCollections, setCheckingCollections] = useState(false);
@@ -177,7 +270,15 @@ const useFormikHydrate = (fieldPath, globusState, setEditingStep, updateGlobusSt
     const initialFormikValue = getIn(values, fieldPath, null);
     if (initialFormikValue && typeof initialFormikValue === "object") {
       updateGlobusState(initialFormikValue);
-      setEditingStep(EDITING_STEP.NONE);
+      if (initialFormikValue.guest_collection_id) {
+        setEditingStep(EDITING_STEP.NONE);
+      } else if (initialFormikValue.mapped_collection_id) {
+        setEditingStep(EDITING_STEP.GUEST);
+      } else if (initialFormikValue.host_endpoint_id) {
+        setEditingStep(EDITING_STEP.MAPPED);
+      } else {
+        setEditingStep(EDITING_STEP.HOST);
+      }
     }
   }, [values]);
 };
@@ -236,6 +337,7 @@ export {
   useFormikFilesDisable,
   useFormikHydrate,
   useGlobusFormikSync,
+  useGlobusHostCollections,
   useGlobusTokenFetch,
   useGlobusRootFiles,
   useMatchedGuestCollections,

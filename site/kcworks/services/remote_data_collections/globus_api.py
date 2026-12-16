@@ -73,6 +73,10 @@ from invenio_oauthclient.handlers.token import (
 )
 from invenio_oauthclient.models import RemoteAccount, RemoteToken
 from invenio_oauthclient.oauth import oauth_link_external_id
+from kcworks.services.remote_data_collections.scopes import (
+    TRANSFER_RESOURCE_SERVER,
+    gcs_token_type,
+)
 
 
 class GlobusAPIOAuthSettingsHelper(OAuthSettingsHelper):
@@ -85,11 +89,12 @@ class GlobusAPIOAuthSettingsHelper(OAuthSettingsHelper):
             description="Access Globus API on your behalf",
             base_url="https://auth.globus.org/v2/",
             app_key="GLOBUS_API_CREDENTIALS",
+            # Default scopes; `/globus/login/start` overrides via authorize kwargs
+            # built from `GLOBUS_MAPPED_COLLECTIONS` or host/mapped query params.
             request_token_params={
                 "scope": (
-                    "urn:globus:auth:scope:transfer.api.globus.org:all[*https://auth.globus.org/scopes/5fc63b76-751c-4399-b9f5-5d76c6d34c45/data_access] "  # noqa
-                    "openid profile email "
-                    "urn:globus:auth:scope:9d3c28f4-dff5-40a8-ac0b-d4a0414ab86b:manage_collections[*https://auth.globus.org/scopes/5fc63b76-751c-4399-b9f5-5d76c6d34c45/data_access]"  # noqa
+                    "urn:globus:auth:scope:transfer.api.globus.org:all "
+                    "openid profile email"
                 )
             },
         )
@@ -387,14 +392,18 @@ def api_authorized_handler(resp: dict[str, Any], remote: OAuthRemoteApp) -> Resp
 
     try:
         transfer_token_data = None
-        gcs_token_data = None
+        gcs_tokens: list[dict[str, Any]] = []
         if "other_tokens" in resp:
             for t in resp["other_tokens"]:
                 resource_server = t.get("resource_server")
-                if resource_server == "transfer.api.globus.org":
+                if resource_server == TRANSFER_RESOURCE_SERVER:
                     transfer_token_data = t
-                elif resource_server == "9d3c28f4-dff5-40a8-ac0b-d4a0414ab86b":
-                    gcs_token_data = t
+                elif resource_server and resource_server not in (
+                    TRANSFER_RESOURCE_SERVER,
+                    "auth.globus.org",
+                ):
+                    # GCS Manager resource servers are host endpoint UUIDs.
+                    gcs_tokens.append(t)
 
         if transfer_token_data:
             token_setter(
@@ -409,18 +418,23 @@ def api_authorized_handler(resp: dict[str, Any], remote: OAuthRemoteApp) -> Resp
             current_app.logger.warning(
                 "Globus response did not contain a Transfer Token."
             )
-        if gcs_token_data:
-            token_setter(
-                remote,
-                token=gcs_token_data["access_token"],
-                secret="",
-                token_type="gcs_datahub",
-                user=current_user,
-            )
-            current_app.logger.info("Successfully saved Globus GCS Data Hub Token.")
+        if gcs_tokens:
+            for gcs_token_data in gcs_tokens:
+                resource_server = gcs_token_data["resource_server"]
+                token_setter(
+                    remote,
+                    token=gcs_token_data["access_token"],
+                    secret="",
+                    token_type=gcs_token_type(resource_server),
+                    user=current_user,
+                )
+                current_app.logger.info(
+                    "Successfully saved Globus GCS token for host %s.",
+                    resource_server,
+                )
         else:
             current_app.logger.warning(
-                "Globus response did not contain a GCS Data Hub Token."
+                "Globus response did not contain a GCS Manager token."
             )
     except Exception as e:
         current_app.logger.error(f"Error saving Globus Transfer Token: {e}")

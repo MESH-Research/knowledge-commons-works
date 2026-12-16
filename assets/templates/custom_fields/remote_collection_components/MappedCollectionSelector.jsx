@@ -12,7 +12,12 @@ import React, { useEffect } from "react";
 import { Button, Form, Grid, Message } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 
-import { EDITING_STEP, globusCollectionOverviewUrl } from "./common";
+import {
+  EDITING_STEP,
+  globusCollectionOverviewUrl,
+  isGcpHostSentinel,
+  isGcpMappedCollection,
+} from "./common";
 import { GlobusExternalLinkButton } from "./GlobusExternalLinkButton";
 
 const SelectedMappedCollection = ({
@@ -60,6 +65,8 @@ const MappedCollectionSelector = ({
   editingStep,
   endpoints,
   globusAppDomain,
+  hostCollectionsError,
+  loadingHostCollections,
   selectedHostEndpoint,
   selectedMappedCollection,
   setSelectedFolder,
@@ -67,9 +74,16 @@ const MappedCollectionSelector = ({
   updateGlobusState,
 }) => {
   const filteredMappedCollections = endpoints.filter((ep) => {
-    const isGCP = ep.entity_type === "GCP_mapped_collection" || !ep.non_functional_endpoint_id;
-    const hostId = isGCP ? ep.id : ep.non_functional_endpoint_id;
-    return hostId === selectedHostEndpoint;
+    if (ep.entity_type === "GCSv5_endpoint") {
+      return false;
+    }
+    if (isGcpHostSentinel(selectedHostEndpoint)) {
+      return isGcpMappedCollection(ep);
+    }
+    if (isGcpMappedCollection(ep)) {
+      return false;
+    }
+    return ep.non_functional_endpoint_id === selectedHostEndpoint;
   });
 
   const updateSelectedCollection = (collection) => {
@@ -91,7 +105,9 @@ const MappedCollectionSelector = ({
   return !selectedMappedCollection || editingStep === EDITING_STEP.MAPPED ? (
     <Form as="div" className="ml-10">
       <Form.Field className="ui header">{i18next.t("Select Mapped Collection")}</Form.Field>
-      {filteredMappedCollections.length > 0 ? (
+      {loadingHostCollections ? (
+        <div className="ui active inline loader" />
+      ) : filteredMappedCollections.length > 0 ? (
         <Button.Group vertical>
           {filteredMappedCollections.map((ep) => (
             <Button
@@ -108,7 +124,13 @@ const MappedCollectionSelector = ({
           ))}
         </Button.Group>
       ) : (
-        <Message info>{i18next.t("No collections found on your account.")}</Message>
+        <Message negative={Boolean(hostCollectionsError)} info={!hostCollectionsError}>
+          {hostCollectionsError
+            ? i18next.t(hostCollectionsError)
+            : i18next.t(
+                "You do not appear to have access to any collections on this server."
+              )}
+        </Message>
       )}
     </Form>
   ) : (

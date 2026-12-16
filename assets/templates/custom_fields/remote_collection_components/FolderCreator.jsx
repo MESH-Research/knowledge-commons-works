@@ -112,7 +112,7 @@ const FolderCreator = ({
   };
 
   return (
-    <div className="ui form">
+    <div className="ui form rel-pb-1">
       <div className="field">
         <label htmlFor="bucketNameInput">
           {i18next.t("New {{container}} Name", { container: containerTerm })}
@@ -127,7 +127,7 @@ const FolderCreator = ({
       {sizeEnabled && maxGb != null && (
         <div className="field">
           <label htmlFor="bucketSizeGbInput">
-            {i18next.t("{{container}} size (GB)", { container: containerTerm })}
+            {i18next.t("Desired {{container}} size (in GB)", { container: containerTerm })}
           </label>
           <Input
             id="bucketSizeGbInput"
@@ -148,7 +148,7 @@ const FolderCreator = ({
         disabled={isProvisioning || !bucketName || !sizeValid}
         onClick={handleProvision}
       >
-        {i18next.t("Create {{container}}", { container: containerTerm })}
+        {i18next.t("Create new {{container}}", { container: containerTerm })}
       </Button>
     </div>
   );
