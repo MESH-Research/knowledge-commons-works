@@ -3,6 +3,22 @@
 
 # Changes
 
+## 1.13.5 (2026-12-17)
+
+- **User data sync**: Fix a bug where `associated` signals for new KC users
+  (without a KCWorks account) were not triggering KCWorks account creation.
+- **Error handling**:
+  - Handle failures from redundant record delete calls from admin UI when delete
+    has succeeded (return 204).
+  - Handle other deletion status conflicts without 5xx error by logging WARNING
+    and returning 409.
+  - Reorganize API error handler overrides into new site/kcworks/resources/
+    folder.
+- **Import client**: Add support for new "publish" and "review_required" flags
+  to import client library and CLI.
+- **Documentation**: Add improved documentation on controlled vocabularies and
+  updating them.
+
 ## 1.13.4 (2026-12-16)
 
 - **Importer**:

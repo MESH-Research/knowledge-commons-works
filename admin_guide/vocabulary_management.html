@@ -288,6 +288,124 @@
         <article role="main" id="furo-main-content">
           <section id="vocabulary-management">
 <h1>Vocabulary Management<a class="headerlink" href="#vocabulary-management" title="Link to this heading">¶</a></h1>
+<section id="vocabulary-kinds-and-update-mechanisms">
+<h2>Vocabulary kinds and update mechanisms<a class="headerlink" href="#vocabulary-kinds-and-update-mechanisms" title="Link to this heading">¶</a></h2>
+<p>Invenio stores controlled vocabularies in two ways. <strong>Generic vocabularies</strong>
+share <code class="docutils literal notranslate"><span class="pre">vocabularies_metadata</span></code> (and a type row in <code class="docutils literal notranslate"><span class="pre">vocabularies_types</span></code>).
+<strong>Dedicated vocabularies</strong> each have their own record table, service, and
+search index. Subject scheme names also live in <code class="docutils literal notranslate"><span class="pre">vocabularies_schemes</span></code>;
+subject terms themselves are in <code class="docutils literal notranslate"><span class="pre">subject_metadata</span></code>.</p>
+<section id="generic-vocabularies-vocabularies-metadata">
+<h3>Generic vocabularies (<code class="docutils literal notranslate"><span class="pre">vocabularies_metadata</span></code>)<a class="headerlink" href="#generic-vocabularies-vocabularies-metadata" title="Link to this heading">¶</a></h3>
+<p>These are the small, fixture-backed lists used on deposit and export.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Type id</p></th>
+<th class="head"><p>Source on this instance</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">creatorsroles</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/roles_creator.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">contributorsroles</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/roles_contributor.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">communitytypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/community_types.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">descriptiontypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/description_types.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">licenses</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/licenses.csv</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">resourcetypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/resource_types.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">titletypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">app_data/vocabularies/title_types.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">languages</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> fixture <code class="docutils literal notranslate"><span class="pre">languages.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">datetypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> fixture <code class="docutils literal notranslate"><span class="pre">date_types.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">relationtypes</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> fixture <code class="docutils literal notranslate"><span class="pre">relation_types.yaml</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">removalreasons</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> fixture <code class="docutils literal notranslate"><span class="pre">removal_reasons.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">code:developmentStatus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> CodeMeta fixture</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">code:programmingLanguages</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> CodeMeta fixture</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm-records</span> <span class="pre">fixtures</span></code> loads <code class="docutils literal notranslate"><span class="pre">app_data/vocabularies.yaml</span></code> first, then
+any types still missing from the bundled <code class="docutils literal notranslate"><span class="pre">invenio-rdm-records</span></code> defaults.</p>
+<p><strong>Update mechanism.</strong> On a fresh install, <code class="docutils literal notranslate"><span class="pre">fixtures</span></code> (via
+<code class="docutils literal notranslate"><span class="pre">setup-services.sh</span> <span class="pre">-f</span></code>) seeds every type above. Re-running <code class="docutils literal notranslate"><span class="pre">fixtures</span></code> skips
+types that already exist, so it does not refresh live terms. On a running
+instance, edit the source file, then apply that type:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>invenio<span class="w"> </span>rdm-records<span class="w"> </span>add-to-fixture<span class="w"> </span>&lt;type-id&gt;
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">add-to-fixture</span></code> adds new ids and updates existing ones from the fixture.
+It does not delete ids removed from the file. Work is queued to Celery, so a
+worker must be running. The worked example on this page is
+<a class="reference internal" href="#resource-types"><span class="xref myst">Resource types</span></a>; the same command applies to the other
+generic types (<code class="docutils literal notranslate"><span class="pre">creatorsroles</span></code>, <code class="docutils literal notranslate"><span class="pre">descriptiontypes</span></code>, and so on).</p>
+</section>
+<section id="dedicated-vocabularies-own-tables">
+<h3>Dedicated vocabularies (own tables)<a class="headerlink" href="#dedicated-vocabularies-own-tables" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Vocabulary</p></th>
+<th class="head"><p>Table</p></th>
+<th class="head"><p>Seed</p></th>
+<th class="head"><p>Ongoing update</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Subjects (FAST, Homosaurus)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">subject_metadata</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">rdm-records</span> <span class="pre">fixtures</span></code> (Homosaurus from <code class="docutils literal notranslate"><span class="pre">app_data</span></code>; FAST from <code class="docutils literal notranslate"><span class="pre">invenio-subjects-fast</span></code>)</p></td>
+<td><p>FAST: Wednesday job <code class="docutils literal notranslate"><span class="pre">process_fast_subject_updates</span></code>, or <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">subjects_fast</span> <span class="pre">process-updates</span> <span class="pre">--ingest</span></code>. Homosaurus / staged JSONL: <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">vocabularies</span> <span class="pre">update</span> <span class="pre">-v</span> <span class="pre">subjects</span></code>. Fixture reload does not rewrite terms for schemes already loaded. See <a class="reference internal" href="#subjects-fast--homosaurus"><span class="xref myst">Subjects</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Funders</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">funder_metadata</span></code></p></td>
+<td><p>Fixture sample, then live ROR dump</p></td>
+<td><p>Weekly <code class="docutils literal notranslate"><span class="pre">process_ror_funders</span></code> (adds new rows). One-off: <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">vocabularies</span> <span class="pre">import</span></code> / <code class="docutils literal notranslate"><span class="pre">update</span></code>. See <a class="reference internal" href="#funders-ror"><span class="xref myst">Funders</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Affiliations</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">affiliation_metadata</span></code></p></td>
+<td><p>Fixture sample, then live ROR dump</p></td>
+<td><p>Weekly <code class="docutils literal notranslate"><span class="pre">process_ror_affiliations</span></code> (adds new rows). One-off: <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">vocabularies</span> <span class="pre">import</span></code> / <code class="docutils literal notranslate"><span class="pre">update</span></code>. See <a class="reference internal" href="#affiliations-ror"><span class="xref myst">Affiliations</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Awards</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">award_metadata</span></code></p></td>
+<td><p>OpenAIRE dump via <code class="docutils literal notranslate"><span class="pre">import_awards_openaire</span> <span class="pre">--run-now</span></code> (fixture awards file is empty)</p></td>
+<td><p>Weekly OpenAIRE <strong>diff</strong> job; CORDIS job enriches existing EC awards. Full re-seed: local OpenAIRE tarball + <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">vocabularies</span> <span class="pre">import</span> <span class="pre">-v</span> <span class="pre">awards</span></code>. See <a class="reference internal" href="#awards--openaire"><span class="xref myst">Awards</span></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p>Names</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">name_metadata</span></code></p></td>
+<td><p>Fixture sample plus KCWorks account sync</p></td>
+<td><p>Event-driven upserts, weekly Names jobs, and operator CLI. See <a class="reference internal" href="names_vocabulary.html"><span class="std std-doc">Names Vocabulary Lifecycle</span></a>.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Scheduled ROR jobs write <strong>new</strong> funder and affiliation ids. They leave
+existing rows in place. Use <code class="docutils literal notranslate"><span class="pre">invenio</span> <span class="pre">vocabularies</span> <span class="pre">update</span></code> when a dump must
+refresh terms already stored.</p>
 <p>KCWorks loads funders, affiliations, and awards from live external datasets (not
 from <code class="docutils literal notranslate"><span class="pre">app_data</span></code> fixtures). Subjects (FAST and Homosaurus) and <strong>resource types</strong>
 are loaded from package/fixture data at install time. Deposit-form autocomplete
@@ -311,6 +429,8 @@ Upstream overview:
 <a class="reference external" href="https://inveniordm.docs.cern.ch/operate/customize/vocabularies/">InvenioRDM vocabularies</a>,
 <a class="reference external" href="https://inveniordm.docs.cern.ch/operate/customize/vocabularies/funding/">Funding</a>.</p>
 </div>
+</section>
+</section>
 <section id="what-loads-and-in-what-order">
 <h2>What loads, and in what order<a class="headerlink" href="#what-loads-and-in-what-order" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -959,6 +1079,11 @@ ids, including <code class="docutils literal notranslate"><span class="pre">FAST
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Vocabulary Management</a><ul>
+<li><a class="reference internal" href="#vocabulary-kinds-and-update-mechanisms">Vocabulary kinds and update mechanisms</a><ul>
+<li><a class="reference internal" href="#generic-vocabularies-vocabularies-metadata">Generic vocabularies (<code class="docutils literal notranslate"><span class="pre">vocabularies_metadata</span></code>)</a></li>
+<li><a class="reference internal" href="#dedicated-vocabularies-own-tables">Dedicated vocabularies (own tables)</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#what-loads-and-in-what-order">What loads, and in what order</a></li>
 <li><a class="reference internal" href="#how-do-i-import-vocabulary-data-from-a-local-file">How do I import vocabulary data from a local file?</a></li>
 <li><a class="reference internal" href="#affiliations-ror">Affiliations (ROR)</a><ul>
