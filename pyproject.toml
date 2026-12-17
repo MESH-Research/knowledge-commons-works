@@ -88,7 +88,6 @@ optional-dependencies.tests = [
   "pytest",
   "pytest-cov>=6.2.1",
   "pytest-invenio>=3.3,<4",
-  "pytest-isort>=4",
   "pytest-mock",
   "pytest-ruff>=0.1",
   "pytest-timeout",
@@ -169,7 +168,6 @@ tests = [
   "kcworks-import-client[tests]",
   "pytest-cov>=6.2.1",
   "pytest-invenio>=3.3,<4",
-  "pytest-isort>=4",
   "pytest-mock",
   "pytest-ruff>=0.1",
   "pytest-timeout",
@@ -327,6 +325,47 @@ ini_options.addopts = """
 --ignore=site/kcworks/services/search/index_templates
 --ignore=tests/helpers
 --cov=kcworks --cov=invenio_stats_dashboard --cov=invenio_record_importer_kcworks --cov=invenio_group_collections_kcworks --cov-report=term-missing
+-p celery.contrib.pytest
+-p tests.fixtures.logging
+-p tests.fixtures.celery
+-p tests.fixtures.custom_fields
+-p tests.fixtures.frontend
+-p tests.fixtures.identifiers
+-p tests.fixtures.idms
+-p tests.fixtures.mail
+-p tests.fixtures.names
+-p tests.fixtures.stats
+-p tests.fixtures.users
+-p tests.fixtures.app_config
+-p tests.fixtures.vocabularies.affiliations
+-p tests.fixtures.vocabularies.codemeta
+-p tests.fixtures.vocabularies.community_types
+-p tests.fixtures.vocabularies.date_types
+-p tests.fixtures.vocabularies.descriptions
+-p tests.fixtures.vocabularies.funding_and_awards
+-p tests.fixtures.vocabularies.languages
+-p tests.fixtures.vocabularies.licenses
+-p tests.fixtures.vocabularies.relation_types
+-p tests.fixtures.vocabularies.removal_reasons
+-p tests.fixtures.vocabularies.resource_types
+-p tests.fixtures.vocabularies.roles
+-p tests.fixtures.vocabularies.subjects
+-p tests.fixtures.vocabularies.title_types
+-p tests.fixtures.bootstrap
+-p tests.fixtures.app
+-p tests.fixtures.caching
+-p tests.fixtures.cli
+-p tests.fixtures.communities
+-p tests.fixtures.community_events
+-p tests.fixtures.files
+-p tests.fixtures.fixtures
+-p tests.fixtures.indexer_queues
+-p tests.fixtures.records
+-p tests.fixtures.roles
+-p tests.fixtures.search
+-p tests.fixtures.search_provisioning
+-p tests.fixtures.uow
+-p tests.pytest_plugins.pytest_live_status
 """
 ini_options.norecursedirs = [
   "site/kcworks/config",
@@ -334,49 +373,9 @@ ini_options.norecursedirs = [
   "site/kcworks/dependencies/invenio-stats-dashboard/invenio_stats_dashboard/patches",
 ]
 ini_options.log_cli_level = "DEBUG"
-ini_options.isort_show_files = true
 ini_options.testpaths = ["tests", "site/kcworks"]
 ini_options.timeout = 300
 ini_options.timeout_method = "thread"
-ini_options.plugins = [
-  "celery.contrib.pytest",
-  "tests.fixtures.app",
-  "tests.fixtures.app_config",
-  "tests.fixtures.caching",
-  "tests.fixtures.celery",
-  "tests.fixtures.cli",
-  "tests.fixtures.communities",
-  "tests.fixtures.community_events",
-  "tests.fixtures.custom_fields",
-  "tests.fixtures.files",
-  "tests.fixtures.fixtures",
-  "tests.fixtures.frontend",
-  "tests.fixtures.identifiers",
-  "tests.fixtures.idms",
-  "tests.fixtures.indexer_queues",
-  "tests.fixtures.logging",
-  "tests.fixtures.mail",
-  "tests.fixtures.names",
-  "tests.fixtures.records",
-  "tests.fixtures.roles",
-  "tests.fixtures.search",
-  "tests.fixtures.search_provisioning",
-  "tests.fixtures.stats",
-  "tests.fixtures.uow",
-  "tests.fixtures.users",
-  "tests.fixtures.vocabularies.affiliations",
-  "tests.fixtures.vocabularies.community_types",
-  "tests.fixtures.vocabularies.date_types",
-  "tests.fixtures.vocabularies.descriptions",
-  "tests.fixtures.vocabularies.funding_and_awards",
-  "tests.fixtures.vocabularies.languages",
-  "tests.fixtures.vocabularies.licenses",
-  "tests.fixtures.vocabularies.resource_types",
-  "tests.fixtures.vocabularies.roles",
-  "tests.fixtures.vocabularies.subjects",
-  "tests.fixtures.vocabularies.title_types",
-  "tests.pytest_plugins.pytest_live_status",
-]
 
 [tool.coverage]
 run.omit = [

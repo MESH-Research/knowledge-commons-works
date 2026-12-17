@@ -18,6 +18,12 @@
   to import client library and CLI.
 - **Documentation**: Add improved documentation on controlled vocabularies and
   updating them.
+- **System**:
+  - **Background workers**: Switch Celery worker config to avoid prefork workers
+    sharing a database connection pool, since this can lead to cross-wired db
+    signals.
+- **Testing**:
+  - Update pytest fixture module registration in main project and submodules.
 
 ## 1.13.4 (2026-12-16)
 
