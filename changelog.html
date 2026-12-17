@@ -293,10 +293,20 @@
 <section id="id1">
 <h2>1.13.4 (2026-12-16)<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p><strong>Importer</strong>: Allow importing restricted access records. Handle records with
+<li><p><strong>Importer</strong>:</p>
+<ul>
+<li><p>Allow importing restricted access records. Handle records with
 <code class="docutils literal notranslate"><span class="pre">access.record:</span> <span class="pre">restricted</span></code> by publishing the draft directly, then attaching
-it to the community via community-inclusion (instead of community-submission,
-which cannot register a DataCite DOI while the record is restricted).</p></li>
+it to the community via community-inclusion (instead of
+community-submission, which cannot register a DataCite DOI while the record
+is restricted).</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">publish</span></code> flag (default true). When false, imported records stay
+unpublished drafts; community submission/inclusion is skipped.</p></li>
+<li><p>Honor <code class="docutils literal notranslate"><span class="pre">review_required</span></code> (default now false). When true, submit community
+review and leave the draft unaccepted. When false, accept only if the
+importing user has <code class="docutils literal notranslate"><span class="pre">include_directly</span></code>.</p></li>
+</ul>
+</li>
 <li><p><strong>Stats dashboard</strong>: Minor theme tweaks.</p></li>
 </ul>
 </section>
