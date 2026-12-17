@@ -3,6 +3,11 @@
 
 # Changes
 
+## 1.13.5 (2026-12-17)
+
+- **User data sync**: Fix a bug where `associated` signals for new KC users
+  (without a KCWorks account) were not triggering KCWorks account creation.
+
 ## 1.13.4 (2026-12-16)
 
 - **Importer**:
