@@ -3,6 +3,14 @@
 
 # Changes
 
+## 1.14.0 (2026-12-17)
+
+- **User network membership**: Receive a user's network membership information
+  during user data sync with KC Profiles. Store the updated network memberships
+  in a new custom user_profile field. Automatically create prefixed "network---"
+  KCWorks roles/groups for each network (discovered lazily from payload keys)
+  and add/remove users from these managed groups/roles on sync.
+
 ## 1.13.5 (2026-12-17)
 
 - **User data sync**: Fix a bug where `associated` signals for new KC users

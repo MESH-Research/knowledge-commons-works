@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-12-16 16:15+0000\n"
+"POT-Creation-Date: 2026-12-17 17:53+0000\n"
 "PO-Revision-Date: 2025-04-24 10:38-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -4849,6 +4849,10 @@ msgstr ""
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_volumes_fields.py:64
 #: /opt/invenio/src/site/kcworks/templates/semantic-ui/kcworks/volumes.html:2
 msgid "Total volumes"
+msgstr ""
+
+#: /opt/invenio/src/site/kcworks/resources/records/error_handlers.py:102
+msgid "The record's deletion status does not allow this action."
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/services/auth/scopes.py:29
