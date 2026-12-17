@@ -5,10 +5,17 @@
 
 ## 1.13.4 (2026-12-16)
 
-- **Importer**: Allow importing restricted access records. Handle records with
-  `access.record: restricted` by publishing the draft directly, then attaching
-  it to the community via community-inclusion (instead of community-submission,
-  which cannot register a DataCite DOI while the record is restricted).
+- **Importer**:
+  - Allow importing restricted access records. Handle records with
+    `access.record: restricted` by publishing the draft directly, then attaching
+    it to the community via community-inclusion (instead of
+    community-submission, which cannot register a DataCite DOI while the record
+    is restricted).
+  - Add a `publish` flag (default true). When false, imported records stay
+    unpublished drafts; community submission/inclusion is skipped.
+  - Honor `review_required` (default now false). When true, submit community
+    review and leave the draft unaccepted. When false, accept only if the
+    importing user has `include_directly`.
 - **Stats dashboard**: Minor theme tweaks.
 
 ## 1.13.3 (2026-12-16)
