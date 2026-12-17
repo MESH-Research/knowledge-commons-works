@@ -1,5 +1,65 @@
 # Vocabulary Management
 
+## Vocabulary kinds and update mechanisms
+
+Invenio stores controlled vocabularies in two ways. **Generic vocabularies**
+share `vocabularies_metadata` (and a type row in `vocabularies_types`).
+**Dedicated vocabularies** each have their own record table, service, and
+search index. Subject scheme names also live in `vocabularies_schemes`;
+subject terms themselves are in `subject_metadata`.
+
+### Generic vocabularies (`vocabularies_metadata`)
+
+These are the small, fixture-backed lists used on deposit and export.
+
+| Type id | Source on this instance |
+| --- | --- |
+| `creatorsroles` | `app_data/vocabularies/roles_creator.yaml` |
+| `contributorsroles` | `app_data/vocabularies/roles_contributor.yaml` |
+| `communitytypes` | `app_data/vocabularies/community_types.yaml` |
+| `descriptiontypes` | `app_data/vocabularies/description_types.yaml` |
+| `licenses` | `app_data/vocabularies/licenses.csv` |
+| `resourcetypes` | `app_data/vocabularies/resource_types.yaml` |
+| `titletypes` | `app_data/vocabularies/title_types.yaml` |
+| `languages` | `invenio-rdm-records` fixture `languages.yaml` |
+| `datetypes` | `invenio-rdm-records` fixture `date_types.yaml` |
+| `relationtypes` | `invenio-rdm-records` fixture `relation_types.yaml` |
+| `removalreasons` | `invenio-rdm-records` fixture `removal_reasons.yaml` |
+| `code:developmentStatus` | `invenio-rdm-records` CodeMeta fixture |
+| `code:programmingLanguages` | `invenio-rdm-records` CodeMeta fixture |
+
+`invenio rdm-records fixtures` loads `app_data/vocabularies.yaml` first, then
+any types still missing from the bundled `invenio-rdm-records` defaults.
+
+**Update mechanism.** On a fresh install, `fixtures` (via
+`setup-services.sh -f`) seeds every type above. Re-running `fixtures` skips
+types that already exist, so it does not refresh live terms. On a running
+instance, edit the source file, then apply that type:
+
+```shell
+invenio rdm-records add-to-fixture <type-id>
+```
+
+`add-to-fixture` adds new ids and updates existing ones from the fixture.
+It does not delete ids removed from the file. Work is queued to Celery, so a
+worker must be running. The worked example on this page is
+[Resource types](#resource-types); the same command applies to the other
+generic types (`creatorsroles`, `descriptiontypes`, and so on).
+
+### Dedicated vocabularies (own tables)
+
+| Vocabulary | Table | Seed | Ongoing update |
+| --- | --- | --- | --- |
+| Subjects (FAST, Homosaurus) | `subject_metadata` | `invenio rdm-records fixtures` (Homosaurus from `app_data`; FAST from `invenio-subjects-fast`) | FAST: Wednesday job `process_fast_subject_updates`, or `invenio subjects_fast process-updates --ingest`. Homosaurus / staged JSONL: `invenio vocabularies update -v subjects`. Fixture reload does not rewrite terms for schemes already loaded. See [Subjects](#subjects-fast--homosaurus). |
+| Funders | `funder_metadata` | Fixture sample, then live ROR dump | Weekly `process_ror_funders` (adds new rows). One-off: `invenio vocabularies import` / `update`. See [Funders](#funders-ror). |
+| Affiliations | `affiliation_metadata` | Fixture sample, then live ROR dump | Weekly `process_ror_affiliations` (adds new rows). One-off: `invenio vocabularies import` / `update`. See [Affiliations](#affiliations-ror). |
+| Awards | `award_metadata` | OpenAIRE dump via `import_awards_openaire --run-now` (fixture awards file is empty) | Weekly OpenAIRE **diff** job; CORDIS job enriches existing EC awards. Full re-seed: local OpenAIRE tarball + `invenio vocabularies import -v awards`. See [Awards](#awards--openaire). |
+| Names | `name_metadata` | Fixture sample plus KCWorks account sync | Event-driven upserts, weekly Names jobs, and operator CLI. See [Names Vocabulary Lifecycle](names_vocabulary.md). |
+
+Scheduled ROR jobs write **new** funder and affiliation ids. They leave
+existing rows in place. Use `invenio vocabularies update` when a dump must
+refresh terms already stored.
+
 KCWorks loads funders, affiliations, and awards from live external datasets (not
 from `app_data` fixtures). Subjects (FAST and Homosaurus) and **resource types**
 are loaded from package/fixture data at install time. Deposit-form autocomplete

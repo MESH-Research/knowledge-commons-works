@@ -14,6 +14,10 @@
     and returning 409.
   - Reorganize API error handler overrides into new site/kcworks/resources/
     folder.
+- **Import client**: Add support for new "publish" and "review_required" flags
+  to import client library and CLI.
+- **Documentation**: Add improved documentation on controlled vocabularies and
+  updating them.
 
 ## 1.13.4 (2026-12-16)
 
