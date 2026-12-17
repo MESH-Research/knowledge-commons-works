@@ -67,6 +67,10 @@ from kcworks.services.communities.permissions import KCWorksCommunityPermissionP
 
 # Bisect: disabled with the finalize calls below.
 # from kcworks.services.health.jobs import log_if_scheduler_heartbeat_job_missing
+from kcworks.services.files.patch_extract_file_metadata import (
+    patch_extract_file_metadata_service,
+    patch_extract_file_metadata_task,
+)
 from kcworks.services.files.transfer import allow_inline_preview_mimetypes
 from kcworks.services.jobs.wrap_runscheduler_job_context import (
     wrap_runscheduler_for_job_context,
@@ -161,6 +165,8 @@ class KCWorks:
         )
 
         self.init_services(app)
+        self.init_results(app)
+        self.init_views(app)
         self.init_components(app)
         self.init_template_filters(app)
         # Early merge so Celery workers that never hit finalize still see it;
@@ -179,6 +185,29 @@ class KCWorks:
             InternalNotificationServiceConfig.build(app)
         )
         self.records_service = KCWorksRecordsService(KCWorksRecordsServiceConfig)
+
+        patch_community_access_restriction_check()
+        patch_extract_file_metadata_service()
+        allow_inline_preview_mimetypes()
+
+    def init_results(self, app: Flask) -> None:
+        """Patch service result objects for the KCWorks extension.
+
+        Args:
+            app: Flask application object on which to initialize results.
+        """
+        patch_avatar_etag()
+
+    def init_views(self, app: Flask) -> None:
+        """Patch resource views for the KCWorks extension.
+
+        Call before API blueprints bind the views.
+
+        Args:
+            app: Flask application object on which to initialize views.
+        """
+        patch_users_avatar_redirect()
+        patch_community_logo_signed_url()
 
     def init_components(self, app: Flask) -> None:
         """Initialize service components for the KCWorks extension.
@@ -222,12 +251,6 @@ class KCWorks:
         _community_components.extend(_kcworks_community_components_tail)
         app.config["COMMUNITIES_SERVICE_COMPONENTS"] = _community_components
         app.config["COMMUNITIES_PERMISSION_POLICY"] = KCWorksCommunityPermissionPolicy
-
-        patch_community_access_restriction_check()
-        patch_avatar_etag()
-        patch_users_avatar_redirect()
-        patch_community_logo_signed_url()
-        allow_inline_preview_mimetypes()
 
         existing_rdm_record_components = app.config.get(
             "RDM_RECORDS_SERVICE_COMPONENTS", [*DefaultRecordsComponents]
@@ -400,6 +423,7 @@ def finalize_app(app: Flask) -> None:
     wrap_error_handlers_with_logging(app)
     wrap_runscheduler_for_job_context(app)
     _merge_kcworks_celery_beat_schedule(app)
+    patch_extract_file_metadata_task()
     # Bisect: disabled while staging UI hangs after health deploy.
     # log_if_scheduler_heartbeat_job_missing(app)
 
@@ -516,5 +540,6 @@ def api_finalize_app(app: Flask) -> None:
     # Per-rule endpoint scope lives in API_EXCEPTION_TRANSFORMS.
     install_api_error_transforms(app)
     _merge_kcworks_celery_beat_schedule(app)
+    patch_extract_file_metadata_task()
     # Bisect: disabled while staging UI hangs after health deploy.
     # log_if_scheduler_heartbeat_job_missing(app)
