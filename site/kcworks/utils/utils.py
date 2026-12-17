@@ -20,6 +20,23 @@ from invenio_remote_user_data_kcworks.utils.auth import (
 )
 
 
+def safe_str(value: Any) -> str | None:
+    """Return `value` if it is a non-empty string, else `None`.
+
+    Refuses to coerce arbitrary objects to `str`. Werkzeug's `Markup`
+    is a `str` subclass and passes this check.
+
+    Args:
+        value: Candidate string to validate.
+
+    Returns:
+        The value when it is a non-empty string; otherwise `None`.
+    """
+    if isinstance(value, str) and value:
+        return value
+    return None
+
+
 def update_nested_dict(starting_value: Any, updates: Any) -> Any:
     """Update a nested dictionary with another dictionary.
 

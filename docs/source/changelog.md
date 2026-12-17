@@ -7,6 +7,13 @@
 
 - **User data sync**: Fix a bug where `associated` signals for new KC users
   (without a KCWorks account) were not triggering KCWorks account creation.
+- **Error handling**:
+  - Handle failures from redundant record delete calls from admin UI when delete
+    has succeeded (return 204).
+  - Handle other deletion status conflicts without 5xx error by logging WARNING
+    and returning 409.
+  - Reorganize API error handler overrides into new site/kcworks/resources/
+    folder.
 
 ## 1.13.4 (2026-12-16)
 

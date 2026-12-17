@@ -46,6 +46,7 @@ from invenio_remote_user_data_kcworks.utils.static_token import (
 )
 from kcworks.config.celery import KCWORKS_CELERY_BEAT_SCHEDULE
 from kcworks.config.oauth_scope_routes import required_scopes_for
+from kcworks.resources.error_handlers import install_api_error_transforms
 from kcworks.services.communities.community_parent import (
     CommunityParentComponent as KCWorksCommunityParentComponent,
 )
@@ -108,7 +109,6 @@ from kcworks.templates.template_filters import (
 from kcworks.utils.menu_utils import alter_menu_from_config
 from kcworks.utils.ordering import ensure_order
 from kcworks.views.error_handlers import (
-    install_api_error_transforms,
     register_themed_error_handlers,
     wrap_error_handlers_with_logging,
 )
@@ -498,7 +498,8 @@ def api_finalize_app(app: Flask) -> None:
     Themed HTML error handlers stay on the UI app (`finalize_app`).
     Here we instrument blueprint error handlers for logging (same helper as
     the UI app) and optionally transform selected unhandled exceptions into
-    HTTPExceptions via `install_api_error_transforms`.
+    HTTPExceptions via `install_api_error_transforms` from
+    `kcworks.resources.error_handlers`.
     """
     routes_map = app.config.get("STATIC_API_TOKEN_ROUTES") or {}
     prepended_funcs = []
