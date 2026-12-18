@@ -10,6 +10,12 @@
   in a new custom user_profile field. Automatically create prefixed "network---"
   KCWorks roles/groups for each network (discovered lazily from payload keys)
   and add/remove users from these managed groups/roles on sync.
+- **Files**: Add an RDMRecordsService permission policy action for file metadata
+  extraction operations to help solve the issue of failed extractions. (This
+  mirrors an un-backported upstream change in our local fork.)
+- **Top nav**: Fix user menu blink on opening.
+- **Documentation**: Add documentation on admin user privileges to the admin
+  guide.
 
 ## 1.13.5 (2026-12-17)
 

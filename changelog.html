@@ -199,6 +199,7 @@
 <li class="toctree-l1"><a class="reference internal" href="known_issues.html">Known Issues</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="admin_guide/index.html">Administrator Guide</a><input aria-label="Toggle navigation of Administrator Guide" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="admin_guide/running_commands.html">Running Commands from the KCWorks Back End</a></li>
+<li class="toctree-l2"><a class="reference internal" href="admin_guide/administration_permissions.html">Administration permissions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin_guide/moderation.html">Content Moderation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin_guide/record_hard_delete.html">Hard-delete records (API and CLI)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="admin_guide/user_data_management.html">User Data Management</a></li>
@@ -298,6 +299,12 @@ during user data sync with KC Profiles. Store the updated network memberships
 in a new custom user_profile field. Automatically create prefixed “network—”
 KCWorks roles/groups for each network (discovered lazily from payload keys)
 and add/remove users from these managed groups/roles on sync.</p></li>
+<li><p><strong>Files</strong>: Add an RDMRecordsService permission policy action for file metadata
+extraction operations to help solve the issue of failed extractions. (This
+mirrors an un-backported upstream change in our local fork.)</p></li>
+<li><p><strong>Top nav</strong>: Fix user menu blink on opening.</p></li>
+<li><p><strong>Documentation</strong>: Add documentation on admin user privileges to the admin
+guide.</p></li>
 </ul>
 </section>
 <section id="id2">

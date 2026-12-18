@@ -254,7 +254,8 @@ pipenv run invenio users activate <email>
 ```
 If you want this user to have access to the administration panel in Invenio, you also need to run
 ```console
-pipenv run invenio access allow administration-access user <email>
+pipenv run invenio roles add <email> administration
+pipenv run invenio roles add <email> administration-moderation
 ```
 
 ## Use the application!
