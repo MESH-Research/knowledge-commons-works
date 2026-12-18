@@ -1,82 +1,64 @@
 # Administration permissions
 
-Site administration in KCWorks is an Invenio accounts **role** named
-`administration`. Upstream Invenio checks a separate **access action** named
-`administration-access`. Instance setup grants that action to the
-`administration` role, so membership in the role is what operators assign to a
-person.
+KCWorks administrators get access through one of two routes:
+
+- **Profiles superadmin (the normal route).** On a Knowledge Commons–synced
+  account, the `administration` and `administration-moderation` roles are
+  managed automatically from the user's superadmin status in KC Profiles. Login
+  and user-data sync add these roles to a superadmin and remove them otherwise.
+- **Local `admin` role (for a deliberate local grant).** Assign the `admin` role
+  with the CLI. Profiles sync does not manage this role, so it stays in place.
 
 All of the commands below are run from the KCWorks UI app container. See
 [Starting an interactive shell](running_commands.md#starting-interactive-shell)
 for how to open a shell session on staging or production.
 
-## How do I assign someone admin access?
+## How do I give someone admin access?
 
-The account must already exist. On a deployed instance that usually means the
-person has already signed in through Knowledge Commons at least once. Confirm
-the account, then add the admin roles:
+For a Knowledge Commons account, make the person a superadmin in KC Profiles.
+The roles follow on the next login, or when you run
+[`invenio user-data users update`](user_data_management.md). Do not add the
+`administration` or `administration-moderation` roles with the CLI for synced
+accounts; sync removes them.
+
+For a local grant, assign the `admin` role:
 
 ```shell
-invenio kcworks-users read --email user@example.org
-invenio roles add user@example.org administration
-invenio roles add user@example.org administration-moderation
+invenio roles add user@example.org admin
 ```
 
-`administration` is the role required to open the administration panel and to
-see administrative items in the main page nav. `administration-moderation` is
-the matching moderation role created at setup.
+This only works if the `admin` role has been allowed the `administration-access`
+action. The `setup-services.sh` and `setup-services-production.sh` scripts make
+that grant. On an instance set up before that change, run this once:
 
-```{note}
-After `setup-services.sh` / `setup-services-production.sh`, you do **not** also
-need `invenio access allow administration-access user …` (or the matching
-`administration-moderation` user grant). Those scripts already run
-`invenio access allow administration-access role administration` and
-`invenio access allow administration-moderation role administration-moderation`.
-Adding the user to the role is enough for both the permission check and the
-nav.
+```shell
+invenio access allow administration-access role admin
 ```
 
-Confirm the roles landed on the account:
+To remove a local grant:
+
+```shell
+invenio roles remove user@example.org admin
+```
+
+To confirm which roles an account has:
 
 ```shell
 invenio kcworks-users user-groups --email user@example.org
-```
-
-The person should then see the Administration entry in the account menu and be
-able to open `/administration`.
-
-```{important}
-On a Knowledge Commons–synced account, Profiles owns the `administration` and
-`administration-moderation` roles. If the Profiles user is marked
-`is_superadmin`, login and user-data sync add those roles automatically. If the
-user is **not** a Profiles superadmin, a CLI `roles add` can succeed and then
-be removed on the next login or
-[`invenio user-data users update`](user_data_management.md). For a durable
-production grant, make the person a superadmin in Knowledge Commons Profiles.
-Local-only accounts that are not synced from Profiles keep CLI-assigned roles.
-```
-
-To remove the roles from a local or unsynced account:
-
-```shell
-invenio roles remove user@example.org administration
-invenio roles remove user@example.org administration-moderation
 ```
 
 ## Roles and access actions
 
 | Name | Kind | What it does |
 | ---- | ---- | ------------ |
-| `administration` | accounts role | Assigned to people. The React main nav shows administrative menu items only when the signed-in user's roles include this name. |
-| `administration-access` | access action | Checked by the administration panel and other admin permission gates. Setup grants this action to the `administration` role. |
-| `administration-moderation` | accounts role **and** access action | Moderation counterpart. Setup creates the role and grants the action to that role. |
-| `superuser-access` | access action | Setup also grants this action to `administration` and `administration-moderation`. Invenio treats that action as allowed for permission checks. |
+| `administration` | accounts role | Managed by Profiles superadmin sync. The main nav shows administrative items to users with this role. |
+| `administration-access` | access action | Checked by the administration panel and other admin permission gates. Setup grants it to `administration` and to `admin`. |
+| `administration-moderation` | accounts role | Profiles-managed moderation counterpart to `administration`. Setup grants `superuser-access` to it. |
+| `admin` | accounts role | Local admin role. Setup grants it `superuser-access` and `administration-access`. Not managed by Profiles sync. |
+| `superuser-access` | access action | Allowed for every permission check. Setup grants it to `admin`, `administration`, and `administration-moderation`. |
 | `admin-moderator` | accounts role | Receives first-upload / first-publish moderation email. Distinct from `administration-moderation`. See [Content Moderation](moderation.md). |
 
-`invenio access allow <action> user <email>` grants the action directly to one
-account. That can satisfy `administration-access` checks without putting
-`administration` on the user. The main nav still looks for the role name, so a
-user-only action grant can leave the administrative menu items hidden.
-
-Local install follows the same role assignment in
-[Create your own admin user](../setup/installation.md).
+`invenio access allow <action> user <email>` grants an action to one account
+directly. Avoid it for admin access. The main nav checks role names, not
+actions, so a user-only action grant can satisfy the panel check and still hide
+the administrative menu items.
