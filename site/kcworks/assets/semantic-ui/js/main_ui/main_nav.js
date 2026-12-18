@@ -452,7 +452,9 @@ if (element) {
   const userDisplayName = element.dataset.userDisplayName || "";
   const userId = element.dataset.userId;
   const userAuthenticated = element.dataset.userAuthenticated === "True";
-  const userAdministrator = JSON.parse(element.dataset.userRoles).includes("administration");
+  const userAdministrator = ["administration", "admin"].some((i) =>
+    JSON.parse(element.dataset.userRoles).includes(i)
+  );
 
   ReactDOM.render(
     <MainNav
