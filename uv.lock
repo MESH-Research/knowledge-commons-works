@@ -2700,7 +2700,7 @@ wheels = [
 
 [[package]]
 name = "invenio-group-collections-kcworks"
-version = "1.1.1"
+version = "1.1.2"
 source = { editable = "site/kcworks/dependencies/invenio-group-collections-kcworks" }
 dependencies = [
     { name = "alembic" },
@@ -2852,7 +2852,7 @@ wheels = [
 
 [[package]]
 name = "invenio-modular-deposit-form"
-version = "0.5.3"
+version = "0.5.4"
 source = { editable = "site/kcworks/dependencies/invenio-modular-deposit-form" }
 dependencies = [
     { name = "invenio-app-rdm" },
@@ -2913,7 +2913,7 @@ tests = [
 
 [[package]]
 name = "invenio-modular-detail-page"
-version = "0.5.4"
+version = "0.5.5"
 source = { editable = "site/kcworks/dependencies/invenio-modular-detail-page" }
 dependencies = [
     { name = "invenio-app-rdm" },
@@ -3355,7 +3355,7 @@ wheels = [
 
 [[package]]
 name = "invenio-remote-api-provisioner"
-version = "0.1.0.dev1"
+version = "0.1.1"
 source = { editable = "site/kcworks/dependencies/invenio-remote-api-provisioner" }
 dependencies = [
     { name = "click" },
@@ -3397,7 +3397,7 @@ provides-extras = ["dev", "tests"]
 
 [[package]]
 name = "invenio-remote-user-data-kcworks"
-version = "1.4.0"
+version = "1.4.1"
 source = { editable = "site/kcworks/dependencies/invenio-remote-user-data-kcworks" }
 dependencies = [
     { name = "celery" },
@@ -3569,7 +3569,7 @@ wheels = [
 
 [[package]]
 name = "invenio-stats-dashboard"
-version = "0.11.2"
+version = "0.11.3"
 source = { editable = "site/kcworks/dependencies/invenio-stats-dashboard" }
 dependencies = [
     { name = "arrow" },
