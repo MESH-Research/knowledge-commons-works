@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-12-18 04:59+0000\n"
+"POT-Creation-Date: 2026-12-16 14:33+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -79,45 +79,45 @@ msgstr ""
 msgid "Contribute"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:112
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:117
 msgid "KCR thesis information"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:117
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:122
 msgid "KCR journal information"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:123
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:128
 msgid "KCR Book information"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:128
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:133
 msgid "KCR Conference information"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:132
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:137
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_metadata_fields.py:258
 msgid "Content warning"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:165
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:171
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-stats-dashboard/invenio_stats_dashboard/records/communities/custom_fields/custom_fields.py:157
 msgid "Stats Dashboard Settings"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:174
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:180
 #: /opt/invenio/src/site/kcworks/config/stats.py:65
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-stats-dashboard/invenio_stats_dashboard/config/config.py:138
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-stats-dashboard/invenio_stats_dashboard/records/communities/custom_fields/custom_fields.py:171
 msgid "Enable Dashboard"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:176
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:182
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-stats-dashboard/invenio_stats_dashboard/records/communities/custom_fields/custom_fields.py:176
 msgid "Enable the 'Insights' tab that displays a statistics dashboard."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/custom_fields.py:182
+#: /opt/invenio/src/site/kcworks/config/custom_fields.py:188
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-stats-dashboard/invenio_stats_dashboard/records/communities/custom_fields/custom_fields.py:185
 msgid ""
 "It may take several hours before initial calculations are complete and "
@@ -191,7 +191,7 @@ msgid "Project details"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:306
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1267
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1276
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:290
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:295
 msgid "Media Details"
@@ -234,18 +234,18 @@ msgid "Press 'enter' to add each item"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:351
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1334
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1343
 msgid "Recording details"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:358
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1556
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1635
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1565
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1644
 msgid "Event details"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:371
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2352
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2361
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:436
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:616
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/custom_fields/ui/meeting_fields.py:28
@@ -269,21 +269,21 @@ msgid "Part"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:402
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2370
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2379
 msgid "Event dates"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:414
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2376
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2385
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/communities/services/facets.py:18
 msgid "Organization"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:419
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:915
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2387
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2506
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2662
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2396
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2515
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2671
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_metadata_fields.py:246
 msgid "Sponsoring institution"
 msgstr ""
@@ -294,7 +294,7 @@ msgid "Event URL"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:436
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2393
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2402
 msgid "Event location"
 msgstr ""
 
@@ -341,7 +341,7 @@ msgid "e.g., pandas, Jupyter"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:530
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2221
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2230
 msgid "Publication details"
 msgstr ""
 
@@ -408,7 +408,7 @@ msgid "Department or Discipline"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:822
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2316
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2325
 msgid "Collection Details"
 msgstr ""
 
@@ -421,10 +421,10 @@ msgid "e.g., books, maps, etc. (press 'enter' to add)"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:846
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1747
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2001
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2443
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2720
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1756
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2010
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2452
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2729
 #: /opt/invenio/src/site/kcworks/config/search.py:422
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/config.py:78
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/config.py:244
@@ -436,7 +436,7 @@ msgid "Item counts"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:853
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:5049
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:5058
 msgid "e.g., 1000 books (press 'enter' to add)"
 msgstr ""
 
@@ -445,16 +445,16 @@ msgid "Collection location"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:873
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1553
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1570
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1619
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1626
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1562
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1579
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1628
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1635
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1091
 msgid "Presentation Details"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:886
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3767
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3776
 msgid "e.g. 30 min (press enter to add)"
 msgstr ""
 
@@ -502,35 +502,39 @@ msgid "File Upload"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1014
+msgid "Data Collection"
+msgstr ""
+
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1020
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:859
 msgid "Rights and Permissions"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1022
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1028
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:866
 msgid "Copyright"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1027
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1033
 msgid "A copyright statement describing the ownership of the uploaded resource."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1034
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1040
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:872
 msgid "Licenses"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1045
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1054
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:882
 msgid "Basics"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1050
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1059
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:887
 msgid "Digital Object Identifier"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1057
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1066
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:605
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/administration/communities.py:46
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/administration/communities.py:124
@@ -545,63 +549,63 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1065
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1074
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:901
 msgid "Publication Dates"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1073
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1082
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:908
 msgid "Abstract and Descriptions"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1079
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1088
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:553
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/config.py:54
 msgid "Content Warning"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1095
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1104
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:916
 msgid "Contributors & Funding"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1100
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1109
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:921
 msgid "Primary Contributors"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1104
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1106
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1121
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4628
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1113
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1115
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1130
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4637
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:924
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:926
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:941
 msgid "Add Contributor"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1107
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1122
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4629
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1116
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1131
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4638
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:927
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:942
 msgid "Edit Contributor"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1110
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1119
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:930
 msgid ""
 "These people will appear at the beginning of formatted citations and at "
 "the top of the record's detail page."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1116
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1125
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:936
 msgid "Other Contributors"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1125
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1134
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:945
 msgid ""
 "These people may appear later on in formatted citations, depending on "
@@ -609,28 +613,28 @@ msgid ""
 "record detail page."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1132
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1141
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:952
 msgid "Funding and Awards"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1138
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1147
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:557
 msgid "AI Use"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1143
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1152
 msgid ""
 "Briefly describe how generative artificial intelligence tools (e.g., "
 "ChatGPT, MS Copilot, Adobe Firefly, Midjourney, etc.) were used in the "
 "production of this work."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1149
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1158
 msgid "This text will be displayed on the detail page for the work."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1156
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1165
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:576
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:632
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:960
@@ -639,9 +643,9 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1162
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2018
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2471
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1171
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2027
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2480
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:309
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:315
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:321
@@ -650,17 +654,17 @@ msgstr ""
 msgid "Publisher"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1172
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1181
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:981
 msgid "Make It Findable"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1177
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1186
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/requests/community_submission.py:182
 msgid "Community submission"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1183
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1192
 #: /opt/invenio/src/site/kcworks/config/detail_page_layout.py:669
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:986
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-detail-page/invenio_modular_detail_page/config.py:331
@@ -671,93 +675,93 @@ msgstr ""
 msgid "Subjects"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1186
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1195
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:990
 msgid ""
 "Search using full words and press enter to select. (For best results, "
 "choose a subject category at right.)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1191
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1200
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:994
 msgid ""
 "These formal subject headings let people find your work in subject "
 "searches."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1194
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1203
 msgid "e.g., Nelson Mandela, Genetics, Shakespeare"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1199
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1208
 msgid "User-defined Keywords"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1210
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1219
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1001
 msgid "Related Works"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1275
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1294
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1425
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1284
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1303
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1434
 msgid "Project or series details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1287
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1330
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1411
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1415
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1296
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1339
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1420
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1424
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:341
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:346
 msgid "Recording Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1307
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1316
 msgid "Documentary Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1311
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1320
 msgid "Documentary details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1318
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1327
 msgid "Project, program or series details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1341
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1350
 msgid "Project, program, or series details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1363
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1372
 msgid "Performance Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1367
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1376
 msgid "Performance details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1374
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1383
 msgid "Project or program details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1386
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1395
 msgid "Episode Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1390
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1399
 msgid "Episode details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1395
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1404
 msgid "URL and other identifiers for episode"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1400
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1409
 msgid "Podcast series details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1420
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1429
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:151
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:171
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:181
@@ -765,430 +769,430 @@ msgstr ""
 msgid "Recording URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1437
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1446
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:191
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:197
 msgid "Dataset Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1441
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1450
 msgid "Dataset URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1445
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1454
 msgid "Dataset details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1457
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1466
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:238
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:244
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1080
 msgid "Image Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1462
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1490
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1471
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1499
 msgid "Image URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1484
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1493
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1065
 msgid "Figure Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1487
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1496
 msgid "Containing journal details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1498
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1507
 msgid "Map Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1517
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2412
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1526
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2421
 msgid "Resource Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1523
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2416
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1532
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2425
 msgid "Resource URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1536
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1545
 msgid "Curriculum Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1539
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1548
 msgid "Lesson Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1560
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1585
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1641
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1569
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1594
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1650
 msgid "Presentation URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1574
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1583
 msgid "Paper details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1579
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1604
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2050
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1588
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1613
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2059
 msgid "Conference details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1595
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1604
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1086
 msgid "Poster Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1599
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1608
 msgid "Poster details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1610
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1619
 msgid "Poster URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1630
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1639
 msgid "Presentation details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1656
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1665
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:393
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:398
 msgid "Software Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1661
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1670
 msgid "Natural (Human) Languages"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1665
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1674
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:456
 msgid "Package URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1672
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1678
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1681
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1687
 msgid "Model Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1675
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1684
 msgid "Application Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1681
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1690
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1164
 msgid "Notebook Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1684
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1693
 msgid "Service Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1693
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1702
 msgid "Abstract Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1699
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1770
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1973
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1708
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1779
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1982
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:538
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:544
 msgid "Publication Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1718
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1727
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1736
 msgid "Post Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1722
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1731
 msgid "Post URL and Other Identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1738
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1747
 msgid "Post length"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1740
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4037
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1749
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4046
 msgid "e.g., 400 words (press 'enter' to add)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1758
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1767
 msgid "Blog Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1790
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1799
 msgid "Event & Publication Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1801
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1810
 msgid "Proceedings URLs and Other Identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1811
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1820
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1110
 msgid "Plan Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1815
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1824
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:351
 msgid "Plan URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1817
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1826
 msgid "Plan details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1827
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1836
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1143
 msgid "Documentation Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1829
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1838
 msgid "Documentation details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1833
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1842
 msgid "Documentation URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1847
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1856
 msgid "Editorial details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1853
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1862
 msgid "Editorial URLs and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1863
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1872
 msgid "Essay Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1877
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1886
 msgid "Transcript Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1881
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1890
 msgid "Transcript URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1893
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1906
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1902
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1915
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1122
 msgid "Journal Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1930
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1939
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1095
 msgid "Article Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1932
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1941
 msgid "Magazine details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1936
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1963
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1945
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1972
 msgid "Article URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1950
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1959
 msgid "Score Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1957
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1966
 msgid "Newspaper Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1979
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1988
 msgid "Online publication details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1990
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2432
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1999
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2441
 msgid "Parent Site Title"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2007
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2449
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2016
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2458
 msgid "Parent Site URL"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2024
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2476
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2033
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2485
 msgid "Publisher location"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2037
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2046
 msgid "Poem Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2040
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2049
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1131
 msgid "Preprint Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2046
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2247
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2263
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2055
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2256
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2272
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1101
 msgid "Paper Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2058
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2253
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2269
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2067
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2262
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2278
 msgid "Paper URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2068
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2077
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1134
 msgid "Proposal Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2070
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2079
 msgid "Proposal details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2074
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2083
 msgid "Proposal URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2084
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2093
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1137
 msgid "Report Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2090
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2099
 msgid "Report URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2099
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2683
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2108
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2692
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1128
 msgid "Review Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2106
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2115
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1146
 msgid "Standard Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2108
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2117
 msgid "Standard details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2112
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2121
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:418
 msgid "Standard URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2122
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2131
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1119
 msgid "Dissertation Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2130
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2139
 msgid "Thesis or dissertation details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2173
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2182
 msgid "Granting institution"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2181
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2190
 msgid "University"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2200
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2209
 msgid "Sub-department"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2204
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2213
 msgid "Research centre or lab"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2249
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2258
 msgid "White paper details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2265
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2274
 msgid "Working paper details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2279
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2288
 msgid "Document Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2281
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2290
 msgid "Document details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2285
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2294
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:431
 msgid "Document URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2296
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2305
 msgid "Catalog Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2298
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2307
 msgid "Catalog details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2302
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2311
 msgid "Catalog URL and Other Identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2306
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2326
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2315
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2335
 msgid "Institution or project Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2322
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2331
 msgid "Collection URL and Other Identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2336
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2341
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2345
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2350
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:1059
 msgid "Event Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2358
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2367
 msgid "Event Acronym"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2402
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2411
 msgid "Event URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2421
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2430
 msgid "Parent site details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2492
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2499
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2501
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2508
 msgid "Notes Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2550
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2559
 msgid "URLs and Other Identifiers for Notes"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2555
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2637
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2564
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2646
 msgid "Project Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2569
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2652
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2578
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2661
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:232
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:238
 #: /opt/invenio/src/site/kcworks/config/deposit_form_mods.py:254
@@ -1211,94 +1215,94 @@ msgstr ""
 msgid "Project URL"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2580
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2668
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2589
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2677
 msgid "Project or institution location"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2595
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2602
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2604
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2611
 msgid "Patent Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2612
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2621
 msgid "Issuing authority"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2623
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2632
 msgid "Region or country"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2632
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2641
 msgid "Patent URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2690
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2695
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2699
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2704
 msgid "Object Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2706
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2715
 msgid "Materials or media"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2708
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2717
 msgid "e.g., paper, glass (press 'enter' to add)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2725
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2734
 msgid "Dimensions, weight, etc."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2727
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:5555
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2736
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:5564
 msgid "e.g. 10 cm (press 'enter' to add)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2738
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2747
 msgid "Object URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2749
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2758
 msgid "Workflow Details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2751
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2760
 msgid "Workflow paper details"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2755
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2764
 msgid "Workflow URL and other identifiers"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2795
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2891
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2988
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3074
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3177
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3276
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3375
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2804
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2900
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:2997
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3083
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3186
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3285
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3384
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:306
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:357
 msgid "e.g. 30 min (press 'enter' to add)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3475
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3484
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:208
 msgid "e.g. 1.4M rows (press 'enter' to add)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3570
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3579
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:255
 msgid "e.g. 32 x 40 cm (press 'enter' to add)"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3924
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:3933
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:438
 msgid "e.g. 400 MB"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4945
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:4954
 msgid "e.g., 1000 maps (press 'enter' to add)"
 msgstr ""
 
@@ -4799,6 +4803,10 @@ msgstr ""
 msgid "The text of your note"
 msgstr ""
 
+#: /opt/invenio/src/site/kcworks/metadata_fields/kcr_remote_data_collection_field.py:59
+msgid "Remote Data"
+msgstr ""
+
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_series_field.py:50
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_series_field.py:57
 #: /opt/invenio/src/site/kcworks/templates/semantic-ui/kcworks/book_series_field.html:1
@@ -4822,10 +4830,6 @@ msgstr ""
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_volumes_fields.py:64
 #: /opt/invenio/src/site/kcworks/templates/semantic-ui/kcworks/volumes.html:2
 msgid "Total volumes"
-msgstr ""
-
-#: /opt/invenio/src/site/kcworks/resources/records/error_handlers.py:102
-msgid "The record's deletion status does not allow this action."
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/services/auth/scopes.py:29

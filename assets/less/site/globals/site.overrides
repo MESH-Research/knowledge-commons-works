@@ -1564,3 +1564,42 @@ html.cover-page {
   }
 }
 
+/*
+ * Shared measured-height expand/collapse opacity transitions (pairs with
+ * useCollapsibleHeight in site/kcworks/assets/semantic-ui/js/utils/).
+ * Height is tweened inline via animateElementHeight; keyframes handle the
+ * concurrent opacity fade without competing with inline `transition`.
+ */
+@keyframes collapsible-height-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes collapsible-height-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.collapsible-height-animating {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collapsible-height-opening {
+    animation: collapsible-height-fade-in var(--collapsible-height-duration, 120ms) ease forwards;
+  }
+
+  .collapsible-height-closing {
+    animation: collapsible-height-fade-out var(--collapsible-height-duration, 120ms) ease forwards;
+  }
+}
+
+

@@ -389,7 +389,7 @@ replace = 'release = "{new_version}"'
 
 [tool.babel]
 compile_catalog.directory = "translations/"
-compile_catalog.use-fuzzy = true
+compile_catalog.use-fuzzy = false
 extract_messages.copyright_holder = "Mesh Research"
 extract_messages.msgid_bugs_address = "scottia4@msu.edu"
 extract_messages.mapping-file = "translations/babel.ini"

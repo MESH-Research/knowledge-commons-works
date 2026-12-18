@@ -1,53 +1,73 @@
+# Part of Knowledge Commons Works
+# Copyright (C) 2023-2026, MESH Research
+#
+# Knowledge-Commons-Works is free software; you can redistribute it and/or
+# modify it under the terms of the MIT License; see LICENSE file for more details.
+
+"""Helpers for Globus Auth authorize URLs and token exchange."""
+
 import os
+from typing import cast
 from urllib.parse import urlencode
+
 import requests
 
-def get_authorize_url(state: str = None) -> str:
-    """
-    Build the URL to redirect users to Globus Auth’s /authorize.
-    """
-    auth_url    = os.getenv("GLOBUS_AUTH_URL")       # e.g. https://auth.globus.org/v2/oauth2/authorize
-    client_id   = os.getenv("GLOBUS_CLIENT_ID")    
-    redirect_to = os.getenv("GLOBUS_REDIRECT_URI")   # http://localhost:5000/globus/callback
-    scope       = os.getenv("GLOBUS_SCOPE")          # urn:globus:auth:scope:transfer.api.globus.org:all
 
-    # Build the query‐string parameters
+def get_authorize_url(state: str | None = None) -> str:
+    """Build the URL that redirects users to Globus Auth `/authorize`.
+
+    Args:
+        state: Optional OAuth `state` value to include in the query string.
+
+    Returns:
+        The full Globus Auth authorize URL.
+    """
+    # e.g. https://auth.globus.org/v2/oauth2/authorize
+    auth_url = os.getenv("GLOBUS_AUTH_URL")
+    client_id = os.getenv("GLOBUS_CLIENT_ID")
+    # http://localhost:5000/globus/callback
+    redirect_to = os.getenv("GLOBUS_REDIRECT_URI")
+    # urn:globus:auth:scope:transfer.api.globus.org:all
+    scope = os.getenv("GLOBUS_SCOPE")
+
     params = {
-        "client_id":     client_id,
-        "redirect_uri":  redirect_to,
-        "response_type": "code",    # standard OAuth2 authorization‐code grant
-        "scope":         scope,
+        "client_id": client_id,
+        "redirect_uri": redirect_to,
+        "response_type": "code",
+        "scope": scope,
     }
     if state:
         params["state"] = state
 
-    # Return the full URL:
-    #    https://auth.globus.org/v2/oauth2/authorize?client_id=…&redirect_uri=…
     return f"{auth_url}?{urlencode(params)}"
 
 
 def exchange_authorization_code(code: str) -> dict:
-    """
-    Given the `code` from callback, POST to Globus Auth’s /token endpoint
-    and return the JSON payload `{access_token, expires_in, …}`.
-    """
-    token_url     = os.getenv("GLOBUS_TOKEN_URL")      # e.g. https://auth.globus.org/v2/oauth2/token
-    client_id     = os.getenv("GLOBUS_CLIENT_ID")     # from .env
-    client_secret = os.getenv("GLOBUS_CLIENT_SECRET") # from .env
-    redirect_to   = os.getenv("GLOBUS_REDIRECT_URI")  # must match exactly what we sent
+    """Exchange a Globus Auth callback `code` for a token payload.
 
-    # The form‐data to send
+    Args:
+        code: Authorization code from the Globus callback.
+
+    Returns:
+        JSON payload from the token endpoint, including `access_token` and
+        `expires_in`.
+    """
+    # e.g. https://auth.globus.org/v2/oauth2/token
+    token_url = cast(str, os.getenv("GLOBUS_TOKEN_URL"))
+    client_id = cast(str, os.getenv("GLOBUS_CLIENT_ID"))
+    client_secret = cast(str, os.getenv("GLOBUS_CLIENT_SECRET"))
+    redirect_to = os.getenv("GLOBUS_REDIRECT_URI")
+
     payload = {
-        "grant_type":   "authorization_code",
-        "code":         code,
+        "grant_type": "authorization_code",
+        "code": code,
         "redirect_uri": redirect_to,
     }
 
-    # requests will automatically do HTTP Basic for us:
     resp = requests.post(
         token_url,
         data=payload,
         auth=(client_id, client_secret),
     )
-    resp.raise_for_status()   # blow up if we got a 4xx/5xx
-    return resp.json()        # { access_token: "...", expires_in: ..., ... }
+    resp.raise_for_status()
+    return resp.json()

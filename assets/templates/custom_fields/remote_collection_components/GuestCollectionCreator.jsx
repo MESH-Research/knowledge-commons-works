@@ -93,48 +93,63 @@ const GuestCollectionCreator = ({
           }}
         >
           <h5 className="ui header" style={{ margin: 0 }}>
-            Create a New Guest Collection
+            Creating a guest collection to share
           </h5>
           <Button size="mini" basic onClick={() => setSelectedFolder(null)}>
             Cancel
           </Button>
         </div>
-        <div style={{ marginBottom: "15px" }}>
-          <strong>
-            {i18next.t("Target {{container}}:", {
-              container: containerTerm,
-            })}
-          </strong>{" "}
-          <code style={{ color: "#2185d0" }}>{selectedFolder}</code>
+        <div className="rel-mb-1">
+          <code>{selectedFolder}</code>
         </div>
         <div className="field">
-          <label htmlFor="newGuestCollectionName">Guest Collection Name</label>
+          <label htmlFor="newGuestCollectionName">Guest collection name</label>
           <Input
             id="newGuestCollectionName"
             placeholder="e.g., My Research Data"
+            description="This is the name other people will see for your collection."
             value={bucketName}
             onChange={(e) => setBucketName(e.target.value)}
             fluid
           />
         </div>
-        <div className="field" style={{ marginTop: "15px", marginBottom: "15px" }}>
-          <Checkbox
-            toggle
-            label={isPublic ? "Public Collection" : "Private Collection"}
-            checked={isPublic}
-            onChange={(e, { checked }) => setIsPublic(checked)}
-          />
-          <p
-            style={{
-              fontSize: "0.85em",
-              color: "gray",
-              marginTop: "5px",
-            }}
-          >
+        <div
+          className="field"
+          role="radiogroup"
+          aria-labelledby="guestCollectionVisibilityLabel"
+          aria-describedby="guestCollectionVisibilityHelptext"
+          style={{ marginTop: "15px", marginBottom: "15px" }}
+        >
+          <label id="guestCollectionVisibilityLabel" className="invenio-field-label">
+            Collection Visibility
+          </label>
+          <div className="inline fields mb-0">
+            <div className="field">
+              <Checkbox
+                radio
+                label="Public"
+                name="guestCollectionVisibility"
+                value="public"
+                checked={isPublic}
+                onChange={() => setIsPublic(true)}
+              />
+            </div>
+            <div className="field">
+              <Checkbox
+                radio
+                label="Private"
+                name="guestCollectionVisibility"
+                value="private"
+                checked={!isPublic}
+                onChange={() => setIsPublic(false)}
+              />
+            </div>
+          </div>
+          <div id="guestCollectionVisibilityHelptext" className="helptext">
             {isPublic
               ? "Anyone with the link can access this collection."
               : "Only you and users you grant access to can view this."}
-          </p>
+          </div>
         </div>
         {gcCreationError && <Message negative>{gcCreationError}</Message>}
         <Button

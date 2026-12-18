@@ -11,11 +11,15 @@
 import React from "react";
 import { Message } from "semantic-ui-react";
 
-import { EDITING_STEP } from "./common";
+import { i18next } from "@translations/invenio_app_rdm/i18next";
+
+import { EDITING_STEP, globusFileManagerUrl } from "./common";
+import { GlobusExternalLinkButton } from "./GlobusExternalLinkButton";
 
 const GuestCollectionSelector = ({
   checkingCollections,
   checkError,
+  globusAppDomain,
   matchedCollections,
   selectedGuestCollection,
   setEditingStep,
@@ -53,6 +57,12 @@ const GuestCollectionSelector = ({
                 />
                 <label htmlFor={`radio-mc-${mc.id}`} style={{ cursor: "pointer" }}>
                   <strong>{mc.display_name || "Unnamed Collection"}</strong>
+                  <GlobusExternalLinkButton
+                    href={globusFileManagerUrl(mc.id, undefined, globusAppDomain)}
+                    ariaLabel={i18next.t("Open in Globus File Manager")}
+                    className="ml-10"
+                    size="small"
+                  />
                   <br />
                   <span style={{ fontSize: "0.85em", color: "gray" }}>{mc.id}</span>
                 </label>

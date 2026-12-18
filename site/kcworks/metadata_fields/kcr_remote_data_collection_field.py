@@ -23,7 +23,7 @@ class RemoteDataCollectionCF(BaseCF):
         super().__init__(name, **kwargs)
 
     @property
-    def field(self):
+    def field(self):  # ty: ignore[incompatible-property-override]
         """Remote data collection nested field definition."""
         return Nested(
             {
@@ -34,7 +34,7 @@ class RemoteDataCollectionCF(BaseCF):
         )
 
     @property
-    def mapping(self):
+    def mapping(self):  # ty: ignore[incompatible-property-override]
         """Remote data collection search mappings."""
         return {
             "type": "object",

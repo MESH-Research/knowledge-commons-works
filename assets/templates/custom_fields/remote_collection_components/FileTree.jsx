@@ -14,12 +14,15 @@ import { Trans } from "react-i18next";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import apiClient from "@js/kcworks/utils/apiClient";
 import { formatSizeGb, formatSizeBytes } from "@js/kcworks/utils/formatSize";
+import { useCollapsibleHeight } from "@js/kcworks/utils/useCollapsibleHeight";
 
 import {
   globusFileManagerUrl as buildGlobusFileManagerUrl,
   isGlobusAuthRequired,
   kcworksAuthStartURL,
 } from "./common";
+
+const EMPTY_ITEMS = [];
 
 /**
  * Build an absolute path for a child entry under `parentPath`.
@@ -407,6 +410,7 @@ const TreeItem = ({
   onSelectFolder,
   allowFolderSelect = true,
   probeDirectories = true,
+  canPrefetch = true,
   setHasToken,
   depth = 0,
 }) => {
@@ -414,6 +418,7 @@ const TreeItem = ({
   const [rawChildren, setRawChildren] = useState(() => item.prefetchedChildren ?? null);
   const [loading, setLoading] = useState(false);
   const childrenFetchRef = useRef(null);
+  const subtreeRef = useRef(null);
 
   const isDirectory = isDirectoryEntry(item);
   const currentItemPath = childItemPath(path, item.name);
@@ -425,9 +430,29 @@ const TreeItem = ({
     globusAppDomain
   );
 
-  const childItems = isOpen && rawChildren ? rawChildren : [];
+  // Classify and prefetch direct children asynchronously after the visible tree
+  // paints (canPrefetch) or immediately if the user opens the folder first.
+  const childItems = (isOpen || canPrefetch) && rawChildren ? rawChildren : EMPTY_ITEMS;
   const { accessibleItems: accessibleChildren, isChecking: isCheckingChildren } =
     useAccessibleItems(childItems, endpointId, currentItemPath, probeDirectories);
+
+  const childrenReady = !loading && rawChildren !== null;
+  const showLoader = loading || rawChildren === null || isCheckingChildren;
+  const showEmpty =
+    childrenReady && !isCheckingChildren && accessibleChildren.length === 0;
+  const subtreeContentKey = `${showLoader ? "L" : "R"}:${showEmpty ? "E" : accessibleChildren.length}`;
+
+  const {
+    shouldRender: shouldRenderSubtree,
+    animationClassName: subtreeAnimationClass,
+    animationStyle: subtreeAnimationStyle,
+    toggle: toggleSubtree,
+  } = useCollapsibleHeight(subtreeRef, {
+    open: isOpen,
+    onOpen: () => setIsOpen(true),
+    onClose: () => setIsOpen(false),
+    contentKey: subtreeContentKey,
+  });
 
   // If children have not been pre-fetched (in access probe), fetch them from LS
   const ensureChildren = useCallback(async () => {
@@ -460,13 +485,19 @@ const TreeItem = ({
     }
   }, [item.prefetchedChildren, rawChildren]);
 
-  // Prefetch children for visible folders (e.g. is_eligible) so expand is instant.
+  // Prefetch children for visible folders after the root tree has painted.
   useEffect(() => {
-    if (!isDirectory || !endpointId || rawChildren !== null || item.prefetchedChildren) {
+    if (
+      !canPrefetch ||
+      !isDirectory ||
+      !endpointId ||
+      rawChildren !== null ||
+      item.prefetchedChildren
+    ) {
       return;
     }
     ensureChildren();
-  }, [isDirectory, endpointId, rawChildren, item.prefetchedChildren, ensureChildren]);
+  }, [canPrefetch, isDirectory, endpointId, rawChildren, item.prefetchedChildren, ensureChildren]);
 
   useEffect(() => {
     if (!autoOpen || !isDirectory || isOpen) {
@@ -506,21 +537,17 @@ const TreeItem = ({
   };
 
   const handleFolderToggle = async (event) => {
-    console.log("isDirectory", isDirectory);
-    console.log("initial rawChildren", rawChildren);
     event.stopPropagation();
     event.preventDefault();
     if (!isDirectory) return;
 
     const nextOpenState = !isOpen;
-    setIsOpen(nextOpenState);
-    console.log("new nextOpenState", nextOpenState);
+    toggleSubtree();
 
     if (nextOpenState && rawChildren === null) {
       setLoading(true);
       try {
         await ensureChildren();
-        console.log("rawChildren after ensure", rawChildren);
       } finally {
         setLoading(false);
       }
@@ -540,9 +567,6 @@ const TreeItem = ({
   };
 
   const sizeLabel = item.size_gb ? formatSizeGb(item.size_gb) : formatSizeBytes(item.size);
-  const childrenReady = !loading && rawChildren !== null;
-  const showEmpty =
-    isOpen && childrenReady && !isCheckingChildren && accessibleChildren.length === 0;
   const indentClass = `file-tree-indent-${Math.min(Math.max(depth, 0), 12)}`;
   const childIndentClass = `file-tree-indent-${Math.min(Math.max(depth + 1, 0), 12)}`;
 
@@ -623,12 +647,18 @@ const TreeItem = ({
           {globusLink}
           {sizeLabel && <List.Description className="muted ml-15">({sizeLabel})</List.Description>}
         </List.Header>
-        {showEmpty && <div className="mt-15">(Empty)</div>}
       </List.Content>
 
-      {isOpen && (
-        <List.List role="group" className="pt-0">
-          {(loading || rawChildren === null || isCheckingChildren) && (
+      {shouldRenderSubtree && (
+        <div
+          ref={subtreeRef}
+          role="group"
+          className={`list pt-0 file-tree-subtree${
+            subtreeAnimationClass ? ` ${subtreeAnimationClass}` : ""
+          }`}
+          style={subtreeAnimationStyle}
+        >
+          {showLoader && (
             <List.Item
               role="treeitem"
               aria-level={depth + 2}
@@ -639,6 +669,11 @@ const TreeItem = ({
                 className="ui mini active inline loader file-tree-subtree-loader"
                 aria-label="Loading"
               />
+            </List.Item>
+          )}
+          {showEmpty && (
+            <List.Item className={`file-tree-row muted pt-5 pb-5 ${childIndentClass}`}>
+              (Empty)
             </List.Item>
           )}
           {childrenReady &&
@@ -654,10 +689,11 @@ const TreeItem = ({
                 onSelectFolder={onSelectFolder}
                 allowFolderSelect={allowFolderSelect}
                 probeDirectories={probeDirectories}
+                canPrefetch={canPrefetch}
                 setHasToken={setHasToken}
               />
             ))}
-        </List.List>
+        </div>
       )}
     </List.Item>
   );
@@ -693,7 +729,22 @@ const FileTree = ({
     probeDirectories
   );
 
-  console.log("accessibleItems", accessibleItems);
+  const [canPrefetch, setCanPrefetch] = useState(false);
+
+  // Wait until root checks finish and the visible tree has painted before
+  // starting background child prefetches so they don't compete with initial load.
+  useEffect(() => {
+    if (isChecking || accessibleItems.length === 0) {
+      setCanPrefetch(false);
+      return undefined;
+    }
+    const frameId = window.requestAnimationFrame(() => {
+      setCanPrefetch(true);
+    });
+    return () => {
+      window.cancelAnimationFrame(frameId);
+    };
+  }, [isChecking, accessibleItems.length, endpointId]);
 
   // Keep API compat for callers that pass fieldPath.
   void fieldPath;
@@ -716,6 +767,7 @@ const FileTree = ({
               onSelectFolder={onSelectFolder}
               allowFolderSelect={allowFolderSelect}
               probeDirectories={probeDirectories}
+              canPrefetch={canPrefetch}
               setHasToken={setHasToken}
               depth={depth}
             />

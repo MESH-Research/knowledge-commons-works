@@ -121,6 +121,10 @@
     .item {
       line-height: 1.5rem;
     }
+    .list.file-tree-subtree {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
     .file-tree-select-slot {
       position: relative;
 

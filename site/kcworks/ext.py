@@ -12,7 +12,7 @@ and components.
 
 import os
 import warnings
-from typing import cast
+from typing import Any, cast
 
 from flask import Flask, abort, current_app, g, request
 from flask_menu import current_menu  # type: ignore[import-untyped]
@@ -399,6 +399,92 @@ def _merge_kcworks_celery_beat_schedule(app: Flask) -> None:
     }
 
 
+_AUDIENCE_UI_KEYS = (
+    "audience_field_label",
+    "audience_description",
+    "description_helptext",
+)
+
+
+def _inject_remote_data_collection_audience_ui(app: Flask) -> None:
+    """Attach sanitized audience UI overrides to the remote data collection field.
+
+    Copies only public display fields from `GLOBUS_MAPPED_COLLECTIONS` entries
+    that specify `ui.audience_group` onto the `kcr:remote_data_collection`
+    widget's `props.audienceUiConfigs` in `RDM_CUSTOM_FIELDS_UI`. This lets
+    `RemoteDataCollectionField` render group-specific labels, descriptions,
+    and help tooltips before the user connects a Globus account.
+
+    Replaces the matching section and field dicts with shallow copies so
+    module-level `KCR_REMOTE_DATA_COLLECTION_*` constants are not mutated
+    across app instances.
+
+    Args:
+        app: Flask application whose config holds `GLOBUS_MAPPED_COLLECTIONS`
+            and `RDM_CUSTOM_FIELDS_UI`.
+    """
+    mapped_collections = app.config.get("GLOBUS_MAPPED_COLLECTIONS") or {}
+    audience_ui_configs: list[dict[str, str]] = []
+    for config_info in mapped_collections.values():
+        if not isinstance(config_info, dict):
+            continue
+        ui = config_info.get("ui") or {}
+        audience_group = ui.get("audience_group")
+        if not audience_group:
+            continue
+        entry: dict[str, str] = {"audience_group": audience_group}
+        for key in _AUDIENCE_UI_KEYS:
+            value = ui.get(key)
+            if value:
+                entry[key] = value
+        docs_url = config_info.get("docs_url")
+        if docs_url:
+            entry["docs_url"] = docs_url
+        if len(entry) > 1:
+            audience_ui_configs.append(entry)
+
+    if not audience_ui_configs:
+        return
+
+    custom_fields_ui = app.config.get("RDM_CUSTOM_FIELDS_UI")
+    if not isinstance(custom_fields_ui, list):
+        return
+
+    updated_sections: list[dict[str, Any]] = []
+    found = False
+    for section in custom_fields_ui:
+        fields = section.get("fields") if isinstance(section, dict) else None
+        if not isinstance(fields, list):
+            updated_sections.append(section)
+            continue
+        updated_fields = []
+        section_changed = False
+        for field in fields:
+            if (
+                isinstance(field, dict)
+                and field.get("field") == "kcr:remote_data_collection"
+            ):
+                existing_props = field.get("props") or {}
+                updated_fields.append({
+                    **field,
+                    "props": {
+                        **existing_props,
+                        "audienceUiConfigs": audience_ui_configs,
+                    },
+                })
+                section_changed = True
+                found = True
+            else:
+                updated_fields.append(field)
+        if section_changed:
+            updated_sections.append({**section, "fields": updated_fields})
+        else:
+            updated_sections.append(section)
+
+    if found:
+        app.config["RDM_CUSTOM_FIELDS_UI"] = updated_sections
+
+
 def finalize_app(app: Flask) -> None:
     """Register KCWorks UI error handlers and instrument blueprint ones.
 
@@ -424,6 +510,7 @@ def finalize_app(app: Flask) -> None:
     wrap_runscheduler_for_job_context(app)
     _merge_kcworks_celery_beat_schedule(app)
     patch_extract_file_metadata_task()
+    _inject_remote_data_collection_audience_ui(app)
     # Bisect: disabled while staging UI hangs after health deploy.
     # log_if_scheduler_heartbeat_job_missing(app)
 

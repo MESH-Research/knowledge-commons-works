@@ -34,7 +34,7 @@ def _user_in_audience_group(group_name: str | None) -> bool:
     """Whether the current user has the named Invenio role/group.
 
     Args:
-        group_name: Role name from `audience_group` config (e.g. `msu_commons`).
+        group_name: Role name from `ui.audience_group` (e.g. `network---MSU`).
 
     Returns:
         True if the user has that role.
@@ -94,12 +94,53 @@ def _resolve_configured_server_access(
     if is_eligible:
         return "enabled", None
 
-    message = endpoint_config.get("access_denied_message") or (
+    ui = endpoint_config.get("ui") or {}
+    message = ui.get("access_denied_message") or (
         "For access to this storage server, contact the administrators."
     )
-    if _user_in_audience_group(endpoint_config.get("audience_group")):
+    if _user_in_audience_group(ui.get("audience_group")):
         return "disabled", message
     return "hidden", None
+
+
+def _configured_mapped_collections() -> dict[str, dict[str, Any]]:
+    """Index `GLOBUS_MAPPED_COLLECTIONS` by mapped collection UUID.
+
+    Returns:
+        Mapping of mapped collection id to its config entry.
+    """
+    indexed: dict[str, dict[str, Any]] = {}
+    configured = current_app.config.get("GLOBUS_MAPPED_COLLECTIONS") or {}
+    for config_info in configured.values():
+        mapped_id = config_info.get("id")
+        if mapped_id:
+            indexed[mapped_id] = config_info
+    return indexed
+
+
+def _apply_configured_collection_fields(
+    ep: dict[str, Any], config_info: dict[str, Any]
+) -> None:
+    """Copy registry UI fields from a mapped-collection config entry onto `ep`.
+
+    Args:
+        ep: Endpoint or collection document being returned to the deposit UI.
+        config_info: Matching `GLOBUS_MAPPED_COLLECTIONS` entry.
+    """
+    ep["container_term"] = config_info.get(
+        "container_term", ep.get("container_term") or "Folder"
+    )
+    if config_info.get("domain"):
+        ep["domain"] = config_info["domain"]
+    if config_info.get("portal_url"):
+        ep["portal_url"] = config_info["portal_url"]
+    if config_info.get("docs_url"):
+        ep["docs_url"] = config_info["docs_url"]
+    if config_info.get("subfolder_creation"):
+        ep["subfolder_creation"] = config_info["subfolder_creation"]
+    ui = config_info.get("ui") or {}
+    if ui:
+        ep["ui"] = ui
 
 
 class GlobusEndpointInfo(View):
@@ -207,11 +248,7 @@ class GlobusEndpointInfo(View):
             ep["container_term"] = "Folder"
             for _, config_info in static_endpoints.items():
                 if config_info.get("id") == ep_id:
-                    ep["container_term"] = config_info.get("container_term", "Folder")
-                    if config_info.get("domain"):
-                        ep["domain"] = config_info["domain"]
-                    if config_info.get("subfolder_creation"):
-                        ep["subfolder_creation"] = config_info["subfolder_creation"]
+                    _apply_configured_collection_fields(ep, config_info)
                     access, denied_msg = access_by_mapped_id.get(
                         ep_id, ("enabled", None)
                     )
@@ -234,18 +271,15 @@ class GlobusEndpointInfo(View):
                     "id": mapped_id,
                     "display_name": ep_info["display_name"],
                     "entity_type": "GCSv5_mapped_collection",
-                    "container_term": ep_info.get("container_term", "Folder"),
-                    "domain": ep_info.get("domain"),
                     "non_functional_endpoint_id": ep_info.get("host_id"),
                     "non_functional_endpoint_display_name": ep_info.get(
                         "host_display_name"
                     ),
                     "server_access": access,
                 }
+                _apply_configured_collection_fields(synthetic, ep_info)
                 if denied_msg:
                     synthetic["access_denied_message"] = denied_msg
-                if ep_info.get("subfolder_creation"):
-                    synthetic["subfolder_creation"] = ep_info["subfolder_creation"]
                 endpoint_data.append(synthetic)
 
         return jsonify(
@@ -711,6 +745,7 @@ class GlobusHostCollections(View):
             raw_items = payload
 
         collections: list[dict[str, Any]] = []
+        configured_by_id = _configured_mapped_collections()
         for item in raw_items:
             if not isinstance(item, dict):
                 continue
@@ -721,6 +756,9 @@ class GlobusHostCollections(View):
                 gcs_manager_url=gcs_manager_url,
             )
             if normalized:
+                config_info = configured_by_id.get(normalized["id"])
+                if config_info:
+                    _apply_configured_collection_fields(normalized, config_info)
                 collections.append(normalized)
 
         return jsonify({"collections": collections}), 200

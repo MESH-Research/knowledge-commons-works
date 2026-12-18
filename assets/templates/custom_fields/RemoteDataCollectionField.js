@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { Form, Grid } from "semantic-ui-react";
+import { Trans } from "react-i18next";
+import { useStore } from "react-redux";
+import { Form, Grid, Icon, Popup } from "semantic-ui-react";
 import { FieldGroupLabel } from "@js/invenio_modular_deposit_form/field_components/patched/input_controls/FieldGroupLabel";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 
@@ -25,14 +27,9 @@ const GlobusLoginButton = () => {
   const currentURL = window.location.pathname + window.location.search;
   const nextUrl = encodeURIComponent(currentURL);
   return (
-    <>
-      <div className="description">
-        {i18next.t("You must connect your Globus account to link a dataset to this record.")}
-      </div>
-      <a href={`/globus/login/start?next=${nextUrl}`} className="ui primary button">
-        Log in with Globus
-      </a>
-    </>
+    <a href={`/globus/login/start?next=${nextUrl}`} className="ui primary button">
+      Connect a Globus account
+    </a>
   );
 };
 
@@ -87,6 +84,9 @@ const assembleServerEndpoints = (endpoints) => {
         display_name: hostName,
         isGCP: false,
         domain: ep.domain,
+        mapped_collection_id: ep.entity_type === "GCSv5_endpoint" ? undefined : ep.id,
+        portal_url: ep.portal_url,
+        docs_url: ep.docs_url,
         server_access: ep.server_access || "enabled",
         access_denied_message: ep.access_denied_message,
       };
@@ -96,10 +96,18 @@ const assembleServerEndpoints = (endpoints) => {
       if (!existing.domain && ep.domain) {
         existing.domain = ep.domain;
       }
+      if (!existing.mapped_collection_id && ep.entity_type !== "GCSv5_endpoint" && ep.id) {
+        existing.mapped_collection_id = ep.id;
+      }
+      if (!existing.portal_url && ep.portal_url) {
+        existing.portal_url = ep.portal_url;
+      }
+      if (!existing.docs_url && ep.docs_url) {
+        existing.docs_url = ep.docs_url;
+      }
       if (serverAccessRank(ep.server_access) > serverAccessRank(existing.server_access)) {
         existing.server_access = ep.server_access;
-        existing.access_denied_message =
-          ep.access_denied_message || existing.access_denied_message;
+        existing.access_denied_message = ep.access_denied_message || existing.access_denied_message;
       } else if (!existing.access_denied_message && ep.access_denied_message) {
         existing.access_denied_message = ep.access_denied_message;
       }
@@ -119,8 +127,78 @@ const assembleServerEndpoints = (endpoints) => {
 };
 
 /**
+ * Audience UI overrides for the current user's group from pre-login custom-field
+ * props (preferred) or fetched Globus endpoints (fallback).
+ *
+ * @param {object[]} audienceUiConfigs
+ * @param {object[]} endpoints
+ * @param {string[]} groups
+ * @returns {{
+ *   fieldLabel: string|null,
+ *   description: string|null,
+ *   descriptionHelptext: string|null,
+ *   docsUrl: string|null,
+ * }|null}
+ */
+const audienceUiFromSources = (audienceUiConfigs, endpoints, groups) => {
+  const groupSet = new Set(groups || []);
+  for (const cfg of audienceUiConfigs || []) {
+    if (cfg?.audience_group && groupSet.has(cfg.audience_group)) {
+      return {
+        fieldLabel: cfg.audience_field_label || null,
+        description: cfg.audience_description || null,
+        descriptionHelptext: cfg.description_helptext || null,
+        docsUrl: cfg.docs_url || null,
+      };
+    }
+  }
+  for (const ep of endpoints || []) {
+    const ui = ep?.ui;
+    if (ui?.audience_group && groupSet.has(ui.audience_group)) {
+      return {
+        fieldLabel: ui.audience_field_label || null,
+        description: ui.audience_description || null,
+        descriptionHelptext: ui.description_helptext || null,
+        docsUrl: ep.docs_url || null,
+      };
+    }
+  }
+  return null;
+};
+
+const DEFAULT_GLOBUS_DOCS_URL = "https://www.globus.org/";
+
+/**
+ * Help tooltip body rendered through `<Trans>`. The `<docsLink>` tag becomes an
+ * external link to `docsUrl`, and `{{docs_url}}` shows the URL as its text.
+ *
+ * @param {object} props
+ * @param {string|null} props.text - Configured `ui.description_helptext`, or null for the generic copy
+ * @param {string} props.docsUrl - Link target; falls back to `DEFAULT_GLOBUS_DOCS_URL` unless HTTP(S)
+ * @returns {JSX.Element}
+ */
+const HelpTooltipContent = ({ text, docsUrl }) => {
+  const href = /^https?:\/\//i.test(docsUrl) ? docsUrl : DEFAULT_GLOBUS_DOCS_URL;
+  const values = { docs_url: href };
+  const components = {
+    docsLink: <a href={href} target="_blank" rel="noopener noreferrer" />,
+  };
+  if (text) {
+    return <Trans defaults={text} values={values} components={components} />;
+  }
+  return (
+    <Trans
+      defaults="You can link very large datasets stored on an external Globus server rather than uploading files directly here. File storage and access are managed through Globus, a platform used by research institutions to serve big data. Find more information here: <docsLink>{{docs_url}}</docsLink>."
+      values={values}
+      components={components}
+    />
+  );
+};
+
+/**
  * Formik field component for custom_fields.kcr:remote_data_collection
  * @param {object} props - The React component properties
+ * @param {object[]} [props.audienceUiConfigs] - Group-keyed UI overrides from app config
  * @param {string} props.fieldPath - The formik field path for the current field
  * @param {string} props.description - Description to be displayed with the field widget (above)
  * @param {string} props.helpText - Help text to be displayed with the field widget (below)
@@ -130,14 +208,21 @@ const assembleServerEndpoints = (endpoints) => {
  *
  **/
 const RemoteDataCollectionField = ({
+  audienceUiConfigs = [],
   fieldPath,
-  description = i18next.t("Link an existing Globus data collection or create a new one."),
+  description = i18next.t("Link your research data to this record from a Globus server."),
   helpText = "",
-  label = i18next.t("Big Data Collection"),
+  label = i18next.t("Link a Data Collection"),
   labelIcon = "database",
 }) => {
-  const { endpoints, hasToken, loadingInitial, setEndpoints, setHasToken } =
-    useGlobusTokenFetch();
+  const { endpoints, hasToken, loadingInitial, setEndpoints, setHasToken } = useGlobusTokenFetch();
+  const userGroups = useStore().getState().deposit?.config?.current_user_profile?.groups ?? [];
+  const audienceUi = audienceUiFromSources(audienceUiConfigs, endpoints, userGroups);
+  const effectiveLabel = audienceUi?.fieldLabel || label;
+  const effectiveDescription = audienceUi?.description || description;
+  const effectiveDocsUrl = audienceUi?.descriptionHelptext
+    ? audienceUi.docsUrl || DEFAULT_GLOBUS_DOCS_URL
+    : DEFAULT_GLOBUS_DOCS_URL;
   console.log("endpoints", endpoints);
   console.log("hasToken", hasToken);
   // Default to HOST; hydrate sets NONE once Formik already has a linked collection
@@ -194,8 +279,37 @@ const RemoteDataCollectionField = ({
   console.log("hasToken ", hasToken);
   return (
     <Form.Field>
-      <FieldGroupLabel icon={labelIcon} label={label} />
-      <div className={`${fieldPath} description`}>{description}</div>
+      <FieldGroupLabel icon={labelIcon} label={effectiveLabel} />
+      <div className={`${fieldPath} description`}>
+        {effectiveDescription}
+        <Popup
+          content={
+            <HelpTooltipContent text={audienceUi?.descriptionHelptext} docsUrl={effectiveDocsUrl} />
+          }
+          hoverable
+          on={["hover", "click"]}
+          position="top center"
+          wide
+          trigger={
+            <button
+              type="button"
+              className="remote-data-collection-help-trigger"
+              aria-label={i18next.t("More information about big data collections")}
+              style={{
+                background: "none",
+                border: "none",
+                padding: 0,
+                marginLeft: "0.35em",
+                cursor: "pointer",
+                color: "inherit",
+                verticalAlign: "baseline",
+              }}
+            >
+              <Icon name="question circle outline" aria-hidden="true" />
+            </button>
+          }
+        />
+      </div>
       {loadingInitial ? (
         <div className="ui active centered inline loader"></div>
       ) : !hasToken ? (

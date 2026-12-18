@@ -16,6 +16,7 @@ import apiClient from "@js/kcworks/utils/apiClient";
 import {
   EDITING_STEP,
   globusConsoleEndpointUrl,
+  globusFileManagerUrl,
   isGcpHostSentinel,
   isGlobusAuthRequired,
   isGlobusConsentRequired,
@@ -280,6 +281,14 @@ const ServerSelector = ({
                 {showAccessWarning ? (
                   <Message warning size="tiny" style={{ margin: 0 }}>
                     {i18next.t(host.access_denied_message)}
+                    {host.docs_url ? (
+                      <>
+                        {" "}
+                        <a href={host.docs_url} target="_blank" rel="noopener noreferrer">
+                          {host.docs_url}
+                        </a>
+                      </>
+                    ) : null}
                   </Message>
                 ) : null}
               </div>
@@ -346,24 +355,41 @@ const SelectedServer = ({
   };
   const selected = hostEndpoints.find((h) => h.id === selectedHostEndpoint);
   const isGcp = selected?.isGCP || isGcpHostSentinel(selectedHostEndpoint);
+  const portalHref = selected?.portal_url || null;
+  const fileManagerHref =
+    selected?.portal_url && selected?.mapped_collection_id
+      ? globusFileManagerUrl(selected.mapped_collection_id, "/", selected.domain)
+      : null;
   // GCP has no real host UUID for the Globus console.
-  const externalHref = isGcp
-    ? null
-    : globusConsoleEndpointUrl(selectedHostEndpoint, selected?.domain);
+  const consoleHref =
+    isGcp || portalHref ? null : globusConsoleEndpointUrl(selectedHostEndpoint, selected?.domain);
   return (
     <Grid.Row className="p-0 mb-5">
-      <Grid.Column width="2" className="pr-0">
+      <Grid.Column computer="1" tablet="2" mobile="2" className="pr-0">
         <Form.Field className="mb-0 pt-5 pb-5">
           <label className="invenio-field-label mb-0">{i18next.t("Server")}</label>
         </Form.Field>
       </Grid.Column>
-      <Grid.Column width="10">
+      <Grid.Column computer="6" tablet="10" mobile="12">
         <Form.Field className="mb-0 pt-5 pb-5">
-          {selected?.display_name || selectedHostEndpoint}
-          {externalHref ? <GlobusExternalLinkButton href={externalHref} /> : null}
+          <span className="rel-mr-1">{selected?.display_name || selectedHostEndpoint}</span>
+          {portalHref ? (
+            <GlobusExternalLinkButton
+              href={portalHref}
+              ariaLabel={i18next.t("Open Data Hub Portal")}
+              icon="home"
+            />
+          ) : null}
+          {fileManagerHref ? (
+            <GlobusExternalLinkButton
+              href={fileManagerHref}
+              ariaLabel={i18next.t("Open in Globus File Manager")}
+            />
+          ) : null}
+          {consoleHref ? <GlobusExternalLinkButton href={consoleHref} /> : null}
         </Form.Field>
       </Grid.Column>
-      <Grid.Column width="4">
+      <Grid.Column computer="9" tablet="4" mobile="2">
         <Form.Field className="right floated mb-0">
           <Button
             size="mini"

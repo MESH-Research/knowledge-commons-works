@@ -64,6 +64,7 @@ const FolderPicker = ({
         style={{
           maxHeight: "400px",
           overflowY: "auto",
+          scrollbarGutter: "stable",
           paddingRight: "10px",
         }}
       >
