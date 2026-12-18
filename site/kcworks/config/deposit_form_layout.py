@@ -1034,9 +1034,18 @@ _FORM_PAGES = {
                             "label": _("Licenses"),
                             "icon": None,
                             "component": "LicensesComponent",
-                            "classnames": "basic",
+                            # Own fieldset + sr-only legend so AT names this group
+                            # "Licenses" (not only the parent "Rights and Permissions").
+                            "wrapped": True,
+                            "classnames": "basic p-0",
                         },
                     ],
+                },
+                {
+                    "section": "remote_data_collection",
+                    "label": _("Link a Data Collection"),
+                    "component": "RemoteDataCollectionComponent",
+                    "classnames": "basic prominent-field-label",
                 },
             ],
         },

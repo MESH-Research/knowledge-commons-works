@@ -73,6 +73,7 @@ class CustomUserProfileSchema(Schema):
     identifier_other = fields.String()
     avatar_url = fields.String()
     unread_notifications = fields.String()
+    memberships = fields.String()
 
 
 ACCOUNTS_USER_PROFILE_SCHEMA = CustomUserProfileSchema()

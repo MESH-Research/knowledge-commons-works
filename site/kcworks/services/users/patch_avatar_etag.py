@@ -57,7 +57,7 @@ def _ascii_safe_etag(self) -> str:
 def patch_avatar_etag() -> None:
     """Patch `AvatarResult.etag` so non-ASCII initials cannot break headers.
 
-    Call once at app init (e.g. from `kcworks.ext` `init_components`).
+    Call once at app init (e.g. from `kcworks.ext` `init_results`).
     """
     global _PATCHED
     if _PATCHED:

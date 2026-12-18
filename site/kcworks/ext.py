@@ -12,7 +12,7 @@ and components.
 
 import os
 import warnings
-from typing import cast
+from typing import Any, cast
 
 from flask import Flask, abort, current_app, g, request
 from flask_menu import current_menu  # type: ignore[import-untyped]
@@ -46,6 +46,7 @@ from invenio_remote_user_data_kcworks.utils.static_token import (
 )
 from kcworks.config.celery import KCWORKS_CELERY_BEAT_SCHEDULE
 from kcworks.config.oauth_scope_routes import required_scopes_for
+from kcworks.resources.error_handlers import install_api_error_transforms
 from kcworks.services.communities.community_parent import (
     CommunityParentComponent as KCWorksCommunityParentComponent,
 )
@@ -66,6 +67,10 @@ from kcworks.services.communities.permissions import KCWorksCommunityPermissionP
 
 # Bisect: disabled with the finalize calls below.
 # from kcworks.services.health.jobs import log_if_scheduler_heartbeat_job_missing
+from kcworks.services.files.patch_extract_file_metadata import (
+    patch_extract_file_metadata_service,
+    patch_extract_file_metadata_task,
+)
 from kcworks.services.files.transfer import allow_inline_preview_mimetypes
 from kcworks.services.jobs.wrap_runscheduler_job_context import (
     wrap_runscheduler_for_job_context,
@@ -108,7 +113,6 @@ from kcworks.templates.template_filters import (
 from kcworks.utils.menu_utils import alter_menu_from_config
 from kcworks.utils.ordering import ensure_order
 from kcworks.views.error_handlers import (
-    install_api_error_transforms,
     register_themed_error_handlers,
     wrap_error_handlers_with_logging,
 )
@@ -161,6 +165,8 @@ class KCWorks:
         )
 
         self.init_services(app)
+        self.init_results(app)
+        self.init_views(app)
         self.init_components(app)
         self.init_template_filters(app)
         # Early merge so Celery workers that never hit finalize still see it;
@@ -179,6 +185,29 @@ class KCWorks:
             InternalNotificationServiceConfig.build(app)
         )
         self.records_service = KCWorksRecordsService(KCWorksRecordsServiceConfig)
+
+        patch_community_access_restriction_check()
+        patch_extract_file_metadata_service()
+        allow_inline_preview_mimetypes()
+
+    def init_results(self, app: Flask) -> None:
+        """Patch service result objects for the KCWorks extension.
+
+        Args:
+            app: Flask application object on which to initialize results.
+        """
+        patch_avatar_etag()
+
+    def init_views(self, app: Flask) -> None:
+        """Patch resource views for the KCWorks extension.
+
+        Call before API blueprints bind the views.
+
+        Args:
+            app: Flask application object on which to initialize views.
+        """
+        patch_users_avatar_redirect()
+        patch_community_logo_signed_url()
 
     def init_components(self, app: Flask) -> None:
         """Initialize service components for the KCWorks extension.
@@ -222,12 +251,6 @@ class KCWorks:
         _community_components.extend(_kcworks_community_components_tail)
         app.config["COMMUNITIES_SERVICE_COMPONENTS"] = _community_components
         app.config["COMMUNITIES_PERMISSION_POLICY"] = KCWorksCommunityPermissionPolicy
-
-        patch_community_access_restriction_check()
-        patch_avatar_etag()
-        patch_users_avatar_redirect()
-        patch_community_logo_signed_url()
-        allow_inline_preview_mimetypes()
 
         existing_rdm_record_components = app.config.get(
             "RDM_RECORDS_SERVICE_COMPONENTS", [*DefaultRecordsComponents]
@@ -376,6 +399,92 @@ def _merge_kcworks_celery_beat_schedule(app: Flask) -> None:
     }
 
 
+_AUDIENCE_UI_KEYS = (
+    "audience_field_label",
+    "audience_description",
+    "description_helptext",
+)
+
+
+def _inject_remote_data_collection_audience_ui(app: Flask) -> None:
+    """Attach sanitized audience UI overrides to the remote data collection field.
+
+    Copies only public display fields from `GLOBUS_MAPPED_COLLECTIONS` entries
+    that specify `ui.audience_group` onto the `kcr:remote_data_collection`
+    widget's `props.audienceUiConfigs` in `RDM_CUSTOM_FIELDS_UI`. This lets
+    `RemoteDataCollectionField` render group-specific labels, descriptions,
+    and help tooltips before the user connects a Globus account.
+
+    Replaces the matching section and field dicts with shallow copies so
+    module-level `KCR_REMOTE_DATA_COLLECTION_*` constants are not mutated
+    across app instances.
+
+    Args:
+        app: Flask application whose config holds `GLOBUS_MAPPED_COLLECTIONS`
+            and `RDM_CUSTOM_FIELDS_UI`.
+    """
+    mapped_collections = app.config.get("GLOBUS_MAPPED_COLLECTIONS") or {}
+    audience_ui_configs: list[dict[str, str]] = []
+    for config_info in mapped_collections.values():
+        if not isinstance(config_info, dict):
+            continue
+        ui = config_info.get("ui") or {}
+        audience_group = ui.get("audience_group")
+        if not audience_group:
+            continue
+        entry: dict[str, str] = {"audience_group": audience_group}
+        for key in _AUDIENCE_UI_KEYS:
+            value = ui.get(key)
+            if value:
+                entry[key] = value
+        docs_url = config_info.get("docs_url")
+        if docs_url:
+            entry["docs_url"] = docs_url
+        if len(entry) > 1:
+            audience_ui_configs.append(entry)
+
+    if not audience_ui_configs:
+        return
+
+    custom_fields_ui = app.config.get("RDM_CUSTOM_FIELDS_UI")
+    if not isinstance(custom_fields_ui, list):
+        return
+
+    updated_sections: list[dict[str, Any]] = []
+    found = False
+    for section in custom_fields_ui:
+        fields = section.get("fields") if isinstance(section, dict) else None
+        if not isinstance(fields, list):
+            updated_sections.append(section)
+            continue
+        updated_fields = []
+        section_changed = False
+        for field in fields:
+            if (
+                isinstance(field, dict)
+                and field.get("field") == "kcr:remote_data_collection"
+            ):
+                existing_props = field.get("props") or {}
+                updated_fields.append({
+                    **field,
+                    "props": {
+                        **existing_props,
+                        "audienceUiConfigs": audience_ui_configs,
+                    },
+                })
+                section_changed = True
+                found = True
+            else:
+                updated_fields.append(field)
+        if section_changed:
+            updated_sections.append({**section, "fields": updated_fields})
+        else:
+            updated_sections.append(section)
+
+    if found:
+        app.config["RDM_CUSTOM_FIELDS_UI"] = updated_sections
+
+
 def finalize_app(app: Flask) -> None:
     """Register KCWorks UI error handlers and instrument blueprint ones.
 
@@ -400,6 +509,8 @@ def finalize_app(app: Flask) -> None:
     wrap_error_handlers_with_logging(app)
     wrap_runscheduler_for_job_context(app)
     _merge_kcworks_celery_beat_schedule(app)
+    patch_extract_file_metadata_task()
+    _inject_remote_data_collection_audience_ui(app)
     # Bisect: disabled while staging UI hangs after health deploy.
     # log_if_scheduler_heartbeat_job_missing(app)
 
@@ -498,7 +609,8 @@ def api_finalize_app(app: Flask) -> None:
     Themed HTML error handlers stay on the UI app (`finalize_app`).
     Here we instrument blueprint error handlers for logging (same helper as
     the UI app) and optionally transform selected unhandled exceptions into
-    HTTPExceptions via `install_api_error_transforms`.
+    HTTPExceptions via `install_api_error_transforms` from
+    `kcworks.resources.error_handlers`.
     """
     routes_map = app.config.get("STATIC_API_TOKEN_ROUTES") or {}
     prepended_funcs = []
@@ -515,5 +627,6 @@ def api_finalize_app(app: Flask) -> None:
     # Per-rule endpoint scope lives in API_EXCEPTION_TRANSFORMS.
     install_api_error_transforms(app)
     _merge_kcworks_celery_beat_schedule(app)
+    patch_extract_file_metadata_task()
     # Bisect: disabled while staging UI hangs after health deploy.
     # log_if_scheduler_heartbeat_job_missing(app)

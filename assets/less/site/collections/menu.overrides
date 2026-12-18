@@ -614,3 +614,82 @@
 .ui.menu.sliding-hover-pill {
   .sliding-hover-pill();
 }
+
+// Guest-collection tab sets swap as a whole when leaving or returning to
+// "Link existing guest collection". Clip horizontally so the slide stays
+// inside the bar; leave overflow-y visible so the pointing triangle is not cut.
+.guest-collection-tab-swap {
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+
+  > .ui.menu.guest-collection-tab-set {
+    width: 100%;
+  }
+
+  &.is-swapping > .ui.menu.guest-collection-tab-set-outgoing {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes guest-tab-swap-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes guest-tab-swap-in-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes guest-tab-swap-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes guest-tab-swap-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guest-collection-tab-swap.is-swapping.is-swap-forward {
+    > .guest-collection-tab-set-outgoing {
+      animation: guest-tab-swap-out-left 0.2s ease both;
+    }
+
+    > .guest-collection-tab-set-incoming {
+      animation: guest-tab-swap-in-right 0.2s ease both;
+    }
+  }
+
+  .guest-collection-tab-swap.is-swapping.is-swap-back {
+    > .guest-collection-tab-set-outgoing {
+      animation: guest-tab-swap-out-right 0.2s ease both;
+    }
+
+    > .guest-collection-tab-set-incoming {
+      animation: guest-tab-swap-in-left 0.2s ease both;
+    }
+  }
+}

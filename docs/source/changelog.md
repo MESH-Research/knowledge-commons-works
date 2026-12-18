@@ -3,12 +3,65 @@
 
 # Changes
 
+## 1.14.1 (2026-12-18)
+
+- **Importer**: Fix error when changing ownership of record deliberately left as
+  draft.
+- **Documentation**: Fix inaccuracy in new admin permissions docs.
+- **Access permissions**: Update the role names used to gate amin privileges.
+
+## 1.14.0 (2026-12-17)
+
+- **User network membership**: Receive a user's network membership information
+  during user data sync with KC Profiles. Store the updated network memberships
+  in a new custom user_profile field. Automatically create prefixed "network---"
+  KCWorks roles/groups for each network (discovered lazily from payload keys)
+  and add/remove users from these managed groups/roles on sync.
+- **Files**: Add an RDMRecordsService permission policy action for file metadata
+  extraction operations to help solve the issue of failed extractions. (This
+  mirrors an un-backported upstream change in our local fork.)
+- **Top nav**: Fix user menu blink on opening. Adjust admin role gating of
+  administrative menu items.
+- **Documentation**: Add documentation on admin user privileges to the admin
+  guide.
+- **Testing**: Revert experimental changes to pytest fixture module
+  registration.
+
+## 1.13.5 (2026-12-17)
+
+- **User data sync**: Fix a bug where `associated` signals for new KC users
+  (without a KCWorks account) were not triggering KCWorks account creation.
+- **Error handling**:
+  - Handle failures from redundant record delete calls from admin UI when delete
+    has succeeded (return 204).
+  - Handle other deletion status conflicts without 5xx error by logging WARNING
+    and returning 409.
+  - Reorganize API error handler overrides into new site/kcworks/resources/
+    folder.
+- **Import client**: Add support for new "publish" and "review_required" flags
+  to import client library and CLI.
+- **Documentation**: Add improved documentation on controlled vocabularies and
+  updating them.
+- **System**:
+  - **Background workers**: Switch Celery worker config to avoid prefork workers
+    sharing a database connection pool, since this can lead to cross-wired db
+    signals.
+- **Testing**:
+  - Update pytest fixture module registration in main project and submodules.
+
 ## 1.13.4 (2026-12-16)
 
-- **Importer**: Allow importing restricted access records. Handle records with
-  `access.record: restricted` by publishing the draft directly, then attaching
-  it to the community via community-inclusion (instead of community-submission,
-  which cannot register a DataCite DOI while the record is restricted).
+- **Importer**:
+  - Allow importing restricted access records. Handle records with
+    `access.record: restricted` by publishing the draft directly, then attaching
+    it to the community via community-inclusion (instead of
+    community-submission, which cannot register a DataCite DOI while the record
+    is restricted).
+  - Add a `publish` flag (default true). When false, imported records stay
+    unpublished drafts; community submission/inclusion is skipped.
+  - Honor `review_required` (default now false). When true, submit community
+    review and leave the draft unaccepted. When false, accept only if the
+    importing user has `include_directly`.
 - **Stats dashboard**: Minor theme tweaks.
 
 ## 1.13.3 (2026-12-16)
