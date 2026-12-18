@@ -14,6 +14,8 @@
   extraction operations to help solve the issue of failed extractions. (This
   mirrors an un-backported upstream change in our local fork.)
 - **Top nav**: Fix user menu blink on opening.
+- **Documentation**: Add documentation on admin user privileges to the admin
+  guide.
 
 ## 1.13.5 (2026-12-17)
 

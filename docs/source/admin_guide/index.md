@@ -4,6 +4,7 @@
 :maxdepth: 2
 
 running_commands.md
+administration_permissions.md
 moderation.md
 record_hard_delete.md
 user_data_management.md
