@@ -53,6 +53,7 @@ invenio access allow superuser-access role admin
 invenio access allow superuser-access role administration
 invenio access allow superuser-access role administration-moderation
 invenio access allow administration-access role administration
+invenio access allow administration-access role admin
 invenio access allow administration-moderation role administration-moderation
 echo -e "${yellow}Setting up OpenSearch index...${clear}"
 invenio index init

@@ -3,6 +3,13 @@
 
 # Changes
 
+## 1.14.1 (2026-12-18)
+
+- **Importer**: Fix error when changing ownership of record deliberately left as
+  draft.
+- **Documentation**: Fix inaccuracy in new admin permissions docs.
+- **Access permissions**: Update the role names used to gate amin privileges.
+
 ## 1.14.0 (2026-12-17)
 
 - **User network membership**: Receive a user's network membership information
@@ -13,7 +20,8 @@
 - **Files**: Add an RDMRecordsService permission policy action for file metadata
   extraction operations to help solve the issue of failed extractions. (This
   mirrors an un-backported upstream change in our local fork.)
-- **Top nav**: Fix user menu blink on opening.
+- **Top nav**: Fix user menu blink on opening. Adjust admin role gating of
+  administrative menu items.
 - **Documentation**: Add documentation on admin user privileges to the admin
   guide.
 - **Testing**: Revert experimental changes to pytest fixture module
