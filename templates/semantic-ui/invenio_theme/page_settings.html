@@ -21,7 +21,7 @@
 
 {%- extends config.THEME_BASE_TEMPLATE %}
 
-{%- set is_settings_admin = current_user.is_authenticated and (current_user.roles | selectattr("name", "equalto", "administration") | list) %}
+{%- set is_settings_admin = current_user.is_authenticated and (current_user.roles | selectattr("name", "in", ["administration", "admin"]) | list) %}
 {%- set exposed_settings_menu_items = ("security", "applications") %}
 {%- set page_heading = _("My account") if is_settings_admin else _("Security settings") %}
 {%- set title = _("Settings") if is_settings_admin else _("Security settings") %}

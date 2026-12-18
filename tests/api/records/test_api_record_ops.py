@@ -264,7 +264,12 @@ class TestDraftCreationErrorApi(TestDraftCreationApi):
 
     @property
     def skip_fields(self) -> list[str]:  # noqa: D102
-        return ["metadata.title", "metadata.resource_type"]
+        # Non-admin REST dumps omit `custom_fields.kcr:notes`.
+        return [
+            "metadata.title",
+            "metadata.resource_type",
+            "custom_fields.kcr:notes",
+        ]
 
 
 def test_record_publication_api(

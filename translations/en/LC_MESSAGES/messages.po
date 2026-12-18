@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-12-10 00:29+0000\n"
+"POT-Creation-Date: 2026-12-18 04:59+0000\n"
 "PO-Revision-Date: 2025-04-24 10:38-0400\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -2765,7 +2765,7 @@ msgstr "My collections"
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/templates/semantic-ui/invenio_communities/frontpage.html:73
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/templates/semantic-ui/invenio_communities/frontpage.html:83
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:51
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:64
 #: /opt/invenio/src/templates/semantic-ui/invenio_communities/frontpage.html:64
 #: /opt/invenio/src/templates/semantic-ui/invenio_communities/frontpage.html:73
 #: /opt/invenio/src/templates/semantic-ui/invenio_communities/frontpage.html:81
@@ -2913,14 +2913,14 @@ msgstr " subcollections"
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:26
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:39
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:46
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:27
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:51
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:59
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:45
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:57
 msgid "Subcommunities"
 msgstr "Subcollections"
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-communities/invenio_communities/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:34
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:46
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:52
 msgid "Browse"
 msgstr ""
 
@@ -4336,12 +4336,12 @@ msgid "Duplicated records {rec_ids}."
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/services/schemas/metadata.py:68
-#: /opt/invenio/src/site/kcworks/services/records/schemas/rdm_record.py:34
+#: /opt/invenio/src/site/kcworks/services/records/schemas/rdm_record.py:41
 msgid "Title cannot be a blank string."
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-rdm-records/invenio_rdm_records/services/schemas/metadata.py:72
-#: /opt/invenio/src/site/kcworks/services/records/schemas/rdm_record.py:36
+#: /opt/invenio/src/site/kcworks/services/records/schemas/rdm_record.py:43
 #, python-brace-format
 msgid "Title cannot be longer than {max_len} characters."
 msgstr ""
@@ -4851,6 +4851,10 @@ msgstr ""
 msgid "Total volumes"
 msgstr ""
 
+#: /opt/invenio/src/site/kcworks/resources/records/error_handlers.py:102
+msgid "The record's deletion status does not allow this action."
+msgstr ""
+
 #: /opt/invenio/src/site/kcworks/services/auth/scopes.py:29
 msgid "Read published records and their files."
 msgstr ""
@@ -5292,17 +5296,17 @@ msgstr ""
 msgid "Search guide"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:25
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:26
 msgid "In this community"
 msgstr "In this collection"
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:30
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:38
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:31
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:39
 msgid "All"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:62
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:63
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:64
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/records/search.html:65
 msgid "Search works"
 msgstr ""
 
@@ -5310,15 +5314,15 @@ msgstr ""
 msgid "My Collections"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/users/header.html:48
-msgid "My dashboard"
-msgstr ""
-
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/users/header.html:49
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/users/header.html:18
 msgid "Anonymous user"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/users/header.html:81
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/users/header.html:33
+msgid "My dashboard"
+msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/invenio_app_rdm/users/header.html:64
 msgid "My Works"
 msgstr ""
 
@@ -5398,19 +5402,19 @@ msgid ""
 "        metadata of the collection is kept for archival purposes."
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/header.html:183
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/header.html:195
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/header.html:188
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/header.html:200
 #, fuzzy
 msgid "Community navigation"
 msgstr "Collection invitation"
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/header.html:184
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/header.html:189
 msgid "Navigate"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:56
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:49
 #: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/new_subcommunity.html:16
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:32
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:29
 #, fuzzy
 msgid "New subcollection"
 msgstr "New subcollection"
@@ -5423,12 +5427,12 @@ msgstr ""
 msgid "Only collection owners can create or link subcollections."
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:60
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:36
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:53
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/subcommunity/index.html:37
 msgid "Link existing"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:73
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/details/browse/index.html:77
 msgid "This community has no subcommunities"
 msgstr "This collection has no subcollections"
 
@@ -5474,7 +5478,7 @@ msgstr ""
 msgid "Featured collections"
 msgstr ""
 
-#: /opt/invenio/src/templates/semantic-ui/invenio_communities/records/index.html:12
+#: /opt/invenio/src/templates/semantic-ui/invenio_communities/records/index.html:10
 msgid "Search "
 msgstr ""
 
@@ -5659,6 +5663,31 @@ msgstr ""
 #: /opt/invenio/src/templates/semantic-ui/invenio_theme/page_settings.html:38
 msgid "Account settings"
 msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/kcworks/macros/records_search_field_tip.html:13
+msgid "Find people like "
+msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/kcworks/macros/records_search_field_tip.html:17
+msgid "Find titles like "
+msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/kcworks/macros/records_search_field_tip.html:21
+msgid "Find a DOI like "
+msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/kcworks/macros/records_search_field_tip.html:25
+msgid "Find subjects like "
+msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/kcworks/macros/records_search_field_tip.html:32
+msgid "or"
+msgstr ""
+
+#: /opt/invenio/src/templates/semantic-ui/kcworks/macros/records_search_field_tip.html:37
+#, fuzzy
+msgid "search tips"
+msgstr "Search collections"
 
 #: /opt/invenio/src/templates/semantic-ui/security/email/welcome.html:8
 #, python-format

@@ -11,9 +11,9 @@ user's profile has an `avatar_url` on an allowed `https` host, the endpoint
 answers with a cacheable 302 to that URL. Otherwise it serves the upstream
 letter-icon SVG exactly as `invenio-users-resources` does.
 
-Call `patch_users_avatar_redirect()` during app init before API blueprints
-bind the view. The patched method must stay named `avatar` (Flask endpoint
-name).
+Call `patch_users_avatar_redirect()` from `kcworks.ext` `init_views` before
+API blueprints bind the view. The patched method must stay named `avatar`
+(Flask endpoint name).
 """
 
 from typing import cast

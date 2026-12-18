@@ -9,18 +9,16 @@
 Cross-class routing of werkzeug/KCWorks exceptions to handler functions
 lives in `register_themed_error_handlers` below. Per-handler logic
 (status code, template, fallback copy) stays in the individual handlers.
+API exception transforms live in `kcworks.resources.error_handlers`.
 """
 
 import functools
 import traceback
-from collections.abc import Callable
-from dataclasses import dataclass
 from types import TracebackType
 from typing import Any
 
 from flask import Flask, Response, g, jsonify, make_response, render_template, request
 from flask import current_app as app
-from flask_resources import HTTPJSONException
 from werkzeug.exceptions import (
     Forbidden,
     Gone,
@@ -50,37 +48,7 @@ from invenio_remote_user_data_kcworks.errors import (
     UserDataRequestFailed,
     UserDataRequestTimeout,
 )
-
-
-@dataclass(frozen=True, slots=True)
-class ApiExceptionTransform:
-    """One row in the API exception transform table.
-
-    Attributes:
-        exc_type: Exception class to match (`isinstance`).
-        to_http: Build the `HTTPException` to re-raise.
-        endpoint_prefixes: Blueprint/endpoint prefixes this rule applies to
-            (e.g. `("iiif",)` matches `iiif` and `iiif.base`). `None` means
-            every endpoint. First matching rule wins.
-    """
-
-    exc_type: type[BaseException]
-    to_http: Callable[[BaseException], HTTPException]
-    endpoint_prefixes: tuple[str, ...] | None = None
-
-
-# Per-rule endpoint scope — same exception type can map differently per
-# blueprint (or be ignored outside listed prefixes).
-API_EXCEPTION_TRANSFORMS: tuple[ApiExceptionTransform, ...] = (
-    ApiExceptionTransform(
-        exc_type=ValueError,
-        to_http=lambda e: HTTPJSONException(
-            code=400,
-            description="Bad request.",
-        ),
-        endpoint_prefixes=("iiif",),
-    ),
-)
+from kcworks.utils.utils import safe_str
 
 
 def _wants_json_error_body() -> bool:
@@ -98,25 +66,6 @@ def _wants_json_error_body() -> bool:
     return best == "application/json"
 
 
-def _safe_str(value: Any) -> str | None:
-    """Return value if it is a non-empty string, else None.
-
-    Refuses to coerce arbitrary objects to `str`. The themed error templates
-    render `error_message` with the Jinja `|safe` filter, so anything
-    we pass through must be a value we trust to be HTML-safe text. Werkzeug's
-    `Markup` (HTML-safe wrapper) is a `str` subclass and passes this check.
-
-    Args:
-        value: Candidate string to validate.
-
-    Returns:
-        The value when it is a non-empty string; otherwise `None`.
-    """
-    if isinstance(value, str) and value:
-        return value
-    return None
-
-
 def _extract_error_details(error: BaseException) -> tuple[str | None, str | None]:
     """Pull a (header, message) pair from a wide variety of exception shapes.
 
@@ -130,6 +79,8 @@ def _extract_error_details(error: BaseException) -> tuple[str | None, str | None
       do NOT use `str(error)` here, because uncaught exception strings can
       contain internal details (paths, identifiers, query fragments) and the
       themed error templates render messages with the `|safe` filter.
+      `safe_str` only accepts existing non-empty strings, including Werkzeug
+      `Markup`.
 
     Args:
         error: The exception passed to a Flask error handler.
@@ -138,11 +89,11 @@ def _extract_error_details(error: BaseException) -> tuple[str | None, str | None
         `(header, message)` where each entry is a non-empty string or `None`.
         Order of preference for message is `.description` then `.message`.
     """
-    header = _safe_str(getattr(error, "header", None))
+    header = safe_str(getattr(error, "header", None))
 
     message = None
     for attr in ("description", "message"):
-        message = _safe_str(getattr(error, attr, None))
+        message = safe_str(getattr(error, attr, None))
         if message:
             break
 
@@ -167,7 +118,7 @@ def _json_error(
         "status": status,
         "message": message,
     }
-    desc = _safe_str(getattr(error, "description", None))
+    desc = safe_str(getattr(error, "description", None))
     if desc:
         payload["description"] = desc
     return jsonify(payload), status
@@ -603,77 +554,3 @@ def wrap_error_handlers_with_logging(target_app: Flask) -> None:
                 exc_map[exc_cls] = _make_logging_wrapper(
                     target_app, handler, bp_name, exc_cls
                 )
-
-
-def _endpoint_matches(endpoint: str, prefixes: tuple[str, ...] | None) -> bool:
-    """True if `endpoint` is covered by `prefixes` (`None` = all endpoints).
-
-    Args:
-        endpoint: Flask endpoint name (e.g. `iiif.base`).
-        prefixes: Blueprint/endpoint prefixes, or `None` for all endpoints.
-
-    Returns:
-        Whether this endpoint should be considered a match for the rule.
-    """
-    if prefixes is None:
-        return True
-    return any(endpoint == p or endpoint.startswith(f"{p}.") for p in prefixes)
-
-
-def _transform(exc: BaseException, endpoint: str) -> HTTPException | None:
-    """Return an HTTPException to re-raise, or None to leave the error alone.
-
-    Walks `API_EXCEPTION_TRANSFORMS` in order; first rule whose `exc_type` and
-    `endpoint_prefixes` both match wins.
-    """
-    for rule in API_EXCEPTION_TRANSFORMS:
-        if not isinstance(exc, rule.exc_type):
-            continue
-        if not _endpoint_matches(endpoint, rule.endpoint_prefixes):
-            continue
-        return rule.to_http(exc)
-    return None
-
-
-def _wrap_view(view: Callable[..., Any], endpoint: str) -> Callable[..., Any]:
-    if getattr(view, "_kcworks_api_error_wrapped", False):
-        return view
-
-    @functools.wraps(view)
-    def wrapped(*args: Any, **kwargs: Any) -> Any:
-        try:
-            return view(*args, **kwargs)
-        except HTTPException:
-            raise  # already a proper HTTP response path
-        except Exception as exc:
-            mapped = _transform(exc, endpoint)
-            if mapped is None:
-                raise
-            app.logger.warning(
-                "API error transform %s → HTTP %s for %s %s (endpoint=%s).\n%s",
-                type(exc).__name__,
-                getattr(mapped, "code", "?"),
-                request.method,
-                request.path,
-                endpoint,
-                _format_stack_frames(exc),
-            )
-            raise mapped from exc
-
-    wrapped._kcworks_api_error_wrapped = True  # ty: ignore[missing-attribute]
-    return wrapped
-
-
-def install_api_error_transforms(target_app: Flask) -> None:
-    """Wrap API views so `API_EXCEPTION_TRANSFORMS` can re-raise as HTTPExceptions.
-
-    Complements `wrap_error_handlers_with_logging` (observability for
-    errors that already have blueprint handlers). This path covers unhandled
-    exceptions that would otherwise become 5xx. Which endpoints a rule applies
-    to is decided per row via `ApiExceptionTransform.endpoint_prefixes`.
-
-    Args:
-        target_app: The API Flask application.
-    """
-    for endpoint, view in list(target_app.view_functions.items()):
-        target_app.view_functions[endpoint] = _wrap_view(view, endpoint)

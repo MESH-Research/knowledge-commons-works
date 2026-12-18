@@ -7,9 +7,9 @@
 """Memoize public community-logo S3 signed URLs for browser caching.
 
 Monkeypatches `CommunityResource.read_logo`. Call
-`patch_community_logo_signed_url()` during app init before API blueprints
-bind the view. The patched method must stay named `read_logo` (Flask
-endpoint name).
+`patch_community_logo_signed_url()` from `kcworks.ext` `init_views` before
+API blueprints bind the view. The patched method must stay named `read_logo`
+(Flask endpoint name).
 """
 
 from time import time

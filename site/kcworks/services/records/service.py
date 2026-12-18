@@ -40,6 +40,7 @@ from invenio_record_importer_kcworks.types import FileData
 from kcworks.config.records import HardDeleteLookupErrorCode
 from kcworks.services.records.errors import HardDeleteError, HardDeleteLookupError
 from kcworks.services.records.permissions import KCWorksRecordsPermissionPolicy
+from kcworks.services.records.stats_cleanup import cleanup_record_stats
 
 try:
     from invenio_remote_api_provisioner.tasks import send_remote_api_update
@@ -250,9 +251,12 @@ class KCWorksRecordsService(Service):
         """Irreversibly remove all data for a published (or soft-deleted) record.
 
         Cleans up PID registration (internally and with providers), files (and
-        storage buckets), any associated draft, requests, the record row, and
-        the parent when no siblings remain. Associated search index items are
-        also deleted.
+        storage buckets), any associated draft, requests, stats event and
+        aggregate documents, the record row, and the parent when no siblings
+        remain. Associated record, request, and stats search index items are
+        also deleted. Aggregation bookmarks for affected communities, `global`,
+        and record-level view/download aggregations are rewound to the day
+        before the earliest removed stats event.
 
         Args:
             identity: Acting identity.
@@ -262,8 +266,8 @@ class KCWorksRecordsService(Service):
             uow: Injected unit of work.
 
         Returns:
-            Summary dict with `id`, `id_type`, `recid`, `parent_purged`, and
-            `doi_actions`.
+            Summary dict with `id`, `id_type`, `recid`, `parent_purged`,
+            `doi_actions`, and `stats_cleanup`.
         """
         assert uow is not None  # injected by `@unit_of_work()`
         scheme = (id_type or "recid").strip().lower()
@@ -278,6 +282,7 @@ class KCWorksRecordsService(Service):
         purge_parent = not self._sibling_versions_remain(record)
 
         doi_actions = self._hard_discard_pids(record["pids"])
+        stats_cleanup = cleanup_record_stats(record)
 
         self._delete_record_files(record)
         # Promote before draft cleanup: draft shares this UUID, and clearing
@@ -311,6 +316,7 @@ class KCWorksRecordsService(Service):
             "parent_purged": parent_purged,
             "doi_actions": doi_actions,
             "deleted_requests": deleted_requests,
+            "stats_cleanup": stats_cleanup,
             "note": note,
         }
         app.logger.info(

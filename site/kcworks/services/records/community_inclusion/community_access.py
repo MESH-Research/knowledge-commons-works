@@ -26,7 +26,7 @@ def _allow_all_access_restrictions(record, community) -> bool:
 def patch_community_access_restriction_check() -> None:
     """Patch RDM's is_access_restriction_valid to always allow.
 
-    Call once at app init (e.g. from kcworks.ext init_components).
+    Call once at app init (e.g. from kcworks.ext init_services).
     """
     from invenio_rdm_records import requests as rdm_requests
 
