@@ -296,6 +296,7 @@ const GuestCollectionUI = ({
             matchedCollections,
             selectedGuestCollection,
             setEditingStep,
+            updateGlobusState,
           }}
         />
       ) : (

@@ -9,7 +9,7 @@
 // MIT License; see LICENSE file for more details.
 
 import React, { useState } from "react";
-import { Button, Form, Grid, Input, Message } from "semantic-ui-react";
+import { Button, Form, Grid, Icon, Input, Label, Message, Popup } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
 import apiClient from "@js/kcworks/utils/apiClient";
 
@@ -23,6 +23,41 @@ import {
   kcworksAuthStartURL,
 } from "./common";
 import { GlobusExternalLinkButton } from "./GlobusExternalLinkButton";
+
+/**
+ * Inline "experimental" label with a tooltip inviting testers.
+ *
+ * @param {object} props
+ * @param {string} [props.className=""] Optional extra CSS classes (e.g. `"absolute-offset-right"`).
+ * @returns {JSX.Element}
+ */
+const ExperimentalBadge = ({ className = "" }) => (
+  <Popup
+    hoverable
+    on={["hover", "click", "focus"]}
+    position="top center"
+    wide
+    content={
+      <p>
+        {i18next.t(
+          "This feature is experimental. We are looking for users with Globus data collections to help us test it! If that's you, contact"
+        )}{" "}
+        <a href="mailto:hello@hcommons.org">hello@hcommons.org</a>.
+      </p>
+    }
+    trigger={
+      <Label
+        as="span"
+        tabIndex={0}
+        className={`transparent nowrap globus-experimental-badge ${className}`.trim()}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <Icon name="exclamation triangle" color="yellow" />
+        {i18next.t("experimental")}
+      </Label>
+    }
+  />
+);
 
 /**
  * Merge a resolve-API payload into the local endpoints list for labels/links.
@@ -170,6 +205,7 @@ const applyResolvedIdentifier = (resolved, handlers) => {
 const ServerSelector = ({
   editingStep,
   serverEndpoints,
+  selectedGuestCollection,
   selectedHostEndpoint,
   updateGlobusState,
   setEditingStep,
@@ -243,12 +279,13 @@ const ServerSelector = ({
 
   return !selectedHostEndpoint || editingStep === EDITING_STEP.HOST ? (
     <Form as="div" className="ml-10">
-      <Form.Field className="ui header">{i18next.t("Select Globus Server")}</Form.Field>
+      <Form.Field className="ui header">{i18next.t("Select your Globus server")}</Form.Field>
       {serverEndpoints.length > 0 ? (
         <Button.Group vertical>
           {serverEndpoints.map((host) => {
             const isDisabled = host.server_access === "disabled";
             const showAccessWarning = Boolean(isDisabled && host.access_denied_message);
+            const isGcp = host.isGCP || isGcpHostSentinel(host.id);
             return (
               <div
                 key={host.id}
@@ -265,7 +302,7 @@ const ServerSelector = ({
               >
                 <Button
                   id={`radio-host-${host.id}`}
-                  className="ml-0 text-align-left"
+                  className={`ml-0 text-align-left${isGcp ? " relative" : ""}`}
                   basic
                   name={`server-selector`}
                   value={host.id}
@@ -277,6 +314,7 @@ const ServerSelector = ({
                   }}
                 >
                   {host.display_name}
+                  {isGcp ? <ExperimentalBadge className="absolute-offset-right ml-10" /> : null}
                 </Button>
                 {showAccessWarning ? (
                   <Message warning size="tiny" style={{ margin: 0 }}>
@@ -303,24 +341,27 @@ const ServerSelector = ({
 
       <Form.Field className="mt-15">
         <label>{i18next.t("Or enter a Globus endpoint or collection ID")}</label>
-        <Input
-          action={{
-            content: i18next.t("Use"),
-            onClick: handleResolve,
-            loading: resolving,
-            disabled: resolving || !identifier.trim(),
-            type: "button",
-          }}
-          placeholder={i18next.t("Globus UUID")}
-          value={identifier}
-          onChange={(e, { value }) => setIdentifier(value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              handleResolve();
-            }
-          }}
-        />
+        <div className="flex align-items-center">
+          <Input
+            action={{
+              content: i18next.t("Use"),
+              onClick: handleResolve,
+              loading: resolving,
+              disabled: resolving || !identifier.trim(),
+              type: "button",
+            }}
+            placeholder={i18next.t("Globus UUID")}
+            value={identifier}
+            onChange={(e, { value }) => setIdentifier(value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                handleResolve();
+              }
+            }}
+          />
+          <ExperimentalBadge className="ml-10" />
+        </div>
       </Form.Field>
       {resolveError ? (
         <Message negative className="mt-5">
@@ -332,6 +373,7 @@ const ServerSelector = ({
     <SelectedServer
       {...{
         hostEndpoints: serverEndpoints,
+        selectedGuestCollection,
         selectedHostEndpoint,
         setEditingStep,
         updateGlobusState,
@@ -342,6 +384,7 @@ const ServerSelector = ({
 
 const SelectedServer = ({
   hostEndpoints,
+  selectedGuestCollection,
   selectedHostEndpoint,
   setEditingStep,
   updateGlobusState,
@@ -363,14 +406,24 @@ const SelectedServer = ({
   // GCP has no real host UUID for the Globus console.
   const consoleHref =
     isGcp || portalHref ? null : globusConsoleEndpointUrl(selectedHostEndpoint, selected?.domain);
+  const effectiveLabelWidth = selectedGuestCollection ? 3 : 2;
   return (
     <Grid.Row className="p-0 mb-5">
-      <Grid.Column computer="1" tablet="2" mobile="2" className="pr-0">
+      <Grid.Column
+        computer={effectiveLabelWidth}
+        tablet={effectiveLabelWidth + 1}
+        mobile={effectiveLabelWidth + 1}
+      >
         <Form.Field className="mb-0 pt-5 pb-5">
           <label className="invenio-field-label mb-0">{i18next.t("Server")}</label>
         </Form.Field>
       </Grid.Column>
-      <Grid.Column computer="6" tablet="10" mobile="12">
+      <Grid.Column
+        computer={14 - effectiveLabelWidth}
+        tablet={14 - effectiveLabelWidth - 1}
+        mobile={14 - effectiveLabelWidth - 1}
+        className="pl-0"
+      >
         <Form.Field className="mb-0 pt-5 pb-5">
           <span className="rel-mr-1">{selected?.display_name || selectedHostEndpoint}</span>
           {portalHref ? (
@@ -389,7 +442,7 @@ const SelectedServer = ({
           {consoleHref ? <GlobusExternalLinkButton href={consoleHref} /> : null}
         </Form.Field>
       </Grid.Column>
-      <Grid.Column computer="9" tablet="4" mobile="2">
+      <Grid.Column computer="2" tablet="2" mobile="2">
         <Form.Field className="right floated mb-0">
           <Button
             size="mini"

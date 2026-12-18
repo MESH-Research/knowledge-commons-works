@@ -280,7 +280,7 @@ const RemoteDataCollectionField = ({
   return (
     <Form.Field>
       <FieldGroupLabel icon={labelIcon} label={effectiveLabel} />
-      <div className={`${fieldPath} description`}>
+      <div className={`${fieldPath} description rel-mb-1`}>
         {effectiveDescription}
         <Popup
           content={
@@ -321,6 +321,7 @@ const RemoteDataCollectionField = ({
               editingStep,
               endpoints,
               serverEndpoints,
+              selectedGuestCollection,
               selectedHostEndpoint,
               setEndpoints,
               setHasToken,

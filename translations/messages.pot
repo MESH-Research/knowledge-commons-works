@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: scottia4@msu.edu\n"
-"POT-Creation-Date: 2026-12-16 14:33+0000\n"
+"POT-Creation-Date: 2026-12-18 17:20+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -502,26 +502,26 @@ msgid "File Upload"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1014
-msgid "Data Collection"
-msgstr ""
-
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1020
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:859
 msgid "Rights and Permissions"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1028
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1022
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:866
 msgid "Copyright"
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1033
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1027
 msgid "A copyright statement describing the ownership of the uploaded resource."
 msgstr ""
 
-#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1040
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1034
 #: /opt/invenio/src/site/kcworks/dependencies/invenio-modular-deposit-form/invenio_modular_deposit_form/config/alternate_paged.py:872
 msgid "Licenses"
+msgstr ""
+
+#: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1046
+msgid "Link a Data Collection"
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/config/deposit_form_layout.py:1054
@@ -4830,6 +4830,10 @@ msgstr ""
 #: /opt/invenio/src/site/kcworks/metadata_fields/kcr_volumes_fields.py:64
 #: /opt/invenio/src/site/kcworks/templates/semantic-ui/kcworks/volumes.html:2
 msgid "Total volumes"
+msgstr ""
+
+#: /opt/invenio/src/site/kcworks/resources/records/error_handlers.py:102
+msgid "The record's deletion status does not allow this action."
 msgstr ""
 
 #: /opt/invenio/src/site/kcworks/services/auth/scopes.py:29

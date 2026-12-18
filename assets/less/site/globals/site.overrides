@@ -60,10 +60,22 @@ code {
 
 // positioning
 
+.relative {
+  position: relative;
+}
+
 .absolute-top-right {
   position: absolute;
   top: 0;
   right: 0;
+}
+
+.absolute-offset-right {
+  position: absolute;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
 }
 
 
@@ -84,6 +96,10 @@ code {
   white-space: normal;
   overflow-wrap: anywhere;
   display: inline-block;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .warning.text {

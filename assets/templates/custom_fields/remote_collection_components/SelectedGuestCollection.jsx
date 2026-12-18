@@ -21,31 +21,37 @@ const SelectedGuestCollection = ({
   matchedCollections,
   selectedGuestCollection,
   setEditingStep,
+  updateGlobusState,
 }) => {
   return (
     <Grid.Row className="p-0 mb-5">
-      <Grid.Column width="4">
+      <Grid.Column computer="3" tablet="4" mobile="4">
         <Form.Field className="mb-0 pt-5 pb-5">
           <label className="invenio-field-label mb-0">Guest Collection</label>
         </Form.Field>
       </Grid.Column>
-      <Grid.Column width="8">
+      <Grid.Column computer="11" tablet="10" mobile="10" className="pl-0">
         <Form.Field className="mb-0 pt-5 pb-5">
-          {matchedCollections?.find((mc) => mc.id === selectedGuestCollection)?.display_name ||
-            selectedGuestCollection}
+          <span className="rel-mr-1">
+            {matchedCollections?.find((mc) => mc.id === selectedGuestCollection)?.display_name ||
+              selectedGuestCollection}
+          </span>
           <GlobusExternalLinkButton
             href={globusCollectionOverviewUrl(selectedGuestCollection, globusAppDomain)}
           />
         </Form.Field>
       </Grid.Column>
-      <Grid.Column width="4">
+      <Grid.Column computer="2" tablet="2" mobile="2" className="pl-0">
         <Form.Field className="right floated mb-0">
           <Button
             type="button"
             size="mini"
             negative
             icon="close"
-            onClick={() => setEditingStep(EDITING_STEP.GUEST)}
+            onClick={() => {
+              setEditingStep(EDITING_STEP.GUEST);
+              updateGlobusState({ guest_collection_id: "" });
+            }}
             aria-label={i18next.t("Change")}
           />
         </Form.Field>
