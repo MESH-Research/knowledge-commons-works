@@ -16,6 +16,8 @@
 - **Top nav**: Fix user menu blink on opening.
 - **Documentation**: Add documentation on admin user privileges to the admin
   guide.
+- **Testing**: Revert experimental changes to pytest fixture module
+  registration.
 
 ## 1.13.5 (2026-12-17)
 
