@@ -19,7 +19,14 @@
  * popup at full opacity for a frame and makes short fades look instant.
  * Reuse Semantic UI's existing fadeIn keyframes.
  */
-.menu.visible.transition,
+/*
+ * Skip the top-nav user menu. Semantic UI already slides that dropdown
+ * open, then marks the menu `.visible.transition`. Matching it here
+ * restarts fadeIn from opacity 0 and the menu blinks.
+ * `animation: none` is not a safe override: Semantic UI hide checks the
+ * computed animation name and will not close the menu if it is `none`.
+ */
+.menu.visible.transition:not(#user-profile-nav):not(#user-profile-menu),
 .ui.popup.visible.transition,
 .ui.popup.native-popup-tooltip[popover]:popover-open {
   animation-name: fadeIn;
