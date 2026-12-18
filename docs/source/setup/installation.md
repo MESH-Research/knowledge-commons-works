@@ -353,9 +353,13 @@ setup. You can find the correct name by running `docker ps`
 ```shell
 invenio users create <email> --password <password>
 invenio users activate <email>
-invenio roles add <email> administration
-invenio roles add <email> administration-moderation
+invenio roles add <email> admin
 ```
+
+The `admin` role already has the `administration-access` action from
+`setup-services.sh`, so this grant is enough for the administration panel.
+(Profiles-synced accounts get `administration` and `administration-moderation`
+from Profiles superadmin status instead.)
 
 - assign an admin user to receive moderation notices:
 
