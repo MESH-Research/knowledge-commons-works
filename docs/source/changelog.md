@@ -3,6 +3,13 @@
 
 # Changes
 
+## 1.14.2 (2026-12-22)
+
+- **Record detail page**: Make ISBN identifiers link properly to an ISBN
+  resolver (wikipedia) and make identifiers generally omit the anchor element if
+  no landing page link format is available for the identifier.
+- **Dependencies**: Upgrade wcmatch to v 13.0
+
 ## 1.14.1 (2026-12-18)
 
 - **Importer**: Fix error when changing ownership of record deliberately left as
