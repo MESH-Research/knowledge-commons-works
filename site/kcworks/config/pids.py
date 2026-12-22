@@ -117,6 +117,7 @@ LANDING_URLS = {
     "handle": "https://hdl.handle.net/",
     "hcommons_username": KC_PROFILES_URL_BASE,
     "kcommons_username": KC_PROFILES_URL_BASE,
+    "isbn": "https://en.wikipedia.org/wiki/Special:BookSources?isbn=",
     "isni": "https://isni.org/isni/",
     "orcid": "https://orcid.org/",
     "pmid": "https://pubmed.ncbi.nlm.nih.gov/",
