@@ -2700,7 +2700,7 @@ wheels = [
 
 [[package]]
 name = "invenio-group-collections-kcworks"
-version = "1.1.2"
+version = "1.2.0"
 source = { editable = "site/kcworks/dependencies/invenio-group-collections-kcworks" }
 dependencies = [
     { name = "alembic" },
@@ -4125,7 +4125,7 @@ provides-extras = ["dev"]
 
 [[package]]
 name = "kcworks"
-version = "1.14.2"
+version = "1.14.3"
 source = { editable = "." }
 dependencies = [
     { name = "aiohttp" },

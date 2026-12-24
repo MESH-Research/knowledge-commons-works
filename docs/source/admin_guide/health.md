@@ -459,9 +459,24 @@ curl -sS -X POST \
 
 ## Works → WordPress
 
-Works does **not** call WordPress (Sites) directly. Member and group metadata
-are read from Profiles (`IDMS_BASE_API_URL`), not from `wp-json` Commons
-endpoints. No probes on this link.
+Member and group metadata are read from Profiles (`IDMS_BASE_API_URL`), not
+from `wp-json` Commons endpoints. Works calls WordPress directly only for the
+best-effort group-collection association flag update:
+
+| Method | Endpoint | Purpose |
+| ------ | -------- | ------- |
+| `POST` | `https://hcommons.org/wp-json/idms/update-works-association` | Flip BuddyPress `kcworks-enable` (`1` on create/associate/transfer-in, `0` on delete/transfer-out) |
+
+Auth: Bearer `COMMONS_WORDPRESS_API_TOKEN` (matches WordPress `PROFILES_API_BEARER_TOKEN`).
+
+```bash
+curl -sS -X POST \
+  -H "Authorization: Bearer ${COMMONS_WORDPRESS_API_TOKEN}" \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json' \
+  -d '{"group_id":1234,"status":1}' \
+  'https://hcommons.org/wp-json/idms/update-works-association'
+```
 
 ---
 
