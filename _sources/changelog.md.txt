@@ -3,6 +3,13 @@
 
 # Changes
 
+## 1.14.3 (2026-12-23)
+
+- **Group collections**: Send API signals to KC WordPress when associating a
+  collection with a group (initiated from the KCWorks end). Allows WP to be
+  aware of the associated collection. This depends on a yet-to-be-deployed
+  knowledge-commons-wordpress PR for the WP endpoint that receives the signals.
+
 ## 1.14.2 (2026-12-22)
 
 - **Record detail page**: Make ISBN identifiers link properly to an ISBN

@@ -30,6 +30,7 @@ present in a deployed environment for normal API/webhook traffic.
 | `COMMONS_PROFILES_API_TOKEN` | Outbound Profiles lookups (`REMOTE_USER_DATA_API_ENDPOINTS`, `GROUP_COLLECTIONS_METADATA_ENDPOINTS`) and inbound auth for the **user/group sync** webhooks (`/api/webhooks/users/update` and the deprecated `/api/webhooks/user_data_update`) | Outbound: read on members and groups at Profiles. Inbound: impersonates `STATIC_API_TOKEN_USER_ID_PROFILES` (`svc-commons-profiles`), which must hold the `users-sync` and `groups-sync` roles and must **not** hold `admin` or `users-logout` |
 | `COMMONS_SSO_LOGOUT_API_TOKEN` | Inbound auth for the **single-sign-out** webhook (`/api/webhooks/users/logout`) | Impersonates `STATIC_API_TOKEN_USER_ID_SSO` (`svc-commons-sso`), which must hold only the `users-logout` role |
 | `COMMONS_SEARCH_API_TOKEN` | Outbound provisioning of records and collections to the Commons search index (`REMOTE_API_PROVISIONER_EVENTS`) | Write on the Commons search documents endpoint |
+| `COMMONS_WORDPRESS_API_TOKEN` | Outbound group-collection association callbacks to WordPress (`GROUP_COLLECTIONS_WORDPRESS_ASSOCIATION_URL`, `POST /wp-json/idms/update-works-association`) | Shared bearer matching WordPress `PROFILES_API_BEARER_TOKEN` |
 | `STATIC_API_TOKEN_USER_ID_PROFILES` | Numeric user id impersonated by the Profiles static bearer on sync webhook routes | Must be `svc-commons-profiles` |
 | `STATIC_API_TOKEN_USER_ID_SSO` | Numeric user id impersonated by the SSO static bearer on the logout webhook | Must be `svc-commons-sso` |
 

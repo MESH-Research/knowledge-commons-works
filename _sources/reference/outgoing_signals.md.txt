@@ -81,3 +81,40 @@ KCWorks does not raise an error to the user if the outgoing logout request fails
 - **HTTP 401** — Missing or invalid Bearer token.
 - **HTTP 500** — Server error from the Profiles API.
 - **Network/timeout errors** — Connection failures or timeout (default 15 seconds).
+
+## Group collection association signal (to WordPress)
+
+When a `knowledgeCommons` group collection is created, associated, transferred, or deleted in KCWorks, KCWorks sends a best-effort signal to WordPress so the BuddyPress `kcworks-enable` groupmeta flag stays in sync (even when the link was initiated on KCWorks rather than from the WordPress group settings screen).
+
+### When it is sent
+
+Triggered from `GroupCollectionsService` (`invenio_group_collections_kcworks`):
+
+| KCWorks operation | Signal(s) sent |
+| ----------------- | -------------- |
+| `create`          | `status: 1` for the group |
+| `associate`       | `status: 1` for the group |
+| `transfer`        | `status: 0` for the old group, then `status: 1` for the new group |
+| `delete`          | `status: 0` for the group |
+
+Signals are sent only for `commons_instance == "knowledgeCommons"` when both `GROUP_COLLECTIONS_WORDPRESS_ASSOCIATION_URL` and `COMMONS_WORDPRESS_API_TOKEN` are set.
+
+### Destination
+
+- **URL**: `GROUP_COLLECTIONS_WORDPRESS_ASSOCIATION_URL` (instance default: `https://{KC_WORDPRESS_DOMAIN}/wp-json/idms/update-works-association`)
+- **Method**: `POST`
+- **Authentication**: Bearer token read from `COMMONS_WORDPRESS_API_TOKEN` (must match WordPress `PROFILES_API_BEARER_TOKEN`).
+
+### Request body
+
+```json
+{
+  "group_id": 1234,
+  "status": 1
+}
+```
+
+### Error handling
+
+Best-effort: network errors, timeouts (default 15 seconds), or non-2xx responses are logged and never fail the KCWorks group-collection mutation.
+
