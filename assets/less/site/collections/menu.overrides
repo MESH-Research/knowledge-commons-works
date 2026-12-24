@@ -20,10 +20,11 @@
       &:hover,
       &:active,
       &:focus {
-        background-color: @mint80;
+        background-color: darken(@sidebarBackgroundColor, 5%);
+        color: darken(@mutedTextColor, 12%);
       }
       &.active {
-        background-color: @sidebarBackgroundColor;
+        background-color: darken(@sidebarBackgroundColor, 5%);
         & + .item {
           &::before {
             background: @sidebarBorderColor;
@@ -35,7 +36,8 @@
         &:hover,
         &:active,
         &:focus {
-          background-color: @mint80;
+          background-color: darken(@sidebarBackgroundColor, 13%);
+          color: darken(@mutedTextColor, 12%);
         }
       }
 

@@ -388,7 +388,11 @@ function handleGlobusLinkError(err, globusFileManagerUrl, setHasToken) {
         "\n\nWould you like to reconnect Globus?"
     );
     if (confirm401) {
-      window.location.href = kcworksAuthStartURL(window.location.pathname + window.location.search);
+      window.location.href = kcworksAuthStartURL(
+        window.location.pathname + window.location.search,
+        {},
+        true
+      );
     }
   } else if (err.response?.status === 401 && !code) {
     window.alert("Your KCWorks session has expired. Please sign in again.");

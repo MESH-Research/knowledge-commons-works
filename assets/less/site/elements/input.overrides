@@ -91,6 +91,11 @@
     border-color: @formInputBorderColor;
   }
 
+  // handle labeled input adjascent borders 
+  .ui.labeled.input:not([class*="corner labeled"]) > .label:first-child + input:not(:focus) {
+    border-left-color: transparent;
+  }
+
   .field.error {
 
     & > input[type="text"] {

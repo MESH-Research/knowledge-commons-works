@@ -11,6 +11,7 @@ import {
   GCP_HOST_SENTINEL,
   isGcpHostSentinel,
   isGcpMappedCollection,
+  kcworksAuthStartURL,
 } from "./remote_collection_components/common";
 import { GuestCollectionUI } from "./remote_collection_components/GuestCollectionUI";
 import { MappedCollectionSelector } from "./remote_collection_components/MappedCollectionSelector";
@@ -25,9 +26,8 @@ import { ServerSelector } from "./remote_collection_components/ServerSelector";
 
 const GlobusLoginButton = () => {
   const currentURL = window.location.pathname + window.location.search;
-  const nextUrl = encodeURIComponent(currentURL);
   return (
-    <a href={`/globus/login/start?next=${nextUrl}`} className="ui primary button">
+    <a href={kcworksAuthStartURL(currentURL, {}, true)} className="ui primary button">
       Connect a Globus account
     </a>
   );
@@ -89,6 +89,7 @@ const assembleServerEndpoints = (endpoints) => {
         docs_url: ep.docs_url,
         server_access: ep.server_access || "enabled",
         access_denied_message: ep.access_denied_message,
+        access_denied_label: ep.access_denied_label,
       };
       hostMap.set(hostId, host);
       hostEndpoints.push(host);
@@ -293,17 +294,8 @@ const RemoteDataCollectionField = ({
           trigger={
             <button
               type="button"
-              className="remote-data-collection-help-trigger"
+              className="remote-data-collection-help-trigger unstyled ml-5"
               aria-label={i18next.t("More information about big data collections")}
-              style={{
-                background: "none",
-                border: "none",
-                padding: 0,
-                marginLeft: "0.35em",
-                cursor: "pointer",
-                color: "inherit",
-                verticalAlign: "baseline",
-              }}
             >
               <Icon name="question circle outline" aria-hidden="true" />
             </button>

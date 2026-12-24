@@ -327,17 +327,8 @@ const GuestCollectionUI = ({
                 trigger={
                   <button
                     type="button"
-                    className="guest-collection-help-trigger"
+                    className="guest-collection-help-trigger unstyled ml-5"
                     aria-label={i18next.t("More information about guest collections")}
-                    style={{
-                      background: "none",
-                      border: "none",
-                      padding: 0,
-                      marginLeft: "0.35em",
-                      cursor: "pointer",
-                      color: "inherit",
-                      verticalAlign: "baseline",
-                    }}
                   >
                     <Icon name="question circle outline" aria-hidden="true" />
                   </button>
@@ -353,7 +344,7 @@ const GuestCollectionUI = ({
                   })}
                 {renderTabSet(swapState.currentSet, activeTab, { outgoing: false })}
               </div>
-              <Segment basic className="pb-0">
+              <Segment basic className="pb-0 mt-0">
                 {activeTab === GUEST_COLLECTION_TABS.EXISTING_GUEST && (
                   <GuestCollectionSelector
                     {...{

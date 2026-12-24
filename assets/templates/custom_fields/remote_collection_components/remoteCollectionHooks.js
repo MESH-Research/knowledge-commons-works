@@ -174,10 +174,14 @@ const useGlobusHostCollections = (selectedHostEndpoint, setEndpoints, setHasToke
         if (isGlobusConsentRequired(err)) {
           const nextUrl = window.location.pathname + window.location.search;
           window.location.assign(
-            kcworksAuthStartURL(nextUrl, {
-              hostId: err.response?.data?.host_id || selectedHostEndpoint,
-              mappedCollectionId: err.response?.data?.mapped_collection_id,
-            })
+            kcworksAuthStartURL(
+              nextUrl,
+              {
+                hostId: err.response?.data?.host_id || selectedHostEndpoint,
+                mappedCollectionId: err.response?.data?.mapped_collection_id,
+              },
+              true
+            )
           );
           return;
         }

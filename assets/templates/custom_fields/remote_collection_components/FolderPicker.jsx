@@ -37,17 +37,15 @@ const FolderPicker = ({
     <Message negative>{treeError}</Message>
   ) : (
     <>
-      <div
-        className="field-label-class invenio-field-label ml-15 mb-10"
+      <b
+        className="label field-label-class invenio-field-label ml-15 mb-10"
         id={`${fieldPath}.fileTree.label`}
-        style={{ fontWeight: "bold" }}
       >
-        {/*<Icon name="sitemap" />{" "}*/}
         <Trans
           defaults="Choose a {{container}} or subfolder to share"
           values={{ container: containerTerm.toLowerCase() }}
         />
-      </div>
+      </b>
       {rootFiles?.length > 12 ? (
         <Input
           icon=""
@@ -60,14 +58,7 @@ const FolderPicker = ({
           className="mb-15 pl-15 pr-0"
         />
       ) : null}
-      <div
-        style={{
-          maxHeight: "400px",
-          overflowY: "auto",
-          scrollbarGutter: "stable",
-          paddingRight: "10px",
-        }}
-      >
+      <div className="v-scrolling rel-max-h-20 pr-10">
         <FileTree
           initialFiles={rootFiles}
           endpointId={selectedMappedCollection}

@@ -9,34 +9,28 @@
  * MIT License; see LICENSE file for more details.
  */
 
-
-#detail-main-content {
-  .ui.message {
-    @media screen and (max-width: @largestMobileScreen) {
-      padding: 1rem;
-    }
-  }
-
-  #detail-main-tabs {
-    .record-details-tab {
-      &.Content {
-        .ui.message.file-box-message {
-          margin-top: 1rem !important;
-          border: 1px solid @negativeBorderColor;
-          border-bottom-right-radius: @defaultBorderRadius !important;
-          border-bottom-left-radius: @defaultBorderRadius !important;
-        }
-      }
-    }
-  }
-
-}
+// Re-declare variable that invenio-app-rdm's themes/rdm/collections/message.variables
+// overwrites after site.variables (#a9d5de)
+@infoBorderColor: #def5fa;
 
 .ui.message {
-  background-color: @seafoam50;
-  border: 1px solid @verdigris30;
-  color: @verdigrisDark;
-  box-shadow: none;
+  --message-bg-color:@seafoam50;
+  --message-border-color: transparent;
+  --message-text-color: @verdigrisDark;
+  --message-ring-color: @verdigris30;
+  --message-icon-color: @verdigris;
+  background-color: var(--message-bg-color);
+  border: 1px solid var(--message-border-color);
+  color: var(--message-text-color);
+  box-shadow: 0px 0px 0px 1px var(--message-ring-color) inset, 0px 0px 0px 0px var(--message-ring-color);
+
+  & > .icon {
+    color: var(--message-icon-color);
+  }
+
+  .header {
+    color: var(--message-text-color);
+  }
 
   p {
     flex-grow: 1;
@@ -55,39 +49,29 @@
 
   &.negative,
   &.file-box-message {
-    border: 1px solid @negativeBorderColor;
-    box-shadow: none;
-    background-color: @negativeBackgroundColor;
-    // box-shadow: 0px 0px 0px 1px @negativeBorderColor inset, 0px 0px 0px 0px rgba(0, 0, 0, 0);
-    color: @negativeTextColor;
+    --message-ring-color: @negativeBorderColor;
+    --message-bg-color: @negativeBackgroundColor;
+    --message-text-color: @negativeTextColor;
   }
 
   &.warning {
-    box-shadow: none;
-    border-color: @warningBorderColor;
-    color: @warningTextColor;
-    .icon {
-      color: @warningColor;
-    }
-    .header {
-      color: @warningTextColor;
-    }
+    --message-ring-color: @warningBorderColor;
+    --message-text-color: @warningTextColor;
+    --message-icon-color:  @warningColor;
     &.mobile-deposit-warning {
       display: block;
     }
   }
 
   &.info {
-    border-color: @infoBorderColor;
-    box-shadow: none;
-    .header {
-      color: @infoTextColor;
+    --message-ring-color: @infoBorderColor;
+    --message-text-color: @infoTextColor;
+    --message-icon-color: @infoColor;
+    .ui.button {
+      --button-ring-color: @infoBorderColor;
     }
-    .icon {
-      color: @infoColor;
-      &.dropdown {
-        color: @infoTextColor;
-      }
+    .icon.dropdown {
+      color: @infoTextColor;
     }
     .close-btn {
       .icon {
@@ -106,6 +90,25 @@
       }
     }
   }
+
+  // Detail page preview
+  &.file-box-message {
+    border-bottom-right-radius: @defaultBorderRadius !important;
+    border-bottom-left-radius: @defaultBorderRadius !important;
+  }
+
+  // Upload form file upload
+  .file-type-message {
+    align-items: flex-start;  // Aligns the icon to the top of the accordion
+    .large.icon {
+      color: @infoColor;
+      margin-right: 1.5rem;
+      font-size: 1.5rem !important;
+      position: relative;
+      left: 1px;
+    }
+  }
+
 }
 
 .file-upload-note {
@@ -118,17 +121,6 @@
       margin: 0;
       font-weight: normal;
     }
-  }
-}
-
-.ui.message.file-type-message {
-  align-items: flex-start;  // Aligns the icon to the top of the accordion
-  .large.icon {
-    color: @infoColor;
-    margin-right: 1.5rem;
-    font-size: 1.5rem !important;
-    position: relative;
-    left: 1px;
   }
 }
 
@@ -168,3 +160,12 @@
     }
   }
 }
+
+#detail-main-content {
+  .ui.message {
+    @media screen and (max-width: @largestMobileScreen) {
+      padding: 1rem;
+    }
+  }
+}
+

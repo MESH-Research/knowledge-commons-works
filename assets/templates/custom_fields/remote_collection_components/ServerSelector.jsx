@@ -11,6 +11,7 @@
 import React, { useState } from "react";
 import { Button, Form, Grid, Icon, Input, Label, Message, Popup } from "semantic-ui-react";
 import { i18next } from "@translations/invenio_app_rdm/i18next";
+import { Trans } from "react-i18next";
 import apiClient from "@js/kcworks/utils/apiClient";
 
 import {
@@ -49,7 +50,7 @@ const ExperimentalBadge = ({ className = "" }) => (
       <Label
         as="span"
         tabIndex={0}
-        className={`transparent nowrap globus-experimental-badge ${className}`.trim()}
+        className={`transparent borderless nowrap globus-experimental-badge ${className}`.trim()}
         onClick={(e) => e.stopPropagation()}
       >
         <Icon name="exclamation triangle" color="yellow" />
@@ -58,6 +59,42 @@ const ExperimentalBadge = ({ className = "" }) => (
     }
   />
 );
+
+const AccessWarningBadge = ({ host, className = "" }) => {
+  console.log("host", host.docs_url);
+  return (
+    <Popup
+      hoverable
+      on={["hover", "click", "focus"]}
+      position="top center"
+      wide
+      content={
+        <p>
+          <Trans
+            defaults={host.access_denied_message}
+            values={{
+              docs_url: host.docs_url,
+            }}
+            components={{
+              docsLink: <a href={host.docs_url} target="_blank" rel="noopener noreferrer" />,
+            }}
+          />
+        </p>
+      }
+      trigger={
+        <Label
+          as="span"
+          tabIndex={0}
+          className={`transparent borderless nowrap globus-access-warning-badge ${className}`.trim()}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <Icon name="exclamation triangle" />
+          {i18next.t(host.access_denied_label)}
+        </Label>
+      }
+    />
+  );
+};
 
 /**
  * Merge a resolve-API payload into the local endpoints list for labels/links.
@@ -147,10 +184,14 @@ const mergeResolvedEndpoint = (endpoints, resolved) => {
 const redirectForConsent = (hostId, mappedCollectionId) => {
   const nextUrl = window.location.pathname + window.location.search;
   window.location.assign(
-    kcworksAuthStartURL(nextUrl, {
-      hostId,
-      mappedCollectionId,
-    })
+    kcworksAuthStartURL(
+      nextUrl,
+      {
+        hostId,
+        mappedCollectionId,
+      },
+      true
+    )
   );
 };
 
@@ -287,22 +328,12 @@ const ServerSelector = ({
             const showAccessWarning = Boolean(isDisabled && host.access_denied_message);
             const isGcp = host.isGCP || isGcpHostSentinel(host.id);
             return (
-              <div
-                key={host.id}
-                className="mb-5"
-                style={
-                  showAccessWarning
-                    ? {
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "0.75em",
-                      }
-                    : undefined
-                }
-              >
+              <div key={host.id} className="mb-5">
                 <Button
                   id={`radio-host-${host.id}`}
                   className={`ml-0 text-align-left${isGcp ? " relative" : ""}`}
+                  icon
+                  labelPosition="left"
                   basic
                   name={`server-selector`}
                   value={host.id}
@@ -313,22 +344,14 @@ const ServerSelector = ({
                     }
                   }}
                 >
+                  <Icon name={isGcp ? "user" : "database"} />
                   {host.display_name}
-                  {isGcp ? <ExperimentalBadge className="absolute-offset-right ml-10" /> : null}
                 </Button>
+
                 {showAccessWarning ? (
-                  <Message warning size="tiny" style={{ margin: 0 }}>
-                    {i18next.t(host.access_denied_message)}
-                    {host.docs_url ? (
-                      <>
-                        {" "}
-                        <a href={host.docs_url} target="_blank" rel="noopener noreferrer">
-                          {host.docs_url}
-                        </a>
-                      </>
-                    ) : null}
-                  </Message>
+                  <AccessWarningBadge host={host} className="absolute-offset-right ml-10" />
                 ) : null}
+                {isGcp ? <ExperimentalBadge className="absolute-offset-right ml-10" /> : null}
               </div>
             );
           })}

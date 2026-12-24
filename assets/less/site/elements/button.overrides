@@ -3,113 +3,27 @@
 @negativeTextColor: @redDark;
 @positiveTextColor: @green;
 
-// NOTE: base defaults begin with .button below this variants function
-
-// Outline / basic / transparent+semantic token maps (not solid fills).
-.button-outline-semantic-variants() {
-  &.positive {
-    --button-ring-color: fade(@positiveColor, 65%);
-    --button-ring-color-hover: @positiveColorDown;
-    --button-text-color: @positiveTextColor;
-    --button-text-color-hover: @white;
-    --button-bg-color: @white;
-    --button-bg-color-hover: @positiveColor;
-    --button-solid-color: @positiveColor;
-    --button-solid-color-hover: @positiveColorDown;
-    --button-labeled-icon-bg: fade(@positiveColor, 10%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
-
-    .icon {
-      color: var(--button-text-color);
-    }
-  }
-
-  &.negative {
-    --button-ring-color: @negativeBorderColor;
-    --button-ring-color-hover: @negativeTextColorDarker;
-    --button-text-color: @redDark;
-    --button-text-color-hover: @white;
-    --button-bg-color: @white;
-    --button-bg-color-hover: @negativeTextColor;
-    --button-solid-color: @negativeTextColor;
-    --button-solid-color-hover: @negativeTextColorDarker;
-    --button-labeled-icon-bg: fade(@negativeTextColor, 10%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset,
-      0px 0em 0px 0px rgba(0, 0, 0, 0) inset !important;
-  }
-
-  &.warning {
-    --button-ring-color: @warningBorderColor;
-    --button-ring-color-hover: @warningColorDown;
-    --button-text-color: @warningTextColor;
-    --button-text-color-hover: @white;
-    --button-bg-color: @white;
-    --button-bg-color-hover: @warningTextColor;
-    --button-solid-color: @warningTextColor;
-    --button-solid-color-hover: @warningColorDown;
-    --button-labeled-icon-bg: fade(@warningTextColor, 10%);
-  }
-
-  &.info,
-  &.blue {
-    --button-ring-color: fade(@blue, 40%);
-    --button-ring-color-hover: darken(@blue, 5%);
-    --button-text-color: @blue;
-    --button-text-color-hover: @white;
-    --button-bg-color: @white;
-    --button-bg-color-hover: @blue;
-    --button-solid-color: @blue;
-    --button-solid-color-hover: darken(@blue, 5%);
-    --button-labeled-icon-bg: fade(@blue, 10%);
-  }
-
-  &.primary {
-    --button-ring-color: @verdigris60;
-    --button-ring-color-hover: @ivy;
-    --button-text-color: @ivy80;
-    --button-text-color-hover: @white;
-    --button-bg-color: @white;
-    --button-bg-color-hover: @ivy80;
-    --button-solid-color: @ivy80;
-    --button-solid-color-hover: @ivy;
-    --button-labeled-icon-bg: fade(@ivy80, 10%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset,
-      0px 0em 0px 0px rgba(0, 0, 0, 0.15) inset;
-  }
-
-  &.secondary {
-    // @secondaryButtonTextColor — not @secondaryTextColor (SUI button theme → white)
-    --button-ring-color: @secondaryColor;
-    --button-ring-color-hover: darken(@secondaryButtonTextColor, 10%);
-    --button-text-color: @secondaryButtonTextColor;
-    --button-text-color-hover: @white;
-    --button-bg-color: @white;
-    --button-bg-color-hover: @secondaryButtonTextColor;
-    --button-solid-color: @secondaryButtonTextColor;
-    --button-solid-color-hover: darken(@secondaryButtonTextColor, 10%);
-    --button-labeled-icon-bg: fade(@secondaryButtonTextColor, 10%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
-  }
-}
-
 // ---------------------------------------------------------------------------
 // Button theme tokens (CSS custom properties)
 // Defaults on .ui.button; variants override --button-* so shared rules
 // (ring, text, labeled-icon, padding) compose without re-declaring formulas.
 // ---------------------------------------------------------------------------
-.ui.button {
+.ui.button,
+.ui.button:not(.basic):not(.inverted):not(.transparent),
+.ui.button:not(.transparent):not(.inverted),
+.ui.button.basic:not(.transparent):not(.inverted),
+.ui.buttons > .ui.button,
+.ui.buttons .ui.button:not(.transparent):not(.inverted),
+.ui.buttons .ui.button:not(.basic):not(.transparent):not(.inverted),
+.ui.buttons:not(.basic):not(.inverted) > .ui.button {
   --button-ring-color: @ivy20;
   --button-ring-color-hover: @ivy80;
-  --button-ring-color-disabled: @ivy30;
   --button-text-color: @ivy90;
   --button-text-color-hover: @white;
   --button-bg-color: @white;
   --button-bg-color-hover: @ivy80;
-  --button-solid-color: @ivy80;
-  --button-solid-color-hover: @ivy;
   // SUI button defaults; .padded uses this so amount stays overridable despite !important
   --button-padding: @verticalPadding @horizontalPadding;
-  // Labeled-icon strip; semantic blocks below override with a 10% tint of their color
   --button-labeled-icon-bg: @mint30; // @ivy20;
   transition:
     opacity 0.2s ease,
@@ -118,8 +32,39 @@
     box-shadow 0.2s ease,
     background 0.2s ease;
 
-  // Applies to basic and non-basic (upstream SUI pattern; we only change the color)
+  // SUI uses !important to apply semantic and other conditional styles.
+  // Since we're using token overrides for those conditions, we apply 
+  // that !important here once to beat all of those SUI defaults and
+  // and can just swap out token values in semantic styles.
+  background-color: var(--button-bg-color) !important;
+  color: var(--button-text-color) !important;
+  box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
+
+  &:hover,
+  &:active,
+  &:focus {
+    background-color: var(--button-bg-color-hover) !important;
+    color: var(--button-text-color-hover) !important;
+    box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset !important;
+    cursor: pointer;
+  }
+
+  // Buttons with icons in side labels
   &.labeled.icon {
+    &.fluid.centered {
+      padding-right: 3.25em !important;
+    }
+
+    &.massive.left.fluid {
+      padding-left: 3em !important;
+    }
+
+    &.right:not(.floated) {
+      padding-right: @horizontalPadding + 1.75em !important;
+      padding-left: @horizontalPadding !important;
+    }
+
+    // The icon-label needs its own styles
     > .icon {
       background-color: var(--button-labeled-icon-bg);
       box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
@@ -140,42 +85,33 @@
         box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
       }
     }
-  }
 
-  &.icon {
-    &.fluid.labeled.centered {
-      padding-right: 3.25em !important;
-    }
-    &.right:not(.floated) {
-      position: relative;
-      padding-right: @horizontalPadding + 1.75em !important;
-      padding-left: @horizontalPadding !important;
+    // If we don't want the background on the icon label
+    &.transparent-label {
+      --button-labeled-icon-bg: transparent;
 
-      &:not(.labeled) > .icon {
-        position: absolute;
-        top: 0;
-        right: 0;
-        left: auto;
-        height: 100%;
-        margin: 0;
-        width: 1em + (@verticalPadding * 2);
+      > .icon,
+      &:hover > .icon,
+      &:active > .icon,
+      &:focus > .icon,
+      &.active:hover > .icon,
+      &.active:focus > .icon {
         background-color: transparent;
         box-shadow: none;
-        text-align: center;
-        border-radius: 0;
-        border-top-right-radius: inherit;
-        border-bottom-right-radius: inherit;
-
-        &::before,
-        &::after {
-          display: block;
-          position: absolute;
-          width: 100%;
-          top: 50%;
-          text-align: center;
-          transform: translateY(-50%);
-        }
       }
+    }
+  }
+
+  // Buttons with just an icon by itself
+  &.icon {
+    &.close-btn {
+      --button-ring-color: #b54f1e;
+      --button-text-color: @white;
+      --button-text-color-hover: @white;
+      --button-bg-color: @redDark;
+      --button-bg-color-hover: darken(@redDark, 5%);
+      margin-top: 0;
+      float: right;
     }
   }
 
@@ -196,25 +132,39 @@
     padding: var(--button-padding) !important;
   }
 
+  // SUI defaults remove the ring from disabled buttons, but we keep it
+  &:disabled,
+  &.disabled {
+    --button-ring-color: @ivy30;
+    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
+  }
+
   // Transparent chrome + outline semantics (same token map as .basic variants).
-  // .padded: invert to --button-solid-color; .borderless: outline only; .borderless-hover: no ring.
+  // .padded: invert hover fill; .borderless: outline only; .borderless-hover: no ring.
   // Excluded from the .basic block below — compose .transparent.basic without white/active invert.
   &.transparent {
     --button-bg-color: transparent;
     --button-bg-color-hover: transparent;
     --button-text-color: @ivy;
     --button-text-color-hover: @ivy;
-    --button-solid-color: @ivy80;
-    --button-solid-color-hover: @ivy;
     background-color: transparent !important;
     color: var(--button-text-color) !important;
 
     .button-outline-semantic-variants();
 
-    // Variants set white fill + white hover text; keep transparent chrome + colored hover text
-    // until .padded:not(.borderless) opts into solid invert.
+    // Variants set white resting fill; keep transparent chrome.
     &:is(.primary, .secondary, .positive, .negative, .warning, .info, .blue) {
       --button-bg-color: transparent;
+    }
+
+    &:not(.padded) {
+      --button-ring-color: transparent;
+      --button-ring-color-hover: transparent;
+    }
+
+    // Non-padded transparent keeps transparent hover + colored hover text
+    // until .padded:not(.borderless) opts into filled hover.
+    &:not(.padded):is(.primary, .secondary, .positive, .negative, .warning, .info, .blue) {
       --button-bg-color-hover: transparent;
       --button-text-color-hover: var(--button-text-color);
     }
@@ -245,8 +195,10 @@
 
       // Invert hover only when not .borderless
       &:not(.borderless) {
-        --button-bg-color-hover: var(--button-solid-color);
-        --button-text-color-hover: @white;
+        &:not(:is(.primary, .secondary, .positive, .negative, .warning, .info, .blue)) {
+          --button-bg-color-hover: @ivy80;
+          --button-text-color-hover: @white;
+        }
 
         &:hover,
         &:active,
@@ -275,7 +227,8 @@
 
       &:disabled,
       &.disabled {
-        box-shadow: 0px 0px 0px 1px var(--button-ring-color-disabled) inset !important;
+        --button-ring-color: @ivy30;
+        box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
       }
     }
 
@@ -348,32 +301,6 @@
       text-decoration-color: currentColor;
     }
   }
-}
-
-// Solid (non-basic): shared var() formulas; variants only set tokens.
-// Selector list beats SUI group / message contexts.
-.ui.buttons > .ui.button:not(.basic):not(.inverted):not(.transparent),
-.ui.buttons:not(.basic):not(.inverted) > .ui.button:not(.transparent),
-.ui.button:not(.basic):not(.transparent),
-.ui.info.message .button:not(.basic):not(.transparent),
-.ui.info.message .ui.button.icon:not(.basic):not(.transparent) {
-  background-color: var(--button-bg-color);
-  color: var(--button-text-color);
-  box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-
-  &:hover,
-  &:active,
-  &:focus {
-    background-color: var(--button-bg-color-hover);
-    color: var(--button-text-color-hover);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
-    cursor: pointer;
-  }
-
-  &:disabled,
-  &.disabled {
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color-disabled) inset !important;
-  }
 
   &.search {
     --button-ring-color: darken(@secondaryColor, 3%);
@@ -392,134 +319,221 @@
     }
   }
 
-  &.primary:not(.basic):not(.inverted),
+  &.primary:not(.basic):not(.inverted):not(.transparent),
   &.primary {
-    --button-ring-color: @ivy;
-    --button-ring-color-hover: @ivy90;
-    --button-text-color: @white;
-    --button-text-color-hover: @white;
-    --button-bg-color: @ivy80;
-    --button-bg-color-hover: @ivy;
-    --button-labeled-icon-bg: fade(darken(@ivy80, 15%), 45%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-    &:hover,
-    &:active,
-    &:focus {
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
-    }
+    .button-palette-primary(solid);
   }
 
-  &.secondary:not(.basic):not(.inverted),
+  &.secondary:not(.basic):not(.inverted):not(.transparent),
   &.secondary {
     // Ivory family like deposit stepper hover, stepped a bit darker
-    --button-ring-color: @sidebarBorderColor;
-    --button-ring-color-hover: darken(@sidebarBackgroundColor, 20%);
-    --button-text-color: @mutedTextColor;
-    --button-text-color-hover: darken(@mutedTextColor, 12%);
-    --button-bg-color: darken(@sidebarBackgroundColor, 8%);
-    --button-bg-color-hover: darken(@sidebarBackgroundColor, 13%);
-    --button-labeled-icon-bg: fade(darken(@sidebarBackgroundColor, 25%), 45%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-    &:hover,
-    &:active,
-    &:focus {
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
-    }
+    .button-palette-secondary(solid);
   }
 
+  &.negative:not(.basic):not(.inverted):not(.transparent),
   &.negative {
-    --button-ring-color: @redDark;
-    --button-text-color: @white;
-    --button-text-color-hover: @white;
-    --button-bg-color: @negativeTextColor;
-    --button-bg-color-hover: @negativeTextColorDarker;
-    --button-labeled-icon-bg: fade(darken(@negativeTextColor, 15%), 45%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset,
-      0px 0em 0px 0px rgba(0, 0, 0, 0.15) inset;
+    .button-palette-negative(solid);
   }
 
+  &.positive:not(.basic):not(.inverted):not(.transparent),
   &.positive {
-    --button-ring-color: @positiveColor;
-    --button-ring-color-hover: @positiveColorDown;
-    --button-text-color: @white;
-    --button-text-color-hover: @white;
-    --button-bg-color: @positiveColor;
-    --button-bg-color-hover: @positiveColorDown;
-    --button-labeled-icon-bg: fade(darken(@positiveColor, 15%), 45%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-
-    &:hover,
-    &:active,
-    &:focus {
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
-    }
-
-    .icon {
-      color: @white;
-    }
+    .button-palette-positive(solid);
   }
 
+  &.warning:not(.basic):not(.inverted):not(.transparent),
   &.warning {
-    --button-ring-color: @warningTextColor;
-    --button-ring-color-hover: @warningColorDown;
-    --button-text-color: @white;
-    --button-text-color-hover: @white;
-    --button-bg-color: @warningTextColor;
-    --button-bg-color-hover: @warningColorDown;
-    --button-labeled-icon-bg: fade(darken(@warningTextColor, 15%), 45%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-
-    &:hover,
-    &:active,
-    &:focus {
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
-    }
+    .button-palette-warning(solid);
   }
 
+  &.info:not(.basic):not(.inverted):not(.transparent),
+  &.blue:not(.basic):not(.inverted):not(.transparent),
   &.info,
   &.blue {
-    --button-ring-color: @blue;
-    --button-ring-color-hover: darken(@blue, 5%);
-    --button-text-color: @white;
-    --button-text-color-hover: @white;
-    --button-bg-color: @blue;
-    --button-bg-color-hover: darken(@blue, 5%);
-    --button-labeled-icon-bg: fade(darken(@blue, 15%), 45%);
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-    &:hover,
-    &:active,
-    &:focus {
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset;
-    }
+    .button-palette-info(solid);
   }
 
-  &.icon {
-    &.close-btn {
-      --button-ring-color: #b54f1e;
-      --button-text-color: @white;
-      --button-text-color-hover: @white;
-      --button-bg-color: @redDark;
-      --button-bg-color-hover: darken(@redDark, 5%);
-      margin-top: 0;
-      float: right;
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset,
-        0px 0em 0px 0px rgba(0, 0, 0, 0.15) inset;
+  // Basic (nested after solid semantic variants so it inherits every base context
+  // selector and beats out solid tokens/variants in all of them)
+  &.basic:not(.transparent) {
+    .button-basic-styles();
+  }
+}
+
+// Basic button tokens (shared by .basic buttons and by regular buttons in .basic 
+// button groups. 
+// Application of the tokens to style properties is governed by the base block properties,
+// which use !important to allow these semantic styles to override SUI defaults.
+// 
+// Shares outline style mixin with transparent buttons
+.button-basic-styles() {
+  --button-ring-color-hover: @ivy;
+  --button-text-color: @ivy;
+  --button-text-color-hover: @white;
+  --button-bg-color: transparent;
+  --button-bg-color-hover: @ivy80;
+
+  .button-outline-semantic-variants();
+
+  // Default .active tokens (semantic variants override via &.active:not(.transparent) above)
+  &.active {
+    --button-bg-color: @ivy80;
+    --button-bg-color-hover: @ivy;
+    --button-ring-color: @ivy80;
+    --button-ring-color-hover: @ivy;
+    --button-text-color: @white;
+    --button-text-color-hover: @white;
+  }
+}
+
+// Group-level .ui.buttons.basic (where .basic is on the wrapper, not the button itself;
+// buttons with .basic on the element are handled by &.basic:not(.transparent) above).
+.ui.buttons {
+  &.basic:not(.inverted) > .ui.button:not(.transparent) {
+    .button-basic-styles();
+  }
+
+  // Joined button groups
+  &.basic,
+  &.basic:not(.inverted),
+  &:has(.ui.button.basic) {
+    border-color: transparent;
+    .ui.button,
+    .ui.button:not(.transparent){
+      --button-text-color-hover: @ivy;
+      --button-bg-color-hover: @mint30;
+      --button-ring-color-hover: @ivy40;
+      position: relative;
+      margin-left: 3px;
+      border-left: none;
     }
-    &.massive.left.fluid.labeled {
-      padding-left: 3em !important;
+
+    .ui.button:first-child {
+      margin-left: 0;
     }
   }
 }
 
+// Semantic variant tokens for one variant. Property formulas (background, color,
+// box-shadow) come from the base .ui.button block.
+// @mode `solid` sets the filled base tokens. @mode `outline` sets the basic / transparent
+// tokens and the `.active` fill. Outline fill, hover, and active colors default to the
+// solid @bg / @bg-hover unless @out / @out-hover are passed.
+.button-semantic-tokens(solid; @bg; @bg-hover; @ring; @ring-hover; @text; @text-hover; @icon-bg; @out-ring; @out-text; @out: @bg; @out-hover: @bg-hover) {
+  --button-bg-color: @bg;
+  --button-bg-color-hover: @bg-hover;
+  --button-ring-color: @ring;
+  --button-ring-color-hover: @ring-hover;
+  --button-text-color: @text;
+  --button-text-color-hover: @text-hover;
+  --button-labeled-icon-bg: @icon-bg;
+}
+
+.button-semantic-tokens(outline; @bg; @bg-hover; @ring; @ring-hover; @text; @text-hover; @icon-bg; @out-ring; @out-text; @out: @bg; @out-hover: @bg-hover) {
+  --button-bg-color: @white;
+  --button-bg-color-hover: @out;
+  --button-ring-color: @out-ring;
+  --button-ring-color-hover: @out-hover;
+  --button-text-color: @out-text;
+  --button-text-color-hover: @white;
+  --button-labeled-icon-bg: fade(@out, 10%);
+
+  &.active:not(.transparent) {
+    --button-bg-color: @out;
+    --button-bg-color-hover: @out-hover;
+    --button-ring-color: @out;
+    --button-ring-color-hover: @out-hover;
+    --button-text-color: @white;
+    --button-text-color-hover: @white;
+  }
+}
+
+// Per-variant palettes. Each one provides base colours from which we derive solid (base) 
+// and outline (basic / transparent) colour tokens.
+.button-palette-primary(@mode) {
+  .button-semantic-tokens(@mode; @ivy80; @ivy; @ivy; @ivy90; @white; @white; fade(darken(@ivy80, 15%), 45%); @verdigris60; @ivy80);
+}
+
+.button-palette-secondary(@mode) {
+  // Solid uses the ivory family; outline uses @secondaryButtonTextColor
+  .button-semantic-tokens(@mode;
+    darken(@sidebarBackgroundColor, 8%); darken(@sidebarBackgroundColor, 13%);
+    @sidebarBorderColor; darken(@sidebarBackgroundColor, 20%);
+    @mutedTextColor; darken(@mutedTextColor, 12%);
+    fade(darken(@sidebarBackgroundColor, 25%), 45%);
+    @secondaryColor; @secondaryButtonTextColor;
+    @secondaryButtonTextColor; darken(@secondaryButtonTextColor, 10%)
+  );
+}
+
+.button-palette-negative(@mode) {
+  .button-semantic-tokens(@mode; 
+    @negativeTextColor; 
+    @negativeTextColorDarker; 
+    @redDark; darken(@redDark, 5%); 
+    @white; @white; fade(darken(@negativeTextColor, 15%), 45%); @negativeBorderColor; @redDark
+  );
+}
+
+.button-palette-positive(@mode) {
+  .button-semantic-tokens(@mode; 
+    @positiveColor; 
+    @positiveColorDown; 
+    @positiveColor; @positiveColorDown; 
+    @white; @white; fade(darken(@positiveColor, 15%), 45%); fade(@positiveColor, 65%); @positiveTextColor
+  );
+}
+
+.button-palette-warning(@mode) {
+  .button-semantic-tokens(@mode; 
+    @warningTextColor; 
+    @warningColorDown; 
+    @warningTextColor; @warningColorDown; 
+    @white; @white; fade(darken(@warningTextColor, 15%), 45%); @warningBorderColor; @warningTextColor
+  );
+}
+
+.button-palette-info(@mode) {
+  .button-semantic-tokens(@mode; 
+    @blue; 
+    darken(@blue, 5%); 
+    @blue; darken(@blue, 5%); 
+    @white; @white; fade(darken(@blue, 15%), 45%); fade(@blue, 40%); @blue
+  );
+}
+
+// Outline semantic tokens shared by basic and transparent buttons. 
+// Colors come from the per-variant palettes.
+.button-outline-semantic-variants() {
+  &.positive {
+    .button-palette-positive(outline);
+  }
+
+  &.negative {
+    .button-palette-negative(outline);
+  }
+
+  &.warning {
+    .button-palette-warning(outline);
+  }
+
+  &.info,
+  &.blue {
+    .button-palette-info(outline);
+  }
+
+  &.primary {
+    .button-palette-primary(outline);
+  }
+
+  &.secondary {
+    .button-palette-secondary(outline);
+  }
+}
+
+//  Form styles (esp. upload form) --------------------------------
 .ui.form {
-  .ui.buttons > .ui.button:not(.basic):not(.inverted),
-  .ui.buttons:not(.basic):not(.inverted) > .ui.button,
-  .ui.button:not(.basic),
-  .ui.info.message .button:not(.basic),
-  .ui.info.message .ui.button.icon:not(.basic) {
-    &.icon.close-btn:not(:has(+ label)) {
-      margin-top: 1.7rem;
-    }
+  .ui.button.icon.close-btn:not(:has(+ label)) {
+    margin-top: 1.7rem;
   }
 
   // Data Hub work
@@ -539,118 +553,43 @@
   .ui.buttons > .ui.button.basic:not(.inverted),
   .ui.buttons.basic:not(.inverted) > .ui.button,
   .ui.button.basic {
-    background-color: @white;
-    color: @ivy !important;
-    box-shadow: 0px 0px 0px 1px @ivy30 inset, 0px 0em 0px 0px @ivyRgba10 inset;
-    &:hover,
-    &:active,
-    &:focus {
-      background-color: @mint50 !important;
-      color: @ivy !important;
-      box-shadow: 0px 0px 0px 1px @ivy40 inset,
-        0px 0em 0px 0px @ivyRgba10 inset;
-    }
-  }
-}
-
-// Basic
-// SUI sets background/color !important on .ui.basic.button and on
-// .ui.basic.{semantic}.button:hover (transparent). Shared var() formulas need
-// matching specificity + !important once; variants only set the tokens.
-
-.ui.buttons > .ui.button.basic:not(.inverted):not(.transparent),
-.ui.buttons.basic:not(.inverted) > .ui.button:not(.transparent),
-.ui.button.basic:not(.transparent),
-.ui.basic.button:not(.transparent) {
-  // These defaults apply to single basic buttons *and* button sets
-  // Button set specific overrides above
-  --button-ring-color-hover: @ivy;
-  --button-text-color: @ivy;
-  --button-text-color-hover: @white;
-  --button-bg-color: transparent;
-  --button-bg-color-hover: @ivy80;
-  // Solid pair (matches non-basic semantic resting/hover) for .active invert
-  --button-solid-color: @ivy80;
-  --button-solid-color-hover: @ivy;
-  background: var(--button-bg-color) !important;
-  color: var(--button-text-color) !important;
-  box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-
-  // Beat SUI .ui.basic.{semantic}.button (4 classes + !important)
-  &:is(.primary, .secondary, .positive, .negative, .warning, .info, .blue) {
-    background: var(--button-bg-color) !important;
-    color: var(--button-text-color) !important;
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
+    --button-bg-color: @white;
+    --button-bg-color-hover: @mint50;
+    --button-text-color: @ivy;
+    --button-text-color-hover: @ivy;
+    --button-ring-color: @ivy30;
+    --button-ring-color-hover:  @ivy40;
   }
 
-  .button-outline-semantic-variants();
+  .invenio-fieldset.resource_type {
+    .menu .button.item {
+      --button-text-color: @mutedTextColor;
+      --button-text-color-hover: @mutedTextColor;
+      --button-ring-color: transparent;
+      --button-ring-color-hover: transparent;
+      --button-bg-color: transparent;
+      --button-bg-color-hover: transparent;
+      border-radius: 0;
+      border: 0;
 
-  // After variant tokens: .active = solid fill; hover = solid darkened (like non-basic).
-  &.active {
-    --button-bg-color: var(--button-solid-color);
-    --button-bg-color-hover: var(--button-solid-color-hover);
-    --button-ring-color: var(--button-solid-color);
-    --button-ring-color-hover: var(--button-solid-color-hover);
-    --button-text-color: @white;
-    --button-text-color-hover: @white;
-  }
-
-  // .active resting fill (before hover so active:hover can win)
-  &.active,
-  &.active:is(.primary, .secondary, .positive, .negative, .warning, .info, .blue) {
-    background: var(--button-bg-color) !important;
-    color: var(--button-text-color) !important;
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
-  }
-
-  // Hover/focus — including .active:hover (darkened solid)
-  &:is(:hover, :focus),
-  &:is(.primary, .secondary, .positive, .negative, .warning, .info, .blue):is(:hover, :focus),
-  &.active:is(:hover, :focus),
-  &.active:is(.primary, .secondary, .positive, .negative, .warning, .info, .blue):is(:hover, :focus) {
-    background: var(--button-bg-color-hover) !important;
-    color: var(--button-text-color-hover) !important;
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color-hover) inset !important;
-    cursor: pointer;
-  }
-}
-
-.ui.buttons {
-  &.basic,
-  &.basic:not(.inverted),
-  &:has(.ui.button.basic) {
-    border-color: transparent;
-    .ui.button,
-    .ui.button:not(.transparent){
-      --button-text-color-hover: @ivy;
-      --button-bg-color-hover: @mint30;
-      --button-ring-color-hover: @ivy40;
-      position: relative;
-      margin-left: 3px;
-      border-left: none;
+      &.active {
+        --button-bg-color: @ivy80 ;
+        --button-bg-color-hover: @ivy;
+        --button-text-color: @white;
+        --button-text-color-hover: @white;
+      }
     }
 
-    .ui.button:first-child {
-      margin-left: 0;
+    // Per-item hover fills only without the shared sliding pill
+    // (see collections/menu.overrides `.sliding-hover-pill`).
+    .menu:not(.sliding-hover-pill) .button.item {
+      --button-bg-color-hover: @mint50;
     }
   }
 
-  // Group active child not covered by .ui.button.basic nesting below
-  &.basic .active.button:not(.transparent) {
-    background: var(--button-bg-color) !important;
-    color: var(--button-text-color) !important;
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
-  }
 }
 
-#frontpage-search-bar {
-  .ui.button.labeled.icon > .icon {
-    background-color: transparent;
-    border-right: 0;
-    box-shadow: 0 0 0 transparent;
-  }
-}
-
+// Carousel styles ----------------------------------------
 .carousel-wrapper {
   position: relative;
   width: 100%;
@@ -681,36 +620,12 @@
   }
 }
 
-
-.invenio-fieldset.resource_type {
-  .menu .button.item {
-    color: @mutedTextColor;
-    box-shadow: none;
-    border-radius: 0;
-    background-color: transparent;
-    border: 0;
-
-    &.active {
-      background-color: @ivy80 !important;
-      &:active,
-      &:focus,
-      &:hover {
-        background-color: @ivy !important;
-      }
-    }
-  }
-
-  // Per-item hover fills only without the shared sliding pill
-  // (see collections/menu.overrides `.sliding-hover-pill`).
-  .menu:not(.sliding-hover-pill) .button.item {
-    &:active,
-    &:focus,
-    &:hover {
-      background-color: @mint50 !important;
-    }
-  }
+// Community detail syles ----------------------------------
+.community-admin-cog-button {
+  display: block;
 }
 
+// Detail page styles --------------------------------------
 .sidebar-container {
   .button.ui.fluid.labeled.icon.primary,
   .button.ui.fluid.icon.primary {
@@ -720,27 +635,20 @@
   .button.ui.fluid.labeled.icon:not(.primary),
   .button.ui.fluid.icon:not(.primary) {
     --button-ring-color: @sidebarBorderColor;
-    background-color: @sidebarBackgroundColor !important;
+    --button-bg-color: @sidebarBackgroundColor;
     padding-left: 1rem !important;
     font-weight: bold;
-    color: @sidebarHeaderColor !important;
-    box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset;
+    --button-text-color: @sidebarHeaderColor;
     margin-right: 0;
 
     &.secondary {
       --button-ring-color: @warningBorderColor;
-      background-color: @secondaryBackgroundColor !important;
-      color: @warningTextColor !important;
-      box-shadow: 0px 0px 0px 1px var(--button-ring-color) inset !important;
-    }
-    &.secondary.basic {
-      --button-labeled-icon-bg: transparent;
-      background-color: transparent !important;
-      color: darken(@warningTextColor, 10%) !important;
-      &:hover,
-      &:active,
-      &:focus {
-        background-color: @warningBackgroundColor !important;
+      --button-bg-color: @secondaryBackgroundColor;
+      --button-text-color: @warningTextColor;
+      &.basic {
+        --button-labeled-icon-bg: transparent;
+        --button-text-color: darken(@warningTextColor, 10%);
+        --button-bg-color-hover: @warningBackgroundColor;
       }
     }
   }
@@ -752,24 +660,21 @@
 
 #record-export {
   .ui.basic.button {
-    background-color: @sidebarBackgroundColor !important;
+    --button-bg-color: @sidebarBackgroundColor;
     padding-left: 1rem !important;
     font-weight: bold;
-    color: @sidebarHeaderColor !important;
-    box-shadow: 0px 0px 0px 1px @sidebarBorderColor inset,
-      0px 0em 0px 0px @sidebarBorderColor inset !important;
+    --button-text-color: @sidebarHeaderColor;
+    --button-ring-color: @sidebarBorderColor;
   }
   .menu button {
     width: 100%;
-    background-color: transparent;
+    --button-bg-color: transparent;
   }
 }
 
 #record-details {
-  .header {
-    .icon {
-      font-size: 1rem;
-    }
+  .header .icon {
+    font-size: 1rem;
   }
   .doi-copy-button {
     top: -1rem;
@@ -777,10 +682,7 @@
   }
 }
 
-#detail-main-content .button.tiny.show-less {
-  margin-bottom: 1rem;
-}
-
+// Front  page styles ------------------------------
 #frontpage-search-bar {
   .ui.form .ui.input button[type="submit"] {
     outline: 3px solid @gold;
@@ -791,6 +693,11 @@
       padding-left: 3.6rem !important;
       padding-right: 1.5rem !important;
     }
+  }
+  .ui.button.labeled.icon > .icon {
+    background-color: transparent;
+    border-right: 0;
+    box-shadow: 0 0 0 transparent;
   }
 }
 
@@ -829,6 +736,3 @@ button.unstyled {
   }
 }
 
-.community-admin-cog-button {
-  display: block;
-}

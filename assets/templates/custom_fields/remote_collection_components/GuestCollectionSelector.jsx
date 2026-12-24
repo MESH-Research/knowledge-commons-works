@@ -34,18 +34,12 @@ const GuestCollectionSelector = ({
       ) : checkError ? (
         <Message negative>{checkError}</Message>
       ) : matchedCollections && matchedCollections.length > 0 ? (
-        <div
-          className="grouped fields"
-          style={{
-            maxHeight: "350px",
-            overflowY: "auto",
-          }}
-        >
+        <div className="grouped fields v-scrolling rel-max-h-20">
           {matchedCollections.map((mc) => {
             const isSelected = selectedGuestCollection === mc.id;
             return (
               <div className="field" key={mc.id}>
-                <div className="ui radio checkbox" style={{ width: "100%" }}>
+                <div className="ui radio checkbox full-width">
                   {isSelected && (
                     <Button
                       type="button"
@@ -57,8 +51,7 @@ const GuestCollectionSelector = ({
                         e.preventDefault();
                         updateGlobusState({ guest_collection_id: "" });
                       }}
-                      className="right floated rel-mr-1"
-                      style={{ position: "relative", zIndex: 1 }}
+                      className="right floated rel-mr-1 relative"
                     >
                       {i18next.t("Clear")}
                     </Button>
@@ -72,9 +65,9 @@ const GuestCollectionSelector = ({
                       updateGlobusState({ guest_collection_id: mc.id });
                       setEditingStep(EDITING_STEP.NONE);
                     }}
-                    style={{ cursor: "pointer" }}
+                    className="cursor-pointing"
                   />
-                  <label htmlFor={`radio-mc-${mc.id}`} style={{ cursor: "pointer" }}>
+                  <label htmlFor={`radio-mc-${mc.id}`} className="cursor-pointing">
                     <span>{mc.display_name || "Unnamed Collection"}</span>
                     <GlobusExternalLinkButton
                       href={globusFileManagerUrl(mc.id, undefined, globusAppDomain)}
@@ -83,7 +76,7 @@ const GuestCollectionSelector = ({
                       size="small"
                     />
                     <br />
-                    <span style={{ fontSize: "0.85em", color: "gray" }}>{mc.id}</span>
+                    <small className="text text-muted">{mc.id}</small>
                   </label>
                 </div>
               </div>

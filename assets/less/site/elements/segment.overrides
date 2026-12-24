@@ -1,16 +1,20 @@
 /* Segment theme overrides */
 
 .ui.segment {
-    border-color: @sidebarBorderColor;
-    &.rdm-sidebar {
-        border-color: @sidebarBorderColor;
+  border-color: @sidebarBorderColor;
+  &.rdm-sidebar {
+      border-color: @sidebarBorderColor;
 
-        &:first-child,
-        &:last-child {
-            background-color: @sidebarBackgroundColor;
-            margin-bottom: 1rem;
-        }
-    }
+      &:first-child,
+      &:last-child {
+          background-color: @sidebarBackgroundColor;
+          margin-bottom: 1rem;
+      }
+  }
+
+  &.raised.high  {
+    box-shadow: 0px 0px 20px 12px rgba(34, 36, 38, 0.12), 0px 0px 10px 0px rgba(34, 36, 38, 0.15);
+  }
 }
 .sidebar-container {
     &#record-versions {

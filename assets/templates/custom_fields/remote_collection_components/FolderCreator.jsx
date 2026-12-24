@@ -29,8 +29,8 @@ import { GUEST_COLLECTION_TABS } from "./GuestCollectionUI";
  * @param {function} props.setSelectedFolder Select the new path in the tree UI.
  * @param {function} props.setActiveTab Switch guest-collection UI tab.
  * @param {function} props.updateGlobusState Patch Formik globus state.
- * @param {{enabled?: boolean, max_gb?: number}|undefined} props.subfolderCreation
- *   Endpoint config for optional size selection.
+ * @param {{enabled?: boolean, max_gb?: number, required_prefix?: string, prefix_helptext?: string}|undefined} props.subfolderCreation
+ *   Endpoint config for size selection, required name prefix, and prefix helptext template.
  */
 const FolderCreator = ({
   containerTerm,
@@ -49,6 +49,11 @@ const FolderCreator = ({
     sizeEnabled && Number.isInteger(subfolderCreation?.max_gb) && subfolderCreation.max_gb > 0
       ? subfolderCreation.max_gb
       : null;
+  const requiredPrefix = subfolderCreation?.required_prefix || "";
+  const prefixHelptext = subfolderCreation?.prefix_helptext || "";
+  const showPrefixHelptext = Boolean(requiredPrefix && prefixHelptext);
+  const sizeHelptextId = "bucketSizeGbHelptext";
+  const nameHelptextId = "bucketNameHelptext";
   const [sizeGb, setSizeGb] = useState(maxGb ?? "");
   const [provisionError, setProvisionError] = useState(null);
   const [isProvisioning, setIsProvisioning] = useState(false);
@@ -69,8 +74,9 @@ const FolderCreator = ({
     setProvisionError(null);
 
     try {
+      const fullBucketName = requiredPrefix ? `${requiredPrefix}${bucketName}` : bucketName;
       const payload = {
-        bucket_name: bucketName,
+        bucket_name: fullBucketName,
         mapped_collection_id: selectedMappedCollection,
       };
       if (sizeEnabled) {
@@ -114,20 +120,29 @@ const FolderCreator = ({
   return (
     <div className="ui form rel-pb-1">
       <div className="field">
-        <label htmlFor="bucketNameInput">
-          {i18next.t("New {{container}} Name", { container: containerTerm })}
+        <label htmlFor="bucketNameInput" className="pr-0">
+          {i18next.t("New {{container}} name", { container: containerTerm.toLocaleLowerCase() })}
         </label>
         <Input
           id="bucketNameInput"
+          label={requiredPrefix || undefined}
           placeholder="e.g., my-research-dataset"
           value={bucketName}
           onChange={(e) => setBucketName(e.target.value)}
+          aria-describedby={showPrefixHelptext ? nameHelptextId : undefined}
         />
+        {showPrefixHelptext && (
+          <p id={nameHelptextId} className="helptext">
+            {i18next.t(prefixHelptext, { container: containerTerm.toLocaleLowerCase() })}
+          </p>
+        )}
       </div>
       {sizeEnabled && maxGb != null && (
         <div className="field">
           <label htmlFor="bucketSizeGbInput">
-            {i18next.t("Desired {{container}} size (in GB)", { container: containerTerm })}
+            {i18next.t("Desired {{container}} size (in GB)", {
+              container: containerTerm.toLocaleLowerCase(),
+            })}
           </label>
           <Input
             id="bucketSizeGbInput"
@@ -137,8 +152,11 @@ const FolderCreator = ({
             step={1}
             value={sizeGb}
             onChange={(e) => setSizeGb(e.target.value)}
+            aria-describedby={sizeHelptextId}
           />
-          <p className="helptext">{i18next.t("Maximum {{maxGb}} GB.", { maxGb })}</p>
+          <p id={sizeHelptextId} className="helptext">
+            {i18next.t("Maximum {{maxGb}} GB.", { maxGb })}
+          </p>
         </div>
       )}
       {provisionError && <Message negative>{provisionError}</Message>}
@@ -148,7 +166,7 @@ const FolderCreator = ({
         disabled={isProvisioning || !bucketName || !sizeValid}
         onClick={handleProvision}
       >
-        {i18next.t("Create new {{container}}", { container: containerTerm })}
+        {i18next.t("Create new {{container}}", { container: containerTerm.toLocaleLowerCase() })}
       </Button>
     </div>
   );

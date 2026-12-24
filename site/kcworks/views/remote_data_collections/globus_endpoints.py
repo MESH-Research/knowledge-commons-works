@@ -59,12 +59,12 @@ def _resolve_configured_server_access(
         remote_account: Globus `RemoteAccount` row.
 
     Returns:
-        `(server_access, access_denied_message)` where `server_access` is
-        `enabled`, `disabled`, or `hidden`.
+        `(server_access, access_denied_message, access_denield_label)` where
+        `server_access` is `enabled`, `disabled`, or `hidden`.
     """
     check_path = endpoint_config.get("check_server_access")
     if not check_path:
-        return "enabled", None
+        return "enabled", None, None
 
     try:
         check_fn = obj_or_import_string(check_path)
@@ -74,6 +74,7 @@ def _resolve_configured_server_access(
             remote_account=remote_account,
         )
         is_eligible = (
+            # False  # for testing
             bool(result.get("is_eligible")) if isinstance(result, dict) else False
         )
     except ProviderError as err:
@@ -92,15 +93,16 @@ def _resolve_configured_server_access(
         is_eligible = False
 
     if is_eligible:
-        return "enabled", None
+        return "enabled", None, None
 
     ui = endpoint_config.get("ui") or {}
     message = ui.get("access_denied_message") or (
         "For access to this storage server, contact the administrators."
     )
+    label = ui.get("access_denied_label") or ("Not authorized")
     if _user_in_audience_group(ui.get("audience_group")):
-        return "disabled", message
-    return "hidden", None
+        return "disabled", message, label
+    return "hidden", None, None
 
 
 def _configured_mapped_collections() -> dict[str, dict[str, Any]]:
@@ -118,14 +120,34 @@ def _configured_mapped_collections() -> dict[str, dict[str, Any]]:
     return indexed
 
 
+def _resolve_required_prefix(
+    subfolder_creation: dict[str, Any],
+    netid: str,
+) -> str | None:
+    """Resolve `subfolder_creation.required_prefix`, substituting `{username}`.
+
+    Returns:
+        Resolved prefix string, or `None`.
+    """
+    prefix = subfolder_creation.get("required_prefix")
+    if not prefix or ("{username}" in prefix and not netid):
+        return None
+    return prefix.replace("{username}", netid)
+
+
 def _apply_configured_collection_fields(
-    ep: dict[str, Any], config_info: dict[str, Any]
+    ep: dict[str, Any],
+    config_info: dict[str, Any],
+    *,
+    netid: str = "",
 ) -> None:
     """Copy registry UI fields from a mapped-collection config entry onto `ep`.
 
     Args:
         ep: Endpoint or collection document being returned to the deposit UI.
         config_info: Matching `GLOBUS_MAPPED_COLLECTIONS` entry.
+        netid: Parsed institutional NetID / Globus username for resolving
+            `subfolder_creation.required_prefix`.
     """
     ep["container_term"] = config_info.get(
         "container_term", ep.get("container_term") or "Folder"
@@ -137,7 +159,13 @@ def _apply_configured_collection_fields(
     if config_info.get("docs_url"):
         ep["docs_url"] = config_info["docs_url"]
     if config_info.get("subfolder_creation"):
-        ep["subfolder_creation"] = config_info["subfolder_creation"]
+        subfolder = config_info["subfolder_creation"].copy()
+        resolved_prefix = _resolve_required_prefix(subfolder, netid)
+        if resolved_prefix:
+            subfolder["required_prefix"] = resolved_prefix
+        else:
+            subfolder.pop("required_prefix", None)
+        ep["subfolder_creation"] = subfolder
     ui = config_info.get("ui") or {}
     if ui:
         ep["ui"] = ui
@@ -248,18 +276,22 @@ class GlobusEndpointInfo(View):
             ep["container_term"] = "Folder"
             for _, config_info in static_endpoints.items():
                 if config_info.get("id") == ep_id:
-                    _apply_configured_collection_fields(ep, config_info)
-                    access, denied_msg = access_by_mapped_id.get(
+                    _apply_configured_collection_fields(ep, config_info, netid=netid)
+                    access, denied_msg, denied_lbl = access_by_mapped_id.get(
                         ep_id, ("enabled", None)
                     )
                     ep["server_access"] = access
                     if denied_msg:
                         ep["access_denied_message"] = denied_msg
+                    if denied_lbl:
+                        ep["access_denied_label"] = denied_lbl
                     break
 
         for _, ep_info in static_endpoints.items():
             mapped_id = ep_info["id"]
-            access, denied_msg = access_by_mapped_id.get(mapped_id, ("enabled", None))
+            access, denied_msg, denied_label = access_by_mapped_id.get(
+                mapped_id, ("enabled", None)
+            )
             if access == "hidden":
                 # Drop any search hit we already enriched as hidden.
                 endpoint_data = [
@@ -277,18 +309,18 @@ class GlobusEndpointInfo(View):
                     ),
                     "server_access": access,
                 }
-                _apply_configured_collection_fields(synthetic, ep_info)
+                _apply_configured_collection_fields(synthetic, ep_info, netid=netid)
                 if denied_msg:
                     synthetic["access_denied_message"] = denied_msg
+                if denied_label:
+                    synthetic["access_denied_label"] = denied_label
                 endpoint_data.append(synthetic)
 
-        return jsonify(
-            {
-                "endpoints": endpoint_data,
-                "has_token": True,
-                "netid": netid,
-            }
-        ), 200
+        return jsonify({
+            "endpoints": endpoint_data,
+            "has_token": True,
+            "netid": netid,
+        }), 200
 
 
 class GlobusFolderLS(View):
@@ -408,9 +440,7 @@ def _fetch_transfer_endpoint(endpoint_id: str) -> dict[str, Any]:
         user_id=current_user.get_id()
     ).first()
     if not remote_account:
-        raise GlobusAuthRequiredError(
-            "Globus remote account not linked for this user."
-        )
+        raise GlobusAuthRequiredError("Globus remote account not linked for this user.")
 
     transfer_token = RemoteToken.get(
         user_id=current_user.get_id(),
@@ -490,24 +520,16 @@ class GlobusEndpointDetail(View):
 
         data = _fetch_transfer_endpoint(endpoint_id)
         try:
-            normalized = normalize_transfer_endpoint(
-                data, requested_id=endpoint_id
-            )
+            normalized = normalize_transfer_endpoint(data, requested_id=endpoint_id)
         except ValueError:
-            return jsonify(
-                {
-                    "id": data.get("id") or endpoint_id,
-                    "display_name": (
-                        data.get("display_name") or data.get("name") or ""
-                    ),
-                    "entity_type": data.get("entity_type"),
-                    "gcs_manager_url": data.get("gcs_manager_url"),
-                    "non_functional_endpoint_id": data.get(
-                        "non_functional_endpoint_id"
-                    ),
-                    "mapped_collection_id": data.get("mapped_collection_id"),
-                }
-            ), 200
+            return jsonify({
+                "id": data.get("id") or endpoint_id,
+                "display_name": (data.get("display_name") or data.get("name") or ""),
+                "entity_type": data.get("entity_type"),
+                "gcs_manager_url": data.get("gcs_manager_url"),
+                "non_functional_endpoint_id": data.get("non_functional_endpoint_id"),
+                "mapped_collection_id": data.get("mapped_collection_id"),
+            }), 200
 
         return jsonify(normalized), 200
 
@@ -532,30 +554,21 @@ class GlobusCollectionResolve(View):
         data = request.get_json(silent=True) or {}
         identifier = (data.get("identifier") or "").strip()
         if not identifier:
-            return jsonify(
-                {
-                    "status": 400,
-                    "message": "Missing identifier.",
-                    "code": "globus_client_error",
-                }
-            ), 400
+            return jsonify({
+                "status": 400,
+                "message": "Missing identifier.",
+                "code": "globus_client_error",
+            }), 400
         if not is_globus_uuid(identifier):
-            return jsonify(
-                {
-                    "status": 400,
-                    "message": (
-                        "Enter a Globus endpoint or collection ID "
-                        "(a UUID)."
-                    ),
-                    "code": "globus_client_error",
-                }
-            ), 400
+            return jsonify({
+                "status": 400,
+                "message": ("Enter a Globus endpoint or collection ID (a UUID)."),
+                "code": "globus_client_error",
+            }), 400
 
         raw = _fetch_transfer_endpoint(identifier)
         try:
-            normalized = normalize_transfer_endpoint(
-                raw, requested_id=identifier
-            )
+            normalized = normalize_transfer_endpoint(raw, requested_id=identifier)
         except ValueError:
             raise GlobusClientError(
                 400,
@@ -652,13 +665,11 @@ class GlobusHostCollections(View):
         if not host_id:
             return jsonify({"error": "Missing host_id"}), 400
         if not is_globus_uuid(host_id):
-            return jsonify(
-                {
-                    "status": 400,
-                    "message": "Host ID must be a Globus UUID.",
-                    "code": "globus_client_error",
-                }
-            ), 400
+            return jsonify({
+                "status": 400,
+                "message": "Host ID must be a Globus UUID.",
+                "code": "globus_client_error",
+            }), 400
 
         remote_account = RemoteAccount.query.filter_by(
             user_id=current_user.get_id()
@@ -669,9 +680,7 @@ class GlobusHostCollections(View):
             )
 
         host_doc = _fetch_transfer_endpoint(host_id)
-        host_display_name = (
-            host_doc.get("display_name") or host_doc.get("name") or ""
-        )
+        host_display_name = host_doc.get("display_name") or host_doc.get("name") or ""
         gcs_manager_url = host_doc.get("gcs_manager_url")
         if not gcs_manager_url:
             # Personal / non-GCS hosts: nothing to list via Manager.
@@ -746,6 +755,7 @@ class GlobusHostCollections(View):
 
         collections: list[dict[str, Any]] = []
         configured_by_id = _configured_mapped_collections()
+        netid = remote_account.extra_data.get("username", "")
         for item in raw_items:
             if not isinstance(item, dict):
                 continue
@@ -758,7 +768,9 @@ class GlobusHostCollections(View):
             if normalized:
                 config_info = configured_by_id.get(normalized["id"])
                 if config_info:
-                    _apply_configured_collection_fields(normalized, config_info)
+                    _apply_configured_collection_fields(
+                        normalized, config_info, netid=netid
+                    )
                 collections.append(normalized)
 
         return jsonify({"collections": collections}), 200
@@ -790,9 +802,9 @@ class GlobusGuestCollectionProvision(View):
         size_gb_raw = data.get("size_gb")
 
         if not bucket_name or not mapped_collection_id:
-            return jsonify(
-                {"error": "Missing bucket_name or mapped_collection_id"}
-            ), 400
+            return jsonify({
+                "error": "Missing bucket_name or mapped_collection_id"
+            }), 400
 
         remote_account = RemoteAccount.query.filter_by(
             user_id=current_user.get_id()
@@ -803,8 +815,7 @@ class GlobusGuestCollectionProvision(View):
             )
 
         # extracting netid from username/email
-        netid_full = remote_account.extra_data.get("username", "")
-        netid = netid_full.split("@")[0] if "@" in netid_full else netid_full
+        netid = remote_account.extra_data.get("username", "")
         globus_sub = remote_account.extra_data.get("globus_id", "")
 
         # checking if selected mapped collection has configured provisioning url
@@ -821,14 +832,22 @@ class GlobusGuestCollectionProvision(View):
         if not endpoint_config or not endpoint_config.get("create_folder"):
             # Fallback if no custom API is configured (returns an error since
             # normal Globus can't arbitrarily provision buckets)
-            return jsonify(
-                {
-                    "error": (
-                        "Folder creation is not configured or "
-                        "supported for this endpoint."
-                    )
-                }
-            ), 400
+            return jsonify({
+                "error": (
+                    "Folder creation is not configured or supported for this endpoint."
+                )
+            }), 400
+
+        required_prefix = _resolve_required_prefix(
+            endpoint_config.get("subfolder_creation") or {}, netid
+        )
+        if required_prefix:
+            if not bucket_name.startswith(required_prefix):
+                bucket_name = f"{required_prefix}{bucket_name}"
+            if bucket_name == required_prefix:
+                return jsonify({
+                    "error": "Bucket name cannot be empty after the required prefix."
+                }), 400
 
         size_gb, size_error = _resolve_provision_size_gb(
             size_gb_raw, endpoint_config.get("subfolder_creation")
@@ -849,13 +868,11 @@ class GlobusGuestCollectionProvision(View):
         except ProviderError:
             raise
 
-        return jsonify(
-            {
-                "status": "success",
-                "bucket_id": result["bucket_id"],
-                "path": result["path"],
-            }
-        ), 201
+        return jsonify({
+            "status": "success",
+            "bucket_id": result["bucket_id"],
+            "path": result["path"],
+        }), 201
 
 
 def _resolve_provision_size_gb(
@@ -1022,12 +1039,10 @@ class GlobusGuestCollectionCheck(View):
                 # Filter down to only those on the selected mapped collection
                 # (e.g., MSU Data Hub)
                 if ep.get("mapped_collection_id") == endpoint_id:
-                    matched_collections.append(
-                        {
-                            "id": ep.get("id"),
-                            "display_name": ep.get("display_name"),
-                        }
-                    )
+                    matched_collections.append({
+                        "id": ep.get("id"),
+                        "display_name": ep.get("display_name"),
+                    })
             return jsonify({"matches": matched_collections})
 
         details = _globus_response_details(search_res)
@@ -1105,9 +1120,7 @@ class GlobusGuestCollectionCreate(View):
             token_type="transfer",
         )
         if not transfer_token:
-            current_app.logger.warning(
-                "Missing Globus Transfer token for user."
-            )
+            current_app.logger.warning("Missing Globus Transfer token for user.")
             raise GlobusAuthRequiredError(
                 "Missing Globus permissions. Please reconnect Globus."
             )
@@ -1157,23 +1170,19 @@ class GlobusGuestCollectionCreate(View):
         gcs_manager_url = ep_data.get("gcs_manager_url")
         host_id = ep_data.get("non_functional_endpoint_id")
         if not gcs_manager_url:
-            return jsonify(
-                {
-                    "error": (
-                        "The selected Globus endpoint does not have a GCS "
-                        "Manager URL configured."
-                    )
-                }
-            ), 400
+            return jsonify({
+                "error": (
+                    "The selected Globus endpoint does not have a GCS "
+                    "Manager URL configured."
+                )
+            }), 400
         if not host_id:
-            return jsonify(
-                {
-                    "error": (
-                        "The selected Globus collection does not identify a "
-                        "parent host endpoint."
-                    )
-                }
-            ), 400
+            return jsonify({
+                "error": (
+                    "The selected Globus collection does not identify a "
+                    "parent host endpoint."
+                )
+            }), 400
 
         gcs_token = RemoteToken.get(
             user_id=current_user.get_id(),
@@ -1213,22 +1222,18 @@ class GlobusGuestCollectionCreate(View):
                     "GCS create succeeded but response had no collection id: %s",
                     res_data,
                 )
-                return jsonify(
-                    {
-                        "error": (
-                            "Guest collection was created but Globus did not "
-                            "return its id. Please refresh and select it from "
-                            "your existing guest collections."
-                        )
-                    }
-                ), 502
+                return jsonify({
+                    "error": (
+                        "Guest collection was created but Globus did not "
+                        "return its id. Please refresh and select it from "
+                        "your existing guest collections."
+                    )
+                }), 502
             current_app.logger.info("Successfully created GC: %s", new_gc_id)
-            return jsonify(
-                {
-                    "status": "success",
-                    "guest_collection_id": new_gc_id,
-                }
-            ), 201
+            return jsonify({
+                "status": "success",
+                "guest_collection_id": new_gc_id,
+            }), 201
 
         error_details = _globus_response_details(response)
         current_app.logger.error(

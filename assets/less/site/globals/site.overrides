@@ -70,6 +70,10 @@ code {
   right: 0;
 }
 
+:has(> .absolute-top-right) {
+  position: relative;
+}
+
 .absolute-offset-right {
   position: absolute;
   left: 100%;
@@ -78,6 +82,27 @@ code {
   white-space: nowrap;
 }
 
+:has(> .absolute-offset-right) {
+  position: relative;
+}
+
+// heights
+
+.rel-max-h-20  {
+  max-height: 20rem;
+}
+// scrolling
+
+.v-scrolling  {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+// cursor behaviour
+
+.cursor-pointing  {
+  cursor: pointer !important;
+}
 
 // alignments
 
@@ -105,6 +130,16 @@ code {
 .warning.text {
   color: @negativeTextColor;
 }
+
+// utilities for floating overlays
+
+.floating-overlay {
+  position: absolute;
+  inset: 8px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+} 
 
 // utilities for text in animated-collapse accordions
 

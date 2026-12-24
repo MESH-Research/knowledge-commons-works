@@ -151,8 +151,8 @@
 @red: #c26133;
 @redDark: #b54f1e;
 @yellow: @gold;
-@infoBlue: #276F86;
-@infoBlueText: #0e576c; // #0e576c;
+@infoBlue: #569fb6; // #276F86;
+@infoBlueText: #165b8f; //#0e576c; // #0e576c;
 @infoBlueText2: #205a8a; // #205a8a;
 
 /*-------------------
@@ -210,8 +210,9 @@
 @inputErrorFocusColor: @errorTextColor;
 @inputErrorFocusBorder: @formErrorBorder;
 
-@infoColor: #6dbcd5;
-@infoBorderColor: #cee8f0;
+@infoColor: #5597c9; //#5597c9; //#569fb6; //#6dbcd5;
+@infoBackgroundColor: #F8FEFF;
+@infoBorderColor: #d4ecff; //#def5fa; //#cee8f0;
 
 /*-------------------
       Site Colors

@@ -15,17 +15,18 @@
     .step.link {
       // Steps render as Buttons (`as={Button}`); kill the button inset ring so
       // it doesn't fight the real borders the chevron `:after` needs.
-      box-shadow: none;
+      --button-ring-color: transparent;
+      --button-ring-color-hover: transparent;
+      --button-bg-color: @stepBackgroundColor;
+      --button-bg-color-hover: darken(@stepBackgroundColor, 5%);
+      --step-border-color: @stepBorderColor;
+      --button-text-color: @stepTextColor;
       transition: all 0.3s ease;
       line-height: 1.15rem;
-      padding-top: @small;
-      padding-bottom: @small;
-      padding-right: @small;
-      padding-left: @small;
-      background-color: @stepBackgroundColor;
-      border-color: @stepBorderColor;
-      border-top: 1px solid @stepBorderColor;
-      border-bottom: 1px solid @stepBorderColor;
+      padding: @small;
+      border-color: var(--step-border-color);
+      border-top: 1px solid var(--step-border-color);
+      border-bottom: 1px solid var(--step-border-color);
       border-left: 0;
       @media all and (min-width: @largeMonitorBreakpoint) {
         padding-right: 2rem;
@@ -33,43 +34,39 @@
       }
       .title {
         font-size: @small;
-        color: @stepTextColor;
+        color: var(--button-text-color);
       }
       &:first-child {
-        border-left: 1px solid @stepBorderColor;
+        border-left: 1px solid var(--step-border-color);
       }
       &:last-child {
-        border-right: 1px solid @stepBorderColor;
+        border-right: 1px solid var(--step-border-color);
       }
       &:after {
         transition: all 0.3s ease;
-        background-color: @stepBackgroundColor;
-        border-color: @stepBorderColor;
+        background-color: var(--button-bg-color);
+        border-color: var(--step-border-color);
         right: -1px;
       }
+
       &:hover,
       &:focus,
       &:active {
-        background-color: darken(@stepBackgroundColor, 5%) !important;
-        box-shadow: none;
         &::after {
-          background-color: darken(@stepBackgroundColor, 5%);
+          background-color: var(--button-bg-color-hover);
         }
       }
+      &:focus-visible {
+        outline: none !important;
+      }
+
+      // Required steps
       &:nth-child(-n+3) {
-        background-color: @requiredBackgroundColor;
-        border-left: 0;
-        border-right: 1px solid @requiredBorderColor;
-        border-top: 1px solid @requiredBorderColor;
-        border-bottom: 1px solid @requiredBorderColor;
-        &:first-child {
-          border-left: 1px solid @requiredBorderColor;
-        }
-        &:after {
-          transition: all 0.3s ease;
-          background-color: @requiredBackgroundColor;
-          border-color: @requiredBorderColor;
-        }
+        --button-bg-color: @requiredBackgroundColor;
+        --button-bg-color-hover: darken(@requiredBackgroundColor, 8%);
+        --step-border-color: @requiredBorderColor;
+
+        // Top required label above first few steps
         &:before {
           content: " ";
           position: absolute;
@@ -83,16 +80,6 @@
           color: @positiveColor; //@stepTextColor;
           display: block;
           width: 97%;
-        }
-        &:hover,
-        &:focus,
-        &:active {
-          background-color: darken(@requiredBackgroundColor, 8%) !important;
-          box-shadow: none;
-          color: @ivy;
-          &::after {
-            background-color: darken(@requiredBackgroundColor, 8%) !important;
-          }
         }
       }
       &:nth-child(1) {
@@ -115,97 +102,42 @@
           border-radius: 0 @borderRadius 0 0;
         }
       }
-      & + .has-error.active {
-        border-right: 1px solid @errorTextColor;
-      }
-      &:focus-visible {
-        outline: none !important;
-        border-top: 3px solid red;
-      }
+
+      // Currently selected step
       &.active {
-        background-color: @activeBackgroundColor;
-        color: @activeTextColor;
-        border-color: @activeBorderColor;
-        .title {
-          color: @activeTextColor;
-        }
-        &::after {
-          color: @activeTextColor;
-          background-color: @activeBackgroundColor;
-          border-color: @activeBorderColor;
-        }
-        &:hover,
-        &:focus,
-        &:active {
-          background-color: @ivy !important;
-          box-shadow: none;
-          &::after {
-            background-color: @ivy !important;
-          }
-        }
+        --button-bg-color: @activeBackgroundColor;
+        --button-bg-color-hover: @ivy;
+        --button-text-color: @activeTextColor;
+        --step-border-color: @activeBorderColor;
       }
+      // Adjascent preceding border needs same color
       &:has(+ .active) {
         border-right-color: @activeBorderColor;
         &::after {
           border-color: @activeBorderColor;
         }
       }
+
+      // Step with error state
       &.has-error {
-        color: @errorColor; // was @errorTextColor
-        background-color: @negativeBackgroundColor;
-        border: 1px solid @negativeBorderColor;
-        border-left: 0;
-        .title {
-          color: @errorTextColor;
-        }
-        &:first-child {
-          border-left: 1px solid #f8e4e4;
-        }
-        &:last-child {
-          border-right: 1px solid #f8e4e4;
-        }
-        &:hover,
-        &:focus,
-        &:active {
-          background-color: darken(@negativeBackgroundColor, 3%) !important;
-          &::after {
-            background-color: darken(@negativeBackgroundColor, 3%) !important;
-          }
-        }
+        --button-text-color: @errorTextColor; // was @errorTextColor
+        --button-bg-color: @negativeBackgroundColor;
+        --button-bg-color-hover: darken(@negativeBackgroundColor, 3%); 
+        --step-border-color: @negativeBorderColor;
         &.active {
-          color: @errorColor;
-          background-color: @errorTextColor;
-          border-color: @errorTextColor;
-          .title {
-            color: @errorBackgroundColor;
-          }
-          &::after {
-            color: @negativeBackgroundColor;
-            background-color: @errorTextColor;
-            border-color: @errorTextColor;
-          }
-          &:hover,
-          &:focus,
-          &:active {
-            background-color: @errorColor !important;
-            border-color: @errorColor !important;
-            &::after {
-              background-color: @errorColor !important;
-              border-color: @errorColor !important;
-            }
-          }
+          --button-text-color: @errorBackgroundColor;
+          --button-bg-color: @errorTextColor;
+          --button-bg-color-hover: @errorColor;
+          --step-border-color: @errorTextColor;
         }
-        &:after {
-          background-color: @negativeBackgroundColor;
-          border-color: #e0b4b4;
-        }
-        // &:before {
-        //   content: "\f06a";
-        //   font-family: Icons;
-        //   font-size: @huge;
-        //   position: absolute;
-        //   bottom: -1.5rem;
-        // }
       }
+      // Adjascent preceding border needs same color
+      &:has(+ .has-error.active) {
+        border-right-color: @errorTextColor;
+        &::after {
+          border-color: @errorTextColor;
+        }
+      }
+
     }
   }

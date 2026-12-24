@@ -41,7 +41,7 @@ const ExistingFolderUI = ({
   updateGlobusState,
 }) => {
   return (
-    <div style={{ position: "relative" }}>
+    <div className="relative">
       <FolderPicker
         {...{
           containerTerm,

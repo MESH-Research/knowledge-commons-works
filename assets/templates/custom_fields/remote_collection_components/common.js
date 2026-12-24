@@ -45,8 +45,19 @@ const isGcpHostSentinel = (hostId) => hostId === GCP_HOST_SENTINEL;
  */
 const isGcpMappedCollection = (ep) => ep?.entity_type === "GCP_mapped_collection";
 
-const kcworksAuthStartURL = (next_url = "/", { hostId, mappedCollectionId } = {}) => {
-  const params = new URLSearchParams({ next: next_url });
+const kcworksAuthStartURL = (
+  next_url = "/",
+  { hostId, mappedCollectionId } = {},
+  autoRestore = false
+) => {
+  let resolvedNext = next_url;
+  if (autoRestore) {
+    const [path, query = ""] = next_url.split("?");
+    const nextParams = new URLSearchParams(query);
+    nextParams.set("autoRestore", "1");
+    resolvedNext = `${path}?${nextParams.toString()}`;
+  }
+  const params = new URLSearchParams({ next: resolvedNext });
   if (hostId) {
     params.set("host_id", hostId);
   }

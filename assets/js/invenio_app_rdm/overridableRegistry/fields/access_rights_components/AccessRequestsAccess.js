@@ -138,14 +138,7 @@ export const AccessRequestsAccess = ({ access, metadataOnly, className }) => {
   return (
     <>
       <Form.Field className={`mb-0 rel-mt-1 pr-20 pl-20 ${className}`}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            gap: "0.5rem",
-          }}
-        >
+        <div className="flex align-items-center justify-space-between">
           <Checkbox
             id="access-requests-enabled"
             data-testid="access-requests-toggle"

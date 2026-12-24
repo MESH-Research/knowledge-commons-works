@@ -74,70 +74,57 @@ const GuestCollectionCreator = ({
   };
 
   return (
-    <div
-      style={{
-        position: "absolute",
-        inset: "8px",
-        zIndex: 10,
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <Segment raised style={{ margin: 0, flex: 1, overflowY: "auto" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            marginBottom: "15px",
-          }}
-        >
-          <h5 className="ui header" style={{ margin: 0 }}>
-            Creating a guest collection to share
+    <div className="floating-overlay">
+      <Segment raised className="high m-0 rel-mb-1 v-scrolling" style={{ flex: 1 }}>
+        <div className="flex justify-space-between align-items-center">
+          <h5 className="ui header m-0">
+            {i18next.t("Creating a guest collection to share the folder")}
           </h5>
           <Button size="mini" basic onClick={() => setSelectedFolder(null)}>
             Cancel
           </Button>
         </div>
-        <div className="rel-mb-1">
+        <div className="rel-mb-1 rel-pl-1">
           <code>{selectedFolder}</code>
         </div>
         <div className="field">
-          <label htmlFor="newGuestCollectionName">Guest collection name</label>
+          <label htmlFor="newGuestCollectionName">{i18next.t("Guest collection name")}</label>
           <Input
             id="newGuestCollectionName"
-            placeholder="e.g., My Research Data"
-            description="This is the name other people will see for your collection."
+            placeholder={i18next.t("e.g., My Research Data")}
             value={bucketName}
             onChange={(e) => setBucketName(e.target.value)}
             fluid
+            ariaDescribedby="guestCollectionNameHelptext"
           />
+          <div id="guestCollectionNameHelptext" className="helptext mt-5 rel-mb-1">
+            {i18next.t("This is the name other people will see for your data collection.")}
+          </div>
         </div>
         <div
-          className="field"
+          className="field rel-mt-1 mb-0"
           role="radiogroup"
           aria-labelledby="guestCollectionVisibilityLabel"
           aria-describedby="guestCollectionVisibilityHelptext"
-          style={{ marginTop: "15px", marginBottom: "15px" }}
         >
           <label id="guestCollectionVisibilityLabel" className="invenio-field-label">
-            Collection Visibility
+            {i18next.t("Guest collection visibility")}
           </label>
           <div className="inline fields mb-0">
-            <div className="field">
+            <div className="field mb-0">
               <Checkbox
                 radio
-                label="Public"
+                label={i18next.t("Public")}
                 name="guestCollectionVisibility"
                 value="public"
                 checked={isPublic}
                 onChange={() => setIsPublic(true)}
               />
             </div>
-            <div className="field">
+            <div className="field mb-0">
               <Checkbox
                 radio
-                label="Private"
+                label={i18next.t("Private")}
                 name="guestCollectionVisibility"
                 value="private"
                 checked={!isPublic}
@@ -145,10 +132,10 @@ const GuestCollectionCreator = ({
               />
             </div>
           </div>
-          <div id="guestCollectionVisibilityHelptext" className="helptext">
+          <div id="guestCollectionVisibilityHelptext" className="helptext mt-0 rel-mb-2">
             {isPublic
-              ? "Anyone with the link can access this collection."
-              : "Only you and users you grant access to can view this."}
+              ? i18next.t("Anyone with the link can access this collection.")
+              : i18next.t("Only you and users you grant access to can view this.")}
           </div>
         </div>
         {gcCreationError && <Message negative>{gcCreationError}</Message>}
